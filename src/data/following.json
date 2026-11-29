@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Just Good Shit",
+    "url": "https://www.justgoodshit.com/"
+  },
+  {
+    "name": "IndieWeb Club Bengaluru",
+    "url": "https://blr.indiewebclub.org/",
+    "feedUrl": "https://blr.indiewebclub.org/blogroll.atom"
+  },
+  {
+    "name": "Digital Foundry",
+    "url": "https://www.digitalfoundry.net/",
+    "feedUrl": "https://www.digitalfoundry.net/feeds/latest"
+  }
+]

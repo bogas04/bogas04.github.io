@@ -61,3 +61,20 @@ then conventional feed paths. Add `"feedUrl": "https://example.com/feed.xml"`
 to a friend when discovery needs an explicit URL. Run `pnpm refresh:friends`
 to refresh the local snapshot; it fetches up to four feeds concurrently, while
 reporting and skipping individual failures.
+
+## Following
+
+The following tab has a source dropdown to show all followed posts or only one
+source. It shows recent posts from feeds listed in
+`src/data/following.json`. Add a name and website URL, and optionally an
+explicit `feedUrl` when discovery is insufficient. The existing six-hour
+GitHub Actions refresh and `pnpm refresh:friends` also refresh
+`src/data/following-updates.json`, taking up to 20 entries per source and
+linking to the original posts. These are public snapshots, not a private reader
+or an archive; they do not track read state. The site's own `/now` feeds remain
+limited to its own published updates. If a source cannot be fetched, has no discoverable feed, or returns a non-feed
+response, the refresh retains its last successful entries and logs a warning.
+A successful empty feed clears its entries. The deployment restores snapshots
+from the previously published `gh-pages` branch and saves the new snapshots
+there; the committed snapshots provide the initial fallback. Removed sources
+are not retained.

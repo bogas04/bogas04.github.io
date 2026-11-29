@@ -18,6 +18,8 @@ product decision.
 
 ## Working rules
 
+- Follow [Commit conventions](docs/commit-conventions.md) when creating commits.
+
 - Treat public URLs, documents, images, and feeds as compatibility contracts.
   Do not knowingly break them. Read [URL compatibility](docs/url-compatibility.md)
   before changing a route, slug, asset path, RSS, or sitemap behaviour.

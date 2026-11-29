@@ -2,6 +2,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import friendUpdates from "../data/friend-updates.json";
+import followingUpdates from "../data/following-updates.json";
+import followingSources from "../data/following.json";
 import Head from "next/head";
 import social from "../data/now-social.json";
 import { WEBSITE_URL } from "../constants";
@@ -34,9 +36,11 @@ type FriendUpdate = {
 const friends = social.friends as Friend[];
 const communities = social.communities as Community[];
 const updates = friendUpdates.items as FriendUpdate[];
+const following = followingUpdates.items as FriendUpdate[];
 const avatarPastels = ["#f6c4d7", "#d8edc8", "#cce5f7", "#f9e5ad", "#e1d3f2", "#f6d6b8"];
 const MY_UPDATES_HASH = "#my-updates";
 const FRIEND_UPDATES_HASH = "#updates-from-my-friends";
+const FOLLOWING_HASH = "#following";
 const FRIENDS_HASH = "#friends";
 const COMMUNITIES_HASH = "#communities";
 const isLocalAuthoring = process.env.NODE_ENV === "development";
@@ -166,13 +170,15 @@ function StreamAvatar({ author }: { author: string }) {
 }
 
 export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCount = 0, blogPostCount = 0 }: NowPostProps) {
-  const [activeUpdates, setActiveUpdates] = useState<"mine" | "friends">("mine");
+  const [activeUpdates, setActiveUpdates] = useState<"mine" | "friends" | "following">("mine");
+  const [followingSource, setFollowingSource] = useState("");
   const [centerView, setCenterView] = useState<"updates" | "friends" | "communities">("updates");
   const [showAllFriends, setShowAllFriends] = useState(false);
   const [showAllCommunities, setShowAllCommunities] = useState(false);
   const postUrl = post ? `${WEBSITE_URL}/now/${post.slug}` : `${WEBSITE_URL}/now`;
   const updatedAt = formatNowPageUpdate(post?.date);
   const myUpdates = nowPosts.length > 0 ? nowPosts : post ? [post] : [];
+  const streamUpdates = activeUpdates === "friends" ? updates : following.filter((update) => !followingSource || update.author === followingSource);
 
   useEffect(() => {
     const syncUpdatesTab = () => {
@@ -188,7 +194,7 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
       setActiveUpdates(
         window.location.hash === FRIEND_UPDATES_HASH || window.location.hash === "#friend-updates"
           ? "friends"
-          : "mine",
+          : window.location.hash === FOLLOWING_HASH ? "following" : "mine",
       );
     };
 
@@ -201,8 +207,8 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
     };
   }, []);
 
-  const selectUpdatesTab = (tab: "mine" | "friends") => {
-    const hash = tab === "mine" ? MY_UPDATES_HASH : FRIEND_UPDATES_HASH;
+  const selectUpdatesTab = (tab: "mine" | "friends" | "following") => {
+    const hash = tab === "mine" ? MY_UPDATES_HASH : tab === "friends" ? FRIEND_UPDATES_HASH : FOLLOWING_HASH;
     setActiveUpdates(tab);
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
   };
@@ -273,14 +279,15 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
           <div className="flex items-end gap-1 border-b border-[#b6c9df] px-1" role="tablist" aria-label="Updates">
             <button type="button" role="tab" aria-selected={activeUpdates === "mine"} onClick={() => selectUpdatesTab("mine")} className={`rounded-t-[4px] border border-b-0 px-2 py-1 text-[11px] font-bold ${activeUpdates === "mine" ? "border-[#b6c9df] bg-white text-black" : "border-[#b6c9df] bg-[#e7f0fa] text-[#075a9f]"}`}>my updates</button>
             <button type="button" role="tab" aria-selected={activeUpdates === "friends"} onClick={() => selectUpdatesTab("friends")} className={`rounded-t-[4px] border border-b-0 px-2 py-1 text-[11px] font-bold ${activeUpdates === "friends" ? "border-[#b6c9df] bg-white text-black" : "border-[#b6c9df] bg-[#e7f0fa] text-[#075a9f]"}`}>updates from my friends</button>
+            <button type="button" role="tab" aria-selected={activeUpdates === "following"} onClick={() => selectUpdatesTab("following")} className={`rounded-t-[4px] border border-b-0 px-2 py-1 text-[11px] font-bold ${activeUpdates === "following" ? "border-[#b6c9df] bg-white text-black" : "border-[#b6c9df] bg-[#e7f0fa] text-[#075a9f]"}`}>following</button>
           </div>
 
           {activeUpdates === "mine" ? <>
             {isLocalAuthoring && <NowComposer />}
             <Panel className="overflow-hidden p-0"><div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.map((update) => <li key={update.fileName} className="border-b border-[#e5ebf1] last:border-0"><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[2/1] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: update.html }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}</Panel>
           </> : <Panel className="overflow-hidden p-0">
-            <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span></div>
-            {updates.length > 0 ? <ol className="m-0 list-none p-0">{updates.map((update) => <li key={update.url} className="flex gap-2 border-b border-[#e5ebf1] px-3 py-1.5 last:border-0"><StreamAvatar author={update.author} /><div className="min-w-0"><div className="text-[11px] font-bold text-[#075a9f]">{update.author}</div><a href={update.url} className="block text-[11px] leading-[1.3] text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a><time className="mt-0.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No recent friend updates yet. The next GitHub Actions refresh will look for their feeds.</p>}
+            <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> {activeUpdates === "friends" ? <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span> : <select aria-label="Filter following by source" value={followingSource} onChange={(event) => setFollowingSource(event.target.value)} className="ml-1 max-w-full border border-[#c7d3df] bg-white px-1 py-px text-[10px] text-black"><option value="">all following</option>{followingSources.map((source) => <option key={source.url} value={source.name}>{source.name}</option>)}</select>}</div>
+            {streamUpdates.length > 0 ? <ol className="m-0 list-none p-0">{streamUpdates.map((update) => <li key={update.url} className="flex gap-2 border-b border-[#e5ebf1] px-3 py-1.5 last:border-0"><StreamAvatar author={update.author} /><div className="min-w-0"><div className="text-[11px] font-bold text-[#075a9f]">{update.author}</div><a href={update.url} className="block text-[11px] leading-[1.3] text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a><time className="mt-0.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">{activeUpdates === "following" && followingSource ? "No recent updates from this source yet." : "No recent updates yet. The next GitHub Actions refresh will look for feeds."}</p>}
           </Panel>}
           </> : centerView === "friends" ? <Panel className="p-3">
             <h2 className="mb-3 font-[Arial,Helvetica,sans-serif] text-[18px] font-bold text-black">my friends ({friends.length})</h2>

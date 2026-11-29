@@ -8,6 +8,10 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: workflow
@@ -39,12 +43,27 @@ jobs:
         run: |
           pnpm gallery:check
           pnpm gallery:build
+      - name: Restore previously deployed feed snapshots
+        run: |
+          remote_branch=$(git ls-remote --heads origin gh-pages)
+          if [ -n "$remote_branch" ]; then
+            git fetch --no-tags origin gh-pages
+            for snapshot in friend-updates following-updates; do
+              if git cat-file -e "FETCH_HEAD:_feed-snapshots/${snapshot}.json" 2>/dev/null; then
+                git show "FETCH_HEAD:_feed-snapshots/${snapshot}.json" > "src/data/${snapshot}.json"
+              fi
+            done
+          fi
       - name: 🫂 refresh friend updates
         run: pnpm refresh:friends
       - name: 🛠 build project
         run: pnpm run build:site
+      - name: Save feed snapshots in deployment
+        run: |
+          mkdir -p out/_feed-snapshots
+          cp src/data/friend-updates.json src/data/following-updates.json out/_feed-snapshots/
       - name: ✅ verify sitemap, feeds, and Telegram bot
-        run: node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs
+        run: node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs tests/unit/feed-refresh.test.mjs
       - name: 🚀 publish generated site to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
