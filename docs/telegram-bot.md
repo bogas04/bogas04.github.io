@@ -3,9 +3,8 @@
 ## Purpose
 
 Use one private Telegram bot command, `/now`, to publish a short update to the
-site's existing `/now` scrapbook. The current bot accepts text or one photo;
-multi-photo albums and video support are planned. Media is also added to a
-dedicated `now` album on `/images`. The Telegram command and the website route
+site's existing `/now` scrapbook. The bot accepts text, one photo, or a photo
+album of 2–10 images; video support is planned. Media is also added to a dedicated `now` album on `/images`. The Telegram command and the website route
 are separate interfaces to the same published content; there is no `/insta`
 command.
 
@@ -17,7 +16,8 @@ visitors. The static site and its GitHub Actions deployment remain unchanged.
 1. Send `/now <title>` on the first line and the description on subsequent
    lines in a private chat with the bot. Both are required. For a photo, put
    the same command, title and description in its caption. The description
-   retains Markdown links and line breaks; the title is not repeated in it.
+   retains Markdown links and line breaks, and converts Telegram's formatted
+   text links to Markdown; the title is not repeated in it.
    For example:
 
    ```text
@@ -26,15 +26,17 @@ visitors. The static site and its GitHub Actions deployment remain unchanged.
    ```
 2. If a photo is attached, the bot asks for image alt text before publishing.
    This keeps the gallery's accessibility requirement explicit rather than
-   guessing a description from the post text. A future multi-photo post will
-   ask for a description for each image.
+   guessing a description from the post text. For an album, reply after all
+   photos arrive with the total photo count on the first line and one alt
+   description per photo on each following line, in album order. The bot checks
+   the count before publishing and asks you to retry if items are still arriving.
 3. The bot acknowledges the update only after it has created the Git commit.
    The existing push-to-`main` workflow validates and deploys the site.
 
 Each successful command creates a published Markdown post in `src/blog` with
 the `now` keyword and a UTC timestamp. For a photo, it also creates a
 sanitized JPEG and a published image sidecar under `public/img/now`. The post
-shows the photo and links it to its canonical `/images/now/<id>/` gallery page.
+shows each photo and links it to its canonical `/images/now/<id>/` gallery page.
 For a video, the planned pipeline stores an MP4 and its poster image under
 `public` in the repository, and adds published gallery metadata. The `/now`
 post links to the playable gallery page. The `now` album is registered in
@@ -148,44 +150,24 @@ verify the static build, mobile playback, poster accessibility, and privacy
 checks with representative short clips. The proposed `public/video/now` path is
 not a current public URL until this feature is implemented.
 
-### Planned multi-photo gallery posts
+### Photo albums
 
-The current bot accepts one photo per `/now` post. Extend it to accept a
-Telegram photo album as one post, preserving the current single-photo flow.
+A Telegram album arrives as separate messages sharing a `media_group_id`. The
+Worker stores each message separately in KV and uses the `/now` caption as the
+post text. After the author supplies the expected count and one alt description
+per line, it sorts by Telegram message ID and checks that all items are visible
+before processing. KV is eventually consistent: if fewer items are visible,
+the author can retry the same reply. The declared count must match the album
+sent; the bot cannot infer an undisclosed missing item. Photo-only albums are
+supported, with 2–10 items, a 20 MB per-file limit and a 40 MB aggregate input
+and processed-output limit. Each image follows the same sanitization path as a
+single photo, and all images, sidecars, and the post go into one commit.
+Abandoned album data expires after one hour.
 
-- Send `/now <title>` and a description with a Telegram album of 2–10 photos. Telegram delivers
-  album items as separate messages linked by a shared `media_group_id`; buffer
-  them briefly in the existing KV namespace and process the group once all
-  items have arrived. See the [Telegram Bot API `Message` fields and media
-  groups](https://core.telegram.org/bots/api#message).
-- Use the caption on the album item that contains `/now` as the post text, and
-  preserve the order Telegram supplied. Reject mixed media groups in the first
-  version; photo albums and video albums should each have their own handling.
-- Ask for short alt text for each photo, in order, before publishing. Do not
-  substitute the post caption for image descriptions. If the prompt expires or
-  any image fails validation, discard the pending group and do not partially
-  publish it.
-- Run every photo through the existing image sanitation path. Apply both a
-  per-file limit and an aggregate limit so a large album cannot overwhelm
-  Worker memory or produce an unexpectedly large commit.
-- Create one `/now` Markdown post, one sanitized JPEG and sidecar per photo,
-  and one gallery update in a single Git commit. The post displays an ordered
-  strip of photos; each item links to its existing canonical
-  `/images/now/<id>/` page and participates in the album's previous/next
-  navigation.
-- Use a stable group key derived from the Telegram `media_group_id` for KV
-  buffering and duplicate protection. Keep webhook update IDs deduplicated too,
-  so Telegram retries or out-of-order delivery cannot create duplicate posts,
-  omit an item, or reorder the album.
-- Add a timeout and cleanup policy for abandoned pending groups, and test
-  delivery where webhook events arrive with delay or in a different order.
-  Acknowledge publication only after every photo and the post are committed
-  together.
-
-Implement multi-photo handling after the current single-photo flow is stable.
-The existing gallery already displays multiple images in the `now` album; this
-plan groups a Telegram album into one `/now` post and adds per-photo accessible
-descriptions. It does not introduce a new public route.
+The completed group and update IDs are recorded in KV to suppress later retries.
+KV is not an atomic lock: concurrent deliveries or a failure between the Git
+commit and the KV write can still duplicate a post. The existing single-photo
+flow has the same limitation.
 
 The Cloudflare Images binding must be exercised with real test inputs before
 launch. In particular, confirm orientation is baked into the pixels and the
@@ -199,11 +181,9 @@ instead of weakening the image privacy checks.
   `/now` composer. It does not create drafts.
 - A photo update is committed only after alt text is supplied and both the
   blog Markdown and image files can be written together.
-- The current bot handles a single photo or a text-only update. Multi-photo
-  grouping and video are not implemented; do not send them. The current Worker
-  does not explicitly reject all unsupported media, so a captioned video may
-  be published as text and an album may be treated as one photo. Oversized
-  photos, missing alt text, and malformed posts are not published.
+- Text, single photos, and photo albums are supported. Video is not implemented;
+  a captioned standalone video may be published as text. Mixed-media albums,
+  oversized photos, missing alt text, and malformed posts are not published.
 - A pending photo waits up to one hour for alt text. Successful update IDs are
   recorded in Cloudflare KV after the Git commit and before the confirmation.
   This suppresses later retries but is not an atomic lock: concurrent delivery

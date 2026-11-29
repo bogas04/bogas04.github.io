@@ -11,7 +11,7 @@ test("Telegram separates title and description for text and photo posts", async 
   const env = {
     TELEGRAM_WEBHOOK_SECRET: "secret", TELEGRAM_BOT_TOKEN: "token", TELEGRAM_CHAT_ID: "1", TELEGRAM_USER_ID: "2",
     GITHUB_OWNER: "owner", GITHUB_REPO: "repo", GITHUB_BRANCH: "main", GITHUB_APP_ID: "1", GITHUB_INSTALLATION_ID: "2", GITHUB_APP_PRIVATE_KEY: privateKey,
-    BOT_STATE: { get: async (key) => store.get(key), put: async (key, value) => store.set(key, value), delete: async (key) => store.delete(key) },
+    BOT_STATE: { get: async (key) => store.get(key), put: async (key, value) => store.set(key, value), delete: async (key) => store.delete(key), list: async ({ prefix }) => ({ keys: [...store.keys()].filter((key) => key.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) },
     IMAGES: { input: () => ({ transform: () => ({ output: async () => ({ response: () => new Response("jpeg", { headers: { "content-type": "image/jpeg" } }) }) }) }) },
   };
   const originalFetch = globalThis.fetch;
@@ -56,6 +56,37 @@ test("Telegram separates title and description for text and photo posts", async 
     assert.match(post.content, /\n\nA quiet walk\.\n\n\[!\[Trees at sunset\]/);
     const sidecar = blobs.find((blob) => blob.content?.includes('alt: "Trees at sunset"'));
     assert.match(sidecar.content, /\n\nA quiet walk\.\n$/);
+    const text = "/now Links\n😀 Read this article today.";
+    await send(5, { text, entities: [{ type: "text_link", offset: text.indexOf("this article"), length: "this article".length, url: "https://example.com/a(b)" }] });
+    assert.ok(blobs.some((blob) => blob.content?.includes("😀 Read [this article](https://example.com/a%28b%29) today.")));
+    await send(7, { media_group_id: "album-1", photo: [{ file_id: "second", file_size: 4 }] });
+    const caption = "/now Album\nSee this place.";
+    await send(6, { media_group_id: "album-1", caption, caption_entities: [{ type: "text_link", offset: caption.indexOf("this place"), length: 10, url: "https://example.com/" }], photo: [{ file_id: "first", file_size: 4 }] });
+    assert.match(replies.at(-1), /total number of photos/);
+    const beforeAlbum = blobs.length;
+    await send(8, { text: "3\nFirst alt\nSecond alt\nThird alt" });
+    assert.match(replies.at(-1), /2 of 3/);
+    assert.equal(blobs.length, beforeAlbum);
+    await send(9, { text: "2\nFirst alt\nSecond alt" });
+    const albumPost = blobs.find((blob) => blob.content?.includes('title: "Album"') && blob.content.includes("keywords: [now]"));
+    assert.match(albumPost.content, /See \[this place\]\(https:\/\/example\.com\/\)/);
+    assert.ok(albumPost.content.indexOf("![First alt]") < albumPost.content.indexOf("![Second alt]"));
+    assert.match(albumPost.content, /-01\.jpg/);
+    assert.match(albumPost.content, /-02\.jpg/);
+    const afterAlbum = blobs.length;
+    await send(7, { media_group_id: "album-1", photo: [{ file_id: "second", file_size: 4 }] });
+    await send(9, { text: "2\nFirst alt\nSecond alt" });
+    assert.equal(blobs.length, afterAlbum);
+    await send(10, { media_group_id: "mixed", caption: "/now Mixed\nSome media.", photo: [{ file_id: "first", file_size: 4 }] });
+    await send(11, { media_group_id: "mixed", video: { file_id: "video" } });
+    await send(12, { text: "2\nFirst alt\nSecond alt" });
+    assert.match(replies.at(-1), /unsupported media/);
+    assert.equal(blobs.length, afterAlbum);
+    await send(13, { media_group_id: "large", caption: "/now Large\nPhotos.", photo: [{ file_id: "first", file_size: 25 * 1024 * 1024 }] });
+    await send(14, { media_group_id: "large", photo: [{ file_id: "second", file_size: 25 * 1024 * 1024 }] });
+    await send(15, { text: "2\nFirst alt\nSecond alt" });
+    assert.match(replies.at(-1), /40 MB total/);
+    assert.equal(blobs.length, afterAlbum);
   } finally {
     globalThis.fetch = originalFetch;
   }

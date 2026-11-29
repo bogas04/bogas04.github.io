@@ -1,6 +1,7 @@
 const WEBHOOK_PATH = "/telegram/webhook";
 const MAX_TELEGRAM_FILE_BYTES = 20 * 1024 * 1024;
 const MAX_IMAGE_EDGE = 1440;
+const MAX_ALBUM_BYTES = 40 * 1024 * 1024;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -164,9 +165,8 @@ function dateStamp(date) {
 
 function blogMarkdown(title, body, createdAt, image) {
   const description = body.replace(/\s+/g, " ").slice(0, 180);
-  const content = image
-    ? `${body.trim()}\n\n[![${markdownImageAlt(image.alt)}](/img/now/${image.id}.jpg)](/images/now/${image.id}/)`
-    : body.trim();
+  const images = image ? (Array.isArray(image) ? image : [image]) : [];
+  const content = [body.trim(), ...images.map((item) => `[![${markdownImageAlt(item.alt)}](/img/now/${item.id}.jpg)](/images/now/${item.id}/)`)].join("\n\n");
   return `---\ntitle: ${quoteYaml(title)}\ndescription: ${quoteYaml(description)}\ndate: ${quoteYaml(createdAt.toISOString())}\ncategories: []\nkeywords: [now]\n---\n\n${content}\n`;
 }
 
@@ -236,7 +236,26 @@ async function registerTelegramWebhook(env) {
 function commandText(message) {
   const raw = message.text || message.caption || "";
   const match = raw.match(/^\/now(?:@bogas04_bot)?(?:\s+|$)/i);
-  return match ? raw.slice(match[0].length).trim() : null;
+  if (!match) return null;
+  const entities = message.text ? message.entities : message.caption_entities;
+  let formatted = raw;
+  // Telegram entity offsets are UTF-16 code units, as are JavaScript string offsets.
+  const bodyStart = raw.indexOf("\n", match[0].length);
+  const links = (entities || []).filter((entity) => entity.type === "text_link" && bodyStart >= 0 && entity.offset > bodyStart && entity.length > 0)
+    .sort((a, b) => b.offset - a.offset);
+  let nextOffset = raw.length;
+  for (const entity of links) {
+    const end = entity.offset + entity.length;
+    if (end > nextOffset || end > raw.length) continue;
+    let url;
+    try { url = new URL(entity.url); } catch { continue; }
+    if (!["http:", "https:"].includes(url.protocol)) continue;
+    const label = raw.slice(entity.offset, end).replace(/\\/g, "\\\\").replace(/\[/g, "\\[").replace(/\]/g, "\\]");
+    const href = url.href.replace(/\(/g, "%28").replace(/\)/g, "%29");
+    formatted = formatted.slice(0, entity.offset) + `[${label}](${href})` + formatted.slice(end);
+    nextOffset = entity.offset;
+  }
+  return formatted.slice(match[0].length).trim();
 }
 
 function largestPhoto(message) {
@@ -244,7 +263,7 @@ function largestPhoto(message) {
   return message.photo.reduce((largest, current) => current.file_size > (largest.file_size || 0) ? current : largest);
 }
 
-async function sanitizedPhoto(env, fileId) {
+async function sanitizedPhoto(env, fileId, budget) {
   const details = await telegramCall(env, "getFile", { file_id: fileId });
   if (!details.file_path || details.file_size > MAX_TELEGRAM_FILE_BYTES) {
     throw new Error("That photo is too large for this bot to download (20 MB maximum).");
@@ -253,6 +272,8 @@ async function sanitizedPhoto(env, fileId) {
   if (!response.ok) throw new Error("Telegram could not provide that photo.");
   const input = new Uint8Array(await response.arrayBuffer());
   if (!input.length || input.length > MAX_TELEGRAM_FILE_BYTES) throw new Error("That photo is too large or empty.");
+  budget.remaining -= input.length;
+  if (budget.remaining < 0) throw new Error("The album is too large (40 MB total maximum).");
 
   const optimized = await env.IMAGES.input(input)
     .transform({ width: MAX_IMAGE_EDGE, height: MAX_IMAGE_EDGE, fit: "scale-down", metadata: "none" })
@@ -306,7 +327,8 @@ async function commitFiles(env, files, commitMessage) {
   throw new Error("Could not update the repository after several concurrent changes.");
 }
 
-async function publish(env, message, { title, body }, altText, updateId) {
+async function publish(env, message, { title, body }, altText, updateId, albumMessages = null) {
+  if (await env.BOT_STATE.get(`done:${updateId}`)) return;
   const telegramDate = new Date((message.date || Math.floor(Date.now() / 1000)) * 1000);
   const id = `${dateStamp(telegramDate).replace(/-/g, "")}-${String(message.message_id).padStart(6, "0")}-${safeSlug(title).slice(0, 24)}`;
   const files = [{
@@ -314,16 +336,29 @@ async function publish(env, message, { title, body }, altText, updateId) {
     content: "",
   }];
   let photoId = null;
-  const photo = largestPhoto(message);
-  if (photo) {
-    if (!altText) throw new Error("Please reply with a short description of what is visible in the photo.");
-    photoId = id;
-    const image = await sanitizedPhoto(env, photo.file_id);
-    files[0].content = blogMarkdown(title, body, telegramDate, { id: photoId, alt: altText });
-    files.push(
-      { path: `public/img/now/${photoId}.jpg`, content: base64Bytes(image), encoding: "base64" },
-      { path: `public/img/now/${photoId}.md`, content: imageSidecar(title, altText, telegramDate, body) },
-    );
+  const photos = albumMessages || (largestPhoto(message) ? [message] : []);
+  if (photos.length) {
+    const descriptions = Array.isArray(altText) ? altText : [altText];
+    if (descriptions.length !== photos.length || descriptions.some((value) => !value)) throw new Error("Please provide an alt description for each photo.");
+    if (photos.reduce((total, item) => total + (largestPhoto(item)?.file_size || 0), 0) > MAX_ALBUM_BYTES) throw new Error("The album is too large (40 MB total maximum).");
+    const images = [];
+    let outputBytes = 0;
+    const inputBudget = { remaining: MAX_ALBUM_BYTES };
+    for (let index = 0; index < photos.length; index++) {
+      const photo = largestPhoto(photos[index]);
+      if (!photo) throw new Error("Only photo albums are supported.");
+      const imageId = photos.length === 1 ? id : `${id}-${String(index + 1).padStart(2, "0")}`;
+      const image = await sanitizedPhoto(env, photo.file_id, inputBudget);
+      outputBytes += image.length;
+      if (outputBytes > MAX_ALBUM_BYTES) throw new Error("The processed album is too large (40 MB total maximum).");
+      images.push({ id: imageId, alt: descriptions[index] });
+      files.push(
+        { path: `public/img/now/${imageId}.jpg`, content: base64Bytes(image), encoding: "base64" },
+        { path: `public/img/now/${imageId}.md`, content: imageSidecar(title, descriptions[index], telegramDate, body) },
+      );
+    }
+    photoId = images[0].id;
+    files[0].content = blogMarkdown(title, body, telegramDate, images);
     const token = await githubToken(env);
     const branch = env.GITHUB_BRANCH;
     const currentIndex = await getFile(token, env, "public/img/now/index.md", branch);
@@ -365,6 +400,22 @@ async function processUpdate(env, update) {
     return;
   }
 
+  if (message.media_group_id) {
+    const group = String(message.media_group_id);
+    const prefix = `album:${message.chat.id}:${group}:`;
+    if (await env.BOT_STATE.get(`album-done:${message.chat.id}:${group}`)) return;
+    // Each message has its own key: concurrent webhook writes cannot overwrite siblings.
+    await env.BOT_STATE.put(`${prefix}${String(message.message_id).padStart(20, "0")}`, JSON.stringify(message), { expirationTtl: 60 * 60 });
+    const text = commandText(message);
+    if (text !== null) {
+      const post = parsePost(text);
+      if (!post) { await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: instructions }); return; }
+      await env.BOT_STATE.put(`pending:${message.chat.id}`, JSON.stringify({ message, post, updateId: update.update_id, group }), { expirationTtl: 60 * 60 });
+      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "For this photo album, reply with the total number of photos on the first line, then one alt description per photo on separate lines, in album order. Send the reply after the entire album has arrived." });
+    }
+    return;
+  }
+
   const text = commandText(message);
   if (text !== null) {
     const post = parsePost(text);
@@ -385,11 +436,35 @@ async function processUpdate(env, update) {
   const pendingRaw = await env.BOT_STATE.get(`pending:${message.chat.id}`);
   if (!pendingRaw) return;
   const altText = (message.text || "").trim();
-  if (!altText || altText.length > 500) {
+  const pending = JSON.parse(pendingRaw);
+  if (!pending.group && (!altText || altText.length > 500)) {
     await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "Please reply with a plain text image description, up to 500 characters." });
     return;
   }
-  const pending = JSON.parse(pendingRaw);
+  if (pending.group) {
+    const lines = (message.text || "").split(/\r?\n/).map((line) => line.trim());
+    const count = Number(lines.shift());
+    if (!Number.isInteger(count) || count < 2 || count > 10 || lines.length !== count || lines.some((line) => !line || line.length > 500)) {
+      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "Reply with the photo count (2–10) on the first line, followed by one non-empty alt description per photo, each up to 500 characters." });
+      return;
+    }
+    const prefix = `album:${message.chat.id}:${pending.group}:`;
+    const listed = await env.BOT_STATE.list({ prefix });
+    const album = (await Promise.all(listed.keys.map((key) => env.BOT_STATE.get(key.name)))).filter(Boolean).map(JSON.parse).sort((a, b) => a.message_id - b.message_id);
+    if (album.length !== count || !listed.list_complete) {
+      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: `I can see ${album.length} of ${count} photos so far. Please retry the same reply shortly; nothing has been published.` });
+      return;
+    }
+    if (album.some((item) => !largestPhoto(item))) {
+      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "This album contains unsupported media. Please resend photos only." });
+      return;
+    }
+    await publish(env, pending.message, pending.post, lines, pending.updateId, album);
+    await env.BOT_STATE.put(`album-done:${message.chat.id}:${pending.group}`, "1", { expirationTtl: 60 * 60 * 24 * 30 });
+    await env.BOT_STATE.put(updateKey, "1", { expirationTtl: 60 * 60 * 24 * 30 });
+    await env.BOT_STATE.delete(`pending:${message.chat.id}`);
+    return;
+  }
   // Preserve photo posts that were awaiting alt text before this Worker update.
   const post = pending.post || { title: safeTitle(pending.text), body: pending.text };
   await publish(env, pending.message, post, altText, pending.updateId);

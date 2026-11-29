@@ -28,8 +28,9 @@ older/newer pager or a nested scroll area. Individual `/now/<slug>` routes
 remain available as canonical links to each update.
 The static build publishes the 20 most recent published updates as RSS at
 `/now.xml` and Atom at `/now.atom`, linked below the communities panel. Drafts
-are excluded. Images in scrapbook entries are cropped to a 2:1 landscape frame
-using `object-fit: cover`; this changes presentation, not the source image. On
+are excluded. Consecutive linked images in an entry form a horizontally
+scrollable, keyboard-accessible photo carousel; single images remain inline.
+Both use 4:3 landscape frames with `object-fit: cover`; this changes presentation, not the source image. On
 narrow screens the profile photo sits beside the introduction.
 
 ## Local composer

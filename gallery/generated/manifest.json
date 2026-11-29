@@ -77,12 +77,13 @@
       "category": "random",
       "cover": "20261121-000005-journaling",
       "startDate": "2026-11-21",
-      "endDate": "2026-11-27",
+      "endDate": "2026-11-29",
       "images": [
         "20261121-000005-journaling",
         "20261122-000009-meh-but-interesting",
         "20261123-000016-missing-galle",
-        "20261127-000020-weirdly-obsessed-with-sh"
+        "20261127-000020-weirdly-obsessed-with-sh",
+        "20261129-000024-thinking-about-that-rain"
       ]
     },
     {
@@ -2037,6 +2038,25 @@
       "thumbUrl": "/img/now/20261127-000020-weirdly-obsessed-with-sh.jpg",
       "displayUrl": "/img/now/20261127-000020-weirdly-obsessed-with-sh.jpg",
       "fallbackUrl": "/img/now/20261127-000020-weirdly-obsessed-with-sh.jpg"
+    },
+    {
+      "id": "20261129-000024-thinking-about-that-rain",
+      "album": "now",
+      "albumTitle": "now",
+      "category": "random",
+      "title": "Thinking about that rainy day of Indie Web Blr on Diwali 2026.",
+      "alt": "Sharp angles, cascading walls, and an empty bench.",
+      "caption": "It was quite an impactful day for me. I met familiar faces after a long while, after some internal turmoil in personal life. I met them with a new hair cut, my first hair cut of life (!). We talked about slash pages, self expression, and had a very cosy and warm post meetup hangout session. I wished that evening never ended. Indie Web Club has been an inflection point in my journey of self-expression and discovery. The fact that you’re reading this post on my website, is a clear sign that I think it matters (to me) that I’ve my own website, with my own domain, with a custom slash page with my intentionalities, and that I care you get to read this snapshot of my life. The more I express myself, the more authentic I become in various facets of my life.",
+      "takenAt": "2026-11-29",
+      "location": "",
+      "featured": false,
+      "width": 960,
+      "height": 1280,
+      "aspectRatio": 0.75,
+      "photoUrl": "/images/now/20261129-000024-thinking-about-that-rain/",
+      "thumbUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg",
+      "displayUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg",
+      "fallbackUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg"
     },
     {
       "id": "A Plague Tale_ Innocence-2021_06_04-08_48_42",
