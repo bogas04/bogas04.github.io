@@ -3,6 +3,19 @@ import { expect, test } from "@playwright/test";
 const isDesktop = (projectName: string) => projectName === "desktop";
 const isMobile = (projectName: string) => projectName === "mobile";
 
+test("mobile gallery keeps game captures in the screenshots folder", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), "This assertion covers the mobile-only gallery.");
+  await page.goto("/images/");
+  const navigation = page.getByRole("navigation", { name: "Gallery views and albums" });
+  await expect(navigation.getByRole("link", { name: /a plague tale innocence/i })).toHaveCount(0);
+  const track = page.locator('[aria-label="Gallery views and albums"] + div');
+  await expect(track.locator(':scope > div').first().locator('a[href^="/images/screenshots/"]')).toHaveCount(0);
+  await navigation.getByRole("button", { name: "albums" }).click();
+  await track.getByRole("link", { name: "screenshots" }).click();
+  await expect(page).toHaveURL(/\/images\/screenshots\/?$/);
+  await expect(page.getByRole("link", { name: /a plague tale innocence/i })).toBeVisible();
+});
+
 test("image gallery routes use canonical img files and human-friendly photo labels", async ({ page }, testInfo) => {
   await page.goto("/images/ireland/");
   if (isMobile(testInfo.project.name)) {

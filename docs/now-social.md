@@ -26,6 +26,9 @@ file, so visitors can suggest entries through a normal repository change.
 scrapbook feed that expands to fit its content. Do not replace the feed with an
 older/newer pager or a nested scroll area. Individual `/now/<slug>` routes
 remain available as canonical links to each update.
+The static build publishes the 20 most recent published updates as RSS at
+`/now.xml` and Atom at `/now.atom`, linked below the communities panel. Drafts
+are excluded.
 
 ## Local composer
 

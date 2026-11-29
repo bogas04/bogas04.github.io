@@ -3,6 +3,30 @@ import { expect, test } from "@playwright/test";
 const isDesktop = (projectName: string) => projectName === "desktop";
 const isMobile = (projectName: string) => projectName === "mobile";
 
+test("feeds restores its scroll position after returning from an update", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), "This checks the mobile feeds layout.");
+  await page.goto("/feeds/");
+  const update = page.getByRole("heading", { name: "Now / scrapbook" }).locator("..").getByRole("link").first();
+  await update.scrollIntoViewIfNeeded();
+  const position = await page.evaluate(() => window.scrollY);
+  expect(position).toBeGreaterThan(0);
+  await update.click();
+  await expect(page).toHaveURL(/\/now\//);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/feeds\/?$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(position, -1);
+});
+
+test("feed image previews load as small local assets", async ({ page }) => {
+  await page.goto("/feeds/");
+  const previews = page.locator('img[src^="/feed-previews/"]');
+  await expect(previews).toHaveCount(6);
+  for (const image of await previews.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(240);
+  }
+});
+
 test("homepage presents the essential profile content and navigation", async ({
   page,
 }) => {
@@ -19,6 +43,24 @@ test("homepage presents the essential profile content and navigation", async ({
     "href",
     "/blog/",
   );
+});
+
+test("homepage navigation keeps the requested two-two-three-two rows", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Find me online" });
+  const rows = [
+    ["now", "blog"], ["images", "plays"],
+    ["random", "feeds", "slashes"], ["linkedin", "github"],
+  ];
+  let previousTop = -1;
+  for (const row of rows) {
+    const boxes = await Promise.all(row.map((name) => nav.getByRole("link", { name: new RegExp(`^${name} `, "i") }).boundingBox()));
+    expect(boxes.every(Boolean)).toBe(true);
+    const tops = boxes.map((box) => Math.round(box!.y));
+    expect(new Set(tops).size).toBe(1);
+    expect(tops[0]).toBeGreaterThan(previousTop);
+    previousTop = tops[0];
+  }
 });
 
 test("now navigation returns from friends to scrapbook updates without scrolling", async ({ page }) => {

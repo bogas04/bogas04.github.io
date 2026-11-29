@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { getGalleryManifest } from "../src/utils/gallery-server.ts";
 
 const WEBSITE_URL = "https://bogas04.fyi";
 const OUTPUT_DIRECTORY = path.join(process.cwd(), "out");
@@ -14,7 +15,7 @@ function findHtmlFiles(directory: string): string[] {
 
 function toPageUrl(filePath: string): string | null {
   const relativePath = path.relative(OUTPUT_DIRECTORY, filePath);
-  if (relativePath === "404.html" || relativePath === path.join("stats", "index.html") || relativePath.startsWith("_next")) return null;
+  if (relativePath === "404.html" || relativePath === path.join("stats", "index.html") || relativePath === path.join("random", "index.html") || relativePath.startsWith("_next")) return null;
 
   const pathname = relativePath
     .replace(/\\/g, "/")
@@ -29,9 +30,17 @@ function escapeXml(value: string): string {
 }
 
 function main(): void {
+  const manifestPath = path.join(process.cwd(), "gallery", "generated", "manifest.json");
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error("Gallery manifest missing; run pnpm gallery:build before generating the sitemap.");
+  }
+  // Photo routes can be nested at any depth, so use the manifest rather than
+  // inferring which /images paths are albums from their number of segments.
+  const photoPaths = new Set(getGalleryManifest().images.map((image) => decodeURIComponent(image.photoUrl).replace(/\/$/, "")));
   const urls = findHtmlFiles(OUTPUT_DIRECTORY)
     .map(toPageUrl)
-    .filter((url): url is string => Boolean(url))
+    .filter((url): url is string => url !== null)
+    .filter((url) => !photoPaths.has(decodeURIComponent(new URL(url).pathname).replace(/\/$/, "")))
     .sort();
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',

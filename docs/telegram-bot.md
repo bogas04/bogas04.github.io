@@ -14,10 +14,16 @@ visitors. The static site and its GitHub Actions deployment remain unchanged.
 
 ## Proposed flow
 
-1. Send `/now <post text>` in a private chat with the bot. A photo can be sent
-   with the same command and text in its caption. The planned video flow will
-   accept a video with a caption in the same way. Links and line breaks in the
-   post text are retained as Markdown content.
+1. Send `/now <title>` on the first line and the description on subsequent
+   lines in a private chat with the bot. Both are required. For a photo, put
+   the same command, title and description in its caption. The description
+   retains Markdown links and line breaks; the title is not repeated in it.
+   For example:
+
+   ```text
+   /now A quiet morning
+   Coffee, sunshine, and a good book.
+   ```
 2. If a photo is attached, the bot asks for image alt text before publishing.
    This keeps the gallery's accessibility requirement explicit rather than
    guessing a description from the post text. A future multi-photo post will

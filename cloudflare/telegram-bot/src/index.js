@@ -139,6 +139,13 @@ function safeTitle(text) {
   return firstLine.replace(/^#+\s*/, "").slice(0, 100);
 }
 
+function parsePost(text) {
+  const [firstLine, ...remainingLines] = text.split(/\r?\n/);
+  const title = safeTitle(firstLine || "");
+  const body = remainingLines.join("\n").trim();
+  return title && body ? { title, body } : null;
+}
+
 function safeSlug(text) {
   return text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "moment";
 }
@@ -299,9 +306,8 @@ async function commitFiles(env, files, commitMessage) {
   throw new Error("Could not update the repository after several concurrent changes.");
 }
 
-async function publish(env, message, text, altText, updateId) {
+async function publish(env, message, { title, body }, altText, updateId) {
   const telegramDate = new Date((message.date || Math.floor(Date.now() / 1000)) * 1000);
-  const title = safeTitle(text);
   const id = `${dateStamp(telegramDate).replace(/-/g, "")}-${String(message.message_id).padStart(6, "0")}-${safeSlug(title).slice(0, 24)}`;
   const files = [{
     path: `src/blog/now ${id}.md`,
@@ -313,10 +319,10 @@ async function publish(env, message, text, altText, updateId) {
     if (!altText) throw new Error("Please reply with a short description of what is visible in the photo.");
     photoId = id;
     const image = await sanitizedPhoto(env, photo.file_id);
-    files[0].content = blogMarkdown(title, text, telegramDate, { id: photoId, alt: altText });
+    files[0].content = blogMarkdown(title, body, telegramDate, { id: photoId, alt: altText });
     files.push(
       { path: `public/img/now/${photoId}.jpg`, content: base64Bytes(image), encoding: "base64" },
-      { path: `public/img/now/${photoId}.md`, content: imageSidecar(title, altText, telegramDate, text) },
+      { path: `public/img/now/${photoId}.md`, content: imageSidecar(title, altText, telegramDate, body) },
     );
     const token = await githubToken(env);
     const branch = env.GITHUB_BRANCH;
@@ -332,7 +338,7 @@ async function publish(env, message, text, altText, updateId) {
       content: currentIndex ? updateAlbumDates(currentIndex, photoId, telegramDate) : freshAlbum(photoId, telegramDate),
     });
   } else {
-    files[0].content = blogMarkdown(title, text, telegramDate, null);
+    files[0].content = blogMarkdown(title, body, telegramDate, null);
   }
   const commitUrl = await commitFiles(env, files, `now: ${title.slice(0, 60)}`);
   await env.BOT_STATE.put(`done:${updateId}`, "1", { expirationTtl: 60 * 60 * 24 * 30 });
@@ -350,26 +356,28 @@ async function processUpdate(env, update) {
   const updateKey = `done:${update.update_id}`;
   if (await env.BOT_STATE.get(updateKey)) return;
 
+  const instructions = "Send /now followed by a title on the first line and a description on the next line. Attach one photo if you like.\n\nExample:\n/now A quiet morning\nCoffee and a little sunshine.";
   if (message.text === "/start" || message.text === "/start@bogas04_bot") {
     await telegramCall(env, "sendMessage", {
       chat_id: message.chat.id,
-      text: "Send /now followed by the update text. Attach one photo if you want it in the now album.",
+      text: instructions,
     });
     return;
   }
 
   const text = commandText(message);
   if (text !== null) {
-    if (!text) {
-      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "Send /now followed by the update text. Attach one photo if you want it in the now album." });
+    const post = parsePost(text);
+    if (!post) {
+      await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: instructions });
       return;
     }
     const photo = largestPhoto(message);
     if (!photo) {
-      await publish(env, message, text, "", update.update_id);
+      await publish(env, message, post, "", update.update_id);
       return;
     }
-    await env.BOT_STATE.put(`pending:${message.chat.id}`, JSON.stringify({ message, text, updateId: update.update_id }), { expirationTtl: 60 * 60 });
+    await env.BOT_STATE.put(`pending:${message.chat.id}`, JSON.stringify({ message, post, updateId: update.update_id }), { expirationTtl: 60 * 60 });
     await telegramCall(env, "sendMessage", { chat_id: message.chat.id, text: "Reply with a short alt description of what is visible in the photo. The post will publish after that." });
     return;
   }
@@ -382,7 +390,9 @@ async function processUpdate(env, update) {
     return;
   }
   const pending = JSON.parse(pendingRaw);
-  await publish(env, pending.message, pending.text, altText, pending.updateId);
+  // Preserve photo posts that were awaiting alt text before this Worker update.
+  const post = pending.post || { title: safeTitle(pending.text), body: pending.text };
+  await publish(env, pending.message, post, altText, pending.updateId);
   await env.BOT_STATE.delete(`pending:${message.chat.id}`);
 }
 

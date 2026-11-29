@@ -43,7 +43,7 @@ function Fields({ value, onChange, path = "" }: { value: Value; onChange: (value
   const label = /^\d+$/.test(lastPart)
     ? `${labelFor(pathParts.at(-2) || "Item")} ${Number(lastPart) + 1}`
     : labelFor(lastPart);
-  if (path === "icon" && typeof value === "string") return <select aria-label={label} className={inputClass} value={value} onChange={(event) => onChange(event.target.value)}>{["now", "blog", "images", "plays", "linkedin", "github"].map((icon) => <option key={icon} value={icon}>{icon}</option>)}</select>;
+  if (path === "icon" && typeof value === "string") return <select aria-label={label} className={inputClass} value={value} onChange={(event) => onChange(event.target.value)}>{["now", "blog", "images", "plays", "random", "feeds", "slashes", "linkedin", "github"].map((icon) => <option key={icon} value={icon}>{icon}</option>)}</select>;
   if (typeof value === "boolean") return <input aria-label={label} type="checkbox" checked={value} onChange={(event) => onChange(event.target.checked)} />;
   if (typeof value === "number") return <input aria-label={label} className={inputClass} type="number" step="any" value={value} onChange={(event) => onChange(event.target.valueAsNumber)} />;
   if (typeof value !== "string") return null;
@@ -54,7 +54,7 @@ function Fields({ value, onChange, path = "" }: { value: Value; onChange: (value
 
 function validate(content: HomeContent): string | null {
   if (content.settings.length !== 1 || !content.settings[0].name || !content.settings[0].intro) return "The home page needs a name and introduction.";
-  if (content.heroLinks.some((link) => !link.label || !link.href || !["now", "blog", "images", "plays", "linkedin", "github"].includes(link.icon))) return "Home links need a label, destination and available icon.";
+  if (content.heroLinks.some((link) => !link.label || !link.href || !["now", "blog", "images", "plays", "random", "feeds", "slashes", "linkedin", "github"].includes(link.icon))) return "Home links need a label, destination and available icon.";
   if (content.education.some((school) => !school.name || !school.website || !school.websiteLabel)) return "Education entries need a name, website and website label.";
   if (!content.workExperience.length) return "Keep at least one work entry for the timeline.";
   const ids = new Set<string>();

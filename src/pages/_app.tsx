@@ -23,7 +23,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       replace.call(history, { ...history.state, [key]: 0 }, "");
     }
     history.pushState = function (state, unused, url) {
-      if (window.location.pathname.startsWith("/images") && history.state) {
+      if ((window.location.pathname.startsWith("/images") || /^\/feeds\/?$/.test(window.location.pathname)) && history.state) {
         replace.call(history, { ...history.state, __galleryScroll: [window.scrollX, window.scrollY] }, "");
       }
       const nextState = state && typeof state === "object" ? { ...state, [key]: currentPosition() + 1 } : state;

@@ -10,6 +10,9 @@ Current directions:
 - Blog: easy reading takes priority.
 - `/plays`: a modern Xbox-inspired games dashboard. See [Plays design](plays-design.md).
 - Image gallery: Metro or Windows Phone inspired presentation.
+- `/feeds`: an iGoogle-inspired start page with a personal gallery wallpaper,
+  site search and feed gadgets. See [Feeds directory](feeds.md).
+- `/slashes`: a Mac OS X Leopard Finder-inspired directory, with an early iPhone Settings-inspired mobile view. See [Slash page directory](slashes.md).
 - `/now`: an early Orkut scrapbook. Use a blue utility header, pink Orkut-like
   wordmark treatment, compact Arial typography, thin blue borders, black and
   gray body copy, small beveled controls, a left profile rail using

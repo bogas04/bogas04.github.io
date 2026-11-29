@@ -46,6 +46,21 @@ export interface GalleryManifest {
   images: GalleryImage[];
 }
 
+export function getFeedPreviewUrl(image: Pick<GalleryImage, "album" | "id">): string {
+  return `/feed-previews/${encodeURIComponent(image.album.replaceAll("/", "--"))}--${encodeURIComponent(image.id)}.webp`;
+}
+
+/** Match the ordering and capture-date fallback used by gallery feeds. */
+export function getGalleryFeedImages<T extends Pick<GalleryImage, "takenAt" | "album" | "photoUrl"> & { category: string }>(manifest: { albums: Pick<GalleryAlbum, "id" | "startDate">[]; images: T[] }, screenshots: boolean) {
+  const albumDates = new Map(manifest.albums.map((album) => [album.id, album.startDate]));
+  return manifest.images.filter((image) => (image.category === "screenshots") === screenshots).map((image) => {
+    const rawDate = image.takenAt || albumDates.get(image.album) || "";
+    const parsedDate = rawDate ? new Date(rawDate) : null;
+    const date = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : null;
+    return { image, date };
+  }).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0) || a.image.photoUrl.localeCompare(b.image.photoUrl));
+}
+
 export type GalleryBrowseManifest = Omit<GalleryManifest, "images"> & { images: GalleryBrowseImage[] };
 
 // Compact page data avoids repeating field names and album paths for every photo.

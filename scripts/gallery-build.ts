@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
+import { getGalleryFeedImages, getFeedPreviewUrl } from "../src/utils/gallery.ts";
 
 import {
   GENERATED_DIRECTORY,
@@ -137,6 +139,23 @@ async function main(): Promise<void> {
     folders: folder.folders.sort(),
     albums: folder.albums.sort(),
   })).sort((a, b) => a.id.localeCompare(b.id));
+
+  // Only the six feed gadget images need small, square derivatives. Keep the
+  // original gallery assets untouched and avoid re-encoding unchanged files.
+  const previewDirectory = path.join(process.cwd(), "public", "feed-previews");
+  fs.mkdirSync(previewDirectory, { recursive: true });
+  const previewImages = [false, true].flatMap((screenshots) => getGalleryFeedImages(manifest, screenshots).slice(0, 3));
+  const keep = new Set(previewImages.map(({ image }) => decodeURIComponent(path.basename(getFeedPreviewUrl(image)))));
+  for (const name of fs.readdirSync(previewDirectory)) {
+    if (!keep.has(name)) fs.unlinkSync(path.join(previewDirectory, name));
+  }
+  for (const { image } of previewImages) {
+    const source = path.join(process.cwd(), "public", decodeURIComponent(image.displayUrl));
+    const destination = path.join(previewDirectory, decodeURIComponent(path.basename(getFeedPreviewUrl(image))));
+    if (!fs.existsSync(destination) || fs.statSync(source).mtimeMs > fs.statSync(destination).mtimeMs) {
+      await sharp(source).resize(240, 240, { fit: "cover" }).webp({ quality: 75 }).toFile(destination);
+    }
+  }
 
   const temporaryManifest = path.join(GENERATED_DIRECTORY, `manifest.${process.pid}.tmp`);
   fs.writeFileSync(

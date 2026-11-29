@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Head from "next/head";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
@@ -173,6 +174,7 @@ function PhotoPage({ manifest, album, image, previousImage, nextImage }: Require
 }
 
 export default function GalleryPathPage(props: GalleryPageProps) {
+  if (props.kind === "folder" && props.folder?.id === "screenshots") return <><Head><link rel="alternate" type="application/rss+xml" title="Game screenshots (RSS)" href="/screenshots.xml" /><link rel="alternate" type="application/atom+xml" title="Game screenshots (Atom)" href="/screenshots.atom" /></Head><FolderPage manifest={props.manifest} folder={props.folder} /></>;
   if (props.kind === "album" && props.album) return <AlbumPage manifest={props.manifest} album={props.album} />;
   if (props.kind === "folder" && props.folder) return <FolderPage manifest={props.manifest} folder={props.folder} />;
   if (props.kind === "photo" && props.album && props.image) return <PhotoPage manifest={props.manifest} album={props.album} image={props.image} previousImage={props.previousImage} nextImage={props.nextImage} />;

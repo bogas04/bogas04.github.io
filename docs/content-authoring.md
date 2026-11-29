@@ -182,6 +182,11 @@ During each build:
 
 The `/images` timeline groups all published images by calendar year. Individual
 image and album metadata retains their more specific dates.
+The year picker and mobile gallery navigation use immediate scrolling when the
+visitor requests reduced motion.
+On mobile, screenshot images and nested game albums are omitted from the index
+timeline and swipe navigation; the screenshots folder remains in Albums and
+links to the nested game albums. Desktop browsing is unchanged.
 
 The gallery index sends a compact form of this manifest as page data and restores
 its image fields for rendering. Photo pages only receive their navigation and

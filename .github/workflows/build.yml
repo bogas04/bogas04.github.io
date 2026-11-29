@@ -43,6 +43,8 @@ jobs:
         run: pnpm refresh:friends
       - name: 🛠 build project
         run: pnpm run build:site
+      - name: ✅ verify sitemap, feeds, and Telegram bot
+        run: node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs
       - name: 🚀 publish generated site to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

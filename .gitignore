@@ -1,6 +1,7 @@
 .next
 /out
 /gallery/generated
+/public/feed-previews
 *.tsbuildinfo
 .DS_Store
 /node_modules/

@@ -86,7 +86,7 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
           If you&apos;re interested in sporadic writing about React, React Native,
           and emotions, then you&apos;ve come to the right place. There&apos;s{" "}
           <a href="/blog.xml">/blog.xml</a> and <a href="/blog.atom">/blog.atom</a>{" "}
-          support as well!
+          support as well! See <Link href="/feeds/">all feeds</Link> for more ways to follow along.
         </p>
       )}
 

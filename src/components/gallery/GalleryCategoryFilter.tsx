@@ -210,7 +210,7 @@ function AllPhotosView({ manifest }: { manifest: GalleryBrowseManifest }) {
         if (selectedSection) {
           window.scrollTo({
             top: Math.max(0, window.scrollY + selectedSection.getBoundingClientRect().top - 96),
-            behavior: "smooth",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           });
         }
         pendingDateScroll.current = null;
@@ -365,7 +365,7 @@ function MobileGallerySidebar({
     const navBounds = nav.getBoundingClientRect();
     const itemBounds = item.getBoundingClientRect();
     const leftScroll = nav.scrollLeft + itemBounds.left - navBounds.left - 32;
-    nav.scrollTo({ left: Math.max(0, leftScroll), behavior: "smooth" });
+    nav.scrollTo({ left: Math.max(0, leftScroll), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [activePaneIndex]);
 
   return (
@@ -419,20 +419,28 @@ function MobileGallerySidebar({
 }
 
 function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
+  const mobileManifest = useMemo(() => ({
+    ...manifest,
+    albums: manifest.albums.filter((album) => album.category !== "screenshots"),
+    images: manifest.images.filter((image) => !manifest.albums.some((album) => album.id === image.album && album.category === "screenshots")),
+  }), [manifest]);
+  // Folder covers are needed in the albums view, but screenshots stay out of the timeline.
+  const albumManifest = useMemo(() => ({ ...mobileManifest, images: manifest.images }), [mobileManifest, manifest.images]);
   const router = useRouter();
   const [activePaneIndex, setActivePaneIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
-  const paneCount = manifest.albums.length + 2;
+  const leavingGalleryRef = useRef(false);
+  const paneCount = mobileManifest.albums.length + 2;
 
   const pathForPane = (paneIndex: number) => {
-    const album = manifest.albums[paneIndex - 2];
+    const album = mobileManifest.albums[paneIndex - 2];
     if (album) return `/images/?album=${encodeURIComponent(album.id)}`;
     return paneIndex === 1 ? "/images/?view=albums" : "/images/";
   };
 
   const paneIndexForPath = () => {
     const parameters = new URLSearchParams(router.asPath.split("?")[1] || "");
-    const albumIndex = manifest.albums.findIndex((album) => album.id === parameters.get("album"));
+    const albumIndex = mobileManifest.albums.findIndex((album) => album.id === parameters.get("album"));
     if (albumIndex !== -1) return albumIndex + 2;
     return parameters.get("view") === "albums" ? 1 : 0;
   };
@@ -440,7 +448,7 @@ function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
   const scrollToPane = (paneIndex: number, behavior: ScrollBehavior) => {
     trackRef.current?.scrollTo({
       left: paneIndex * (trackRef.current.clientWidth || 0),
-      behavior,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : behavior,
     });
   };
 
@@ -459,9 +467,22 @@ function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
     return () => cancelAnimationFrame(frame);
   }, [router.asPath]);
 
+  useEffect(() => {
+    const start = (url: string) => {
+      if (!/^\/images\/?(?:\?|#|$)/.test(url)) leavingGalleryRef.current = true;
+    };
+    const reset = () => { leavingGalleryRef.current = false; };
+    router.events.on("routeChangeStart", start);
+    router.events.on("routeChangeError", reset);
+    return () => {
+      router.events.off("routeChangeStart", start);
+      router.events.off("routeChangeError", reset);
+    };
+  }, [router.events]);
+
   const handleTrackScroll = () => {
     const track = trackRef.current;
-    if (!track || !track.clientWidth) return;
+    if (leavingGalleryRef.current || !track || !track.clientWidth) return;
     const nextPaneIndex = Math.max(0, Math.min(paneCount - 1, Math.round(track.scrollLeft / track.clientWidth)));
     if (nextPaneIndex !== activePaneIndex) {
       selectPane(nextPaneIndex);
@@ -470,23 +491,23 @@ function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
 
   return (
     <div>
-      <MobileGallerySidebar albums={manifest.albums} activePaneIndex={activePaneIndex} onPaneChange={selectPane} />
+      <MobileGallerySidebar albums={mobileManifest.albums} activePaneIndex={activePaneIndex} onPaneChange={selectPane} />
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
         className="-mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
-          <AllPhotosView manifest={manifest} />
+          <AllPhotosView manifest={mobileManifest} />
         </div>
         <div className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
-          <MobileAlbumsView manifest={manifest} onAlbumSelect={(album) => selectPane(manifest.albums.indexOf(album) + 2)} />
+          <MobileAlbumsView manifest={albumManifest} onAlbumSelect={(album) => selectPane(mobileManifest.albums.indexOf(album) + 2)} />
         </div>
-        {manifest.albums.map((album) => (
+        {mobileManifest.albums.map((album) => (
           <div key={album.id} className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
             <section aria-label={`${album.title} photos`}>
               {album.summary ? <p className="mb-8 max-w-2xl text-lg font-light text-white/65">{album.summary}</p> : null}
-              <GalleryGrid images={manifest.images.filter((image) => image.album === album.id)} />
+              <GalleryGrid images={mobileManifest.images.filter((image) => image.album === album.id)} />
             </section>
           </div>
         ))}

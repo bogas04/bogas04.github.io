@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { GalleryManifest } from "./gallery";
+import type { GalleryManifest } from "./gallery";
 
 const EMPTY_MANIFEST: GalleryManifest = { albums: [], folders: [], images: [] };
 

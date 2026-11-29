@@ -73,21 +73,24 @@ function Hero() {
 
       <nav aria-label="Find me online" className="mx-auto mt-10 mb-6 grid w-full max-w-4xl grid-cols-2 gap-3 sm:gap-4">
         {(() => {
-          const renderLink = ({ label, subtitle, href, icon }: (typeof links)[number]) => {
+          const renderLink = ({ label, subtitle, href, icon }: (typeof links)[number], compact = false) => {
           const external = /^(?:https?:)?\/\//.test(href);
           const glyph = (
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-20 sm:w-20">
+            <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${compact ? "h-8 w-8 sm:h-12 sm:w-12" : "h-10 w-10 sm:h-20 sm:w-20"}`}>
               {icon === "images" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><rect x="3" y="3" width="18" height="18" rx="1" /><circle cx="16.5" cy="8" r="1.5" fill="currentColor" stroke="none" /><path d="m4 18 5-5 4 4 2-2 5 5" /></svg>}
               {icon === "plays" && <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="M13 9h22c4.5 0 7.2 2.7 8.4 7.3l2.5 9.5c1.1 4.3-3.1 6.8-6.2 4.3l-5.8-4.6H14.1l-5.8 4.6c-3.1 2.5-7.3 0-6.2-4.3l2.5-9.5C5.8 11.7 8.5 9 13 9Z" /><path d="M13 14v7M9.5 17.5h7" /><g fill="currentColor" stroke="none"><circle cx="34" cy="13.5" r="1.35" /><circle cx="30" cy="17.5" r="1.35" /><circle cx="38" cy="17.5" r="1.35" /><circle cx="34" cy="21.5" r="1.35" /></g></svg>}
               {icon === "now" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 3" strokeLinecap="square" /></svg>}
               {icon === "blog" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><path d="m4 20 4.5-1 11-11-3.5-3.5-11 11L4 20ZM14.5 6 18 9.5" strokeLinejoin="round" /></svg>}
+              {icon === "random" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="M3 6h3c5 0 5 12 10 12h5m-3-3 3 3-3 3M3 18h3c3 0 4-3 6-6m2-3c1-2 2-3 5-3h2m-3-3 3 3-3 3" /></svg>}
+              {icon === "feeds" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" className="h-full w-full"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" /><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" /></svg>}
+              {icon === "slashes" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-full w-full"><path d="M9 3 4 21M20 3l-5 18" /></svg>}
               {icon === "linkedin" && <span className="font-sans text-4xl font-black leading-none tracking-tight sm:text-7xl">in</span>}
               {icon === "github" && <GithubIcon className="h-full w-full fill-current" />}
             </span>
           );
-          const words = <span className="flex min-w-0 flex-col"><span className="text-xl font-bold lowercase leading-none sm:text-3xl">{label}</span><span className="mt-2 text-sm leading-snug opacity-80">{subtitle}</span></span>;
+          const words = <span className="flex min-w-0 flex-col"><span className={`font-bold lowercase leading-none ${compact ? "text-base sm:text-2xl" : "text-xl sm:text-3xl"}`}>{label}</span><span className={`${compact ? "mt-1 text-xs sm:text-sm" : "mt-2 text-sm"} leading-snug opacity-80`}>{subtitle}</span></span>;
           const common = "group min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
-          const className = `${common} flex min-h-36 justify-between gap-3 overflow-hidden bg-[#30145e] p-4 text-white transition-colors sm:min-h-44 sm:flex-row sm:items-end sm:p-5 sm:hover:bg-[#49217d] flex-col-reverse items-start`;
+          const className = `${common} flex justify-between gap-3 overflow-hidden bg-[#30145e] text-white transition-colors sm:hover:bg-[#49217d] ${compact ? "min-h-28 flex-col-reverse items-start p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-start p-4 sm:min-h-44 sm:flex-row sm:items-end sm:p-5"}`;
           const content = <>{words}<span className="opacity-80 transition-transform group-hover:rotate-[-8deg] motion-reduce:transform-none">{glyph}</span></>;
           return external ? (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
@@ -96,8 +99,11 @@ function Hero() {
           );
           };
           const socialLinks = links.filter((link) => link.icon === "linkedin" || link.icon === "github");
+          const extraIcons = new Set(["random", "feeds", "slashes"]);
+          const extraLinks = links.filter((link) => extraIcons.has(link.icon));
           return <>
-            {links.filter((link) => link.icon !== "linkedin" && link.icon !== "github").map((link) => renderLink(link))}
+            {links.filter((link) => link.icon !== "linkedin" && link.icon !== "github" && !extraIcons.has(link.icon)).map((link) => renderLink(link))}
+            {extraLinks.length > 0 && <span style={{ gridColumn: "1 / -1" }} className="grid grid-cols-3 gap-3 sm:gap-4">{extraLinks.map((link) => renderLink(link, true))}</span>}
             <span className="contents">
               {socialLinks.map((link) => renderLink(link))}
             </span>

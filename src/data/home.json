@@ -542,6 +542,24 @@
       "icon": "plays"
     },
     {
+      "label": "random",
+      "subtitle": "surprise me",
+      "href": "/random",
+      "icon": "random"
+    },
+    {
+      "label": "feeds",
+      "subtitle": "follow along",
+      "href": "/feeds",
+      "icon": "feeds"
+    },
+    {
+      "label": "slashes",
+      "subtitle": "all the pages",
+      "href": "/slashes",
+      "icon": "slashes"
+    },
+    {
       "label": "linkedin",
       "subtitle": "the professional me",
       "href": "https://linkedin.com/in/bogas04",

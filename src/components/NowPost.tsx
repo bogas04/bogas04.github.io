@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import friendUpdates from "../data/friend-updates.json";
+import Head from "next/head";
 import social from "../data/now-social.json";
 import { WEBSITE_URL } from "../constants";
 import type { IBlogPost } from "../utils/blog";
@@ -222,6 +223,7 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
 
   return (
     <main className="min-h-screen bg-[#d9e7f7] font-[Arial,Helvetica,sans-serif] text-[13px] leading-[1.25] text-black xl:[zoom:1.4]">
+      <Head><link rel="alternate" type="application/rss+xml" title="Now updates (RSS)" href="/now.xml" /><link rel="alternate" type="application/atom+xml" title="Now updates (Atom)" href="/now.atom" /></Head>
       <SeoTags
         title={post ? "Right here, right now | divjot" : "now | divjot"}
         description={post?.description || "What I am up to right now."}
@@ -246,10 +248,10 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
       <div className="mx-auto grid max-w-252 gap-2 px-2 py-2 lg:grid-cols-[140px_minmax(0,1fr)_282px] lg:items-start">
         <aside className="order-2 space-y-2 lg:order-1" aria-label="Profile">
           <Panel className="p-2">
-            <Link href="/" className="block"><img className="aspect-[1/1.08] w-full object-cover" src="/profile.png" alt="Divjot in a tea garden" /></Link>
-            <Link href="/" className="mt-1 block border-t border-[#c9d9ea] pt-1 text-[11px] text-[#075a9f] no-underline hover:underline">Divjot Singh</Link>
+            <Link href="/" className="float-left mb-2 mr-3 block w-24 lg:float-none lg:mb-0 lg:mr-0 lg:w-full"><img className="aspect-[1/1.08] w-full object-cover" src="/profile.png" alt="Divjot in a tea garden" /></Link>
+            <Link href="/" className="block pt-1 text-[11px] text-[#075a9f] no-underline hover:underline lg:mt-1 lg:border-t lg:border-[#c9d9ea]">Divjot Singh</Link>
             <p className="mb-3 mt-2 text-[11px] leading-[13px] text-[#666]">This is a now page. Read more about the idea <a href="https://nownownow.com/" className="text-[#075a9f]">here</a>. I designed mine like the Orkut I remember from childhood; I wanted to keep a piece of that internet around, even though it shut down.</p>
-            <nav className="text-[12px]" aria-label="Profile navigation">
+            <nav className="clear-both text-[12px]" aria-label="Profile navigation">
               <Link href="/" className="flex items-center gap-1 border border-[#c5d7e9] bg-[#edf5fc] px-1 py-1 text-[#075a9f] no-underline"><TinyIcon tone="blue">profile</TinyIcon>profile</Link>
               <a href="/now" onClick={openNowHome} className="flex items-center gap-1 border-x border-b border-[#c5d7e9] bg-[#edf5fc] px-1 py-1 text-[#075a9f] no-underline"><TinyIcon tone="pink">scrapbook</TinyIcon>scrapbook</a>
               <Link href="/images" className="flex items-center gap-1 border-x border-b border-[#c5d7e9] bg-[#edf5fc] px-1 py-1 text-[#075a9f] no-underline"><TinyIcon tone="green">albums</TinyIcon>albums</Link>
@@ -275,7 +277,7 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
 
           {activeUpdates === "mine" ? <>
             {isLocalAuthoring && <NowComposer />}
-            <Panel className="overflow-hidden p-0"><div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.map((update) => <li key={update.fileName} className="border-b border-[#e5ebf1] last:border-0"><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:border [&_img]:border-[#c8d8e8]" dangerouslySetInnerHTML={{ __html: update.html }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}</Panel>
+            <Panel className="overflow-hidden p-0"><div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.map((update) => <li key={update.fileName} className="border-b border-[#e5ebf1] last:border-0"><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[2/1] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: update.html }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}</Panel>
           </> : <Panel className="overflow-hidden p-0">
             <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span></div>
             {updates.length > 0 ? <ol className="m-0 list-none p-0">{updates.map((update) => <li key={update.url} className="flex gap-2 border-b border-[#e5ebf1] px-3 py-1.5 last:border-0"><StreamAvatar author={update.author} /><div className="min-w-0"><div className="text-[11px] font-bold text-[#075a9f]">{update.author}</div><a href={update.url} className="block text-[11px] leading-[1.3] text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a><time className="mt-0.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No recent friend updates yet. The next GitHub Actions refresh will look for their feeds.</p>}
@@ -303,6 +305,7 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
             {communities.length > 0 ? <div className="grid grid-cols-3 gap-1">{communities.slice(0, 9).map((community) => <CommunityTile key={community.url} community={community} />)}</div> : <p className="mb-2 border-y border-[#d6e3f0] bg-[#f1f7fd] px-1 py-2 text-[12px] text-[#555]">No communities yet. Invite one to join this corner of the web.</p>}
             <div className="mt-4"><button type="button" onClick={() => selectCenterView("communities")} className="mr-2 text-[11px] no-underline"><SmallButton>view all</SmallButton></button><a href={SOCIAL_EDITOR_URL} className="mr-2 text-[11px] no-underline"><SmallButton>invite to community</SmallButton></a><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>manage</SmallButton></a></div>
           </Panel>
+          <Panel className="p-2 text-[11px] text-[#075a9f]">Subscribe: <a href="/now.xml" className="underline">RSS</a><span aria-hidden="true"> · </span><a href="/now.atom" className="underline">Atom</a><span aria-hidden="true"> · </span><Link href="/feeds/" className="underline">all feeds</Link></Panel>
         </aside>
       </div>
     </main>

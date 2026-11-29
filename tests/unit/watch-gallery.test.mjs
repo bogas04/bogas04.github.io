@@ -29,6 +29,9 @@ test("gallery watcher coalesces changes and serializes rebuilds", async () => {
     active--;
   } });
   try {
+    // macOS starts recursive FSEvents watches asynchronously; allow the
+    // subscription to settle before creating the files being observed.
+    await sleep(250);
     await writeFile(path.join(root, "public/img/album/01.jpg"), "image");
     await writeFile(path.join(root, "public/img/album/01.md"), "metadata");
     await waitFor(() => builds === 1);
