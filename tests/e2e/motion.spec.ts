@@ -1,5 +1,21 @@
 import { expect, test } from "@playwright/test";
 
+test("Finder exit dialog is centered and dismissible by keyboard", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "The Finder window is desktop-only.");
+  await page.goto("/slashes/");
+  await page.getByRole("button", { name: "Close Finder" }).click();
+  const dialog = page.getByRole("dialog", { name: "Are you sure you want to exit?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+  const box = await dialog.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box && viewport).toBeTruthy();
+  expect(Math.abs(box!.x + box!.width / 2 - viewport!.width / 2)).toBeLessThan(2);
+  expect(Math.abs(box!.y + box!.height / 2 - viewport!.height / 2)).toBeLessThan(2);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+
 test("mobile current-page row jiggles only when motion is allowed", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "This interaction is mobile-only.");
   await page.emulateMedia({ reducedMotion: "no-preference" });
