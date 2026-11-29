@@ -68,6 +68,14 @@ visitor downloads on a single page. Figures change as images are added.
 
 ### Follow-up
 
+- **Consider pagination for `/now` and `/blog` as they grow.** The primary
+  concern may be rendered DOM nodes and images, even if the underlying post
+  data remains manageable. Measure DOM size, rendering cost, and scroll
+  performance first. Explore pagination or progressively loading batches while
+  preserving each page's character, individual post URLs, feeds, keyboard
+  access, and back navigation. Revisit the current no-pager direction for
+  `/now` in `docs/now-social.md` when choosing the interaction; this is a future
+  consideration, not a change to the current feeds.
 - The `/images` index now uses compact page data, but its size still grows with
   every photo. Keep the current static export, and consider year or album
   partitions only when measurements justify the added navigation complexity.
