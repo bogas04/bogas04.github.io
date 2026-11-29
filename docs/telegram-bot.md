@@ -12,7 +12,7 @@ command.
 This is an authoring and publishing path, not a server feature for site
 visitors. The static site and its GitHub Actions deployment remain unchanged.
 
-## Proposed flow
+## Current flow
 
 1. Send `/now <title>` on the first line and the description on subsequent
    lines in a private chat with the bot. Both are required. For a photo, put
@@ -28,10 +28,7 @@ visitors. The static site and its GitHub Actions deployment remain unchanged.
    This keeps the gallery's accessibility requirement explicit rather than
    guessing a description from the post text. A future multi-photo post will
    ask for a description for each image.
-3. For videos, the planned flow asks for a short description and uses a poster
-   thumbnail for the gallery card. The video itself is playable on its
-   canonical `/images/now/<id>/` page.
-4. The bot acknowledges the update only after it has created the Git commit.
+3. The bot acknowledges the update only after it has created the Git commit.
    The existing push-to-`main` workflow validates and deploys the site.
 
 Each successful command creates a published Markdown post in `src/blog` with
@@ -58,23 +55,24 @@ unsanitized images to the bot.
 - The Worker checks Telegram's webhook secret header and the configured
   Telegram user and private chat IDs. It rejects group chats and all other
   senders before processing content.
-- The Worker downloads the selected Telegram photo, enforces size and image
-  type limits, and uses a Cloudflare Images binding to rotate, resize to at
-  most 1440 pixels on the longest edge, encode JPEG at quality 95, and remove
-  metadata. It must verify the transformed result against the repository's
-  image metadata checks before committing it. The current Telegram Bot API
-  download limit and Cloudflare Images binding input limit are both 20 MB.
+- The Worker downloads the selected Telegram photo, enforces a 20 MB input
+  limit, and requests a Cloudflare Images transform to resize to at most 1440
+  pixels, encode JPEG at quality 95, and remove metadata. It checks the output
+  content type, but does not independently inspect the resulting pixels or
+  metadata before committing. GitHub Actions runs gallery checks after the
+  commit; real-image orientation and metadata verification remains necessary.
 - The Worker uses a narrowly scoped GitHub credential to create blobs, a tree,
   a commit, and update the `main` reference through GitHub's REST Git Database
-  API. It writes only the expected `src/blog` and `public/img/now` paths. A
-  branch update conflict is retried from the new `main` head so concurrent
-  updates are not silently lost.
+  API. It writes a post under `src/blog`, and for photo posts also writes under
+  `public/img/now` and updates `gallery/albums.json`. A branch update conflict
+  is retried from the new `main` head so concurrent updates are not silently
+  lost.
 - A push to `main` invokes the existing workflow, which runs gallery
   validation and builds and deploys the static site.
 
 ```mermaid
 flowchart TD
-  Author["Author in private Telegram chat"] -->|"/now text, optionally with photo"| Telegram["Telegram Bot API"]
+  Author["Author in private Telegram chat"] -->|"/now title and description, optionally with photo"| Telegram["Telegram Bot API"]
   Telegram -->|"HTTPS webhook"| Worker["Cloudflare Worker\n/telegram/webhook"]
   Worker -->|"verify webhook secret and allowed IDs"| Gate{"Authorized update?"}
   Gate -->|No| Reject["Ignore update"]
@@ -155,7 +153,7 @@ not a current public URL until this feature is implemented.
 The current bot accepts one photo per `/now` post. Extend it to accept a
 Telegram photo album as one post, preserving the current single-photo flow.
 
-- Send `/now <caption>` with a Telegram album of 2–10 photos. Telegram delivers
+- Send `/now <title>` and a description with a Telegram album of 2–10 photos. Telegram delivers
   album items as separate messages linked by a shared `media_group_id`; buffer
   them briefly in the existing KV namespace and process the group once all
   items have arrived. See the [Telegram Bot API `Message` fields and media
@@ -201,13 +199,15 @@ instead of weakening the image privacy checks.
   `/now` composer. It does not create drafts.
 - A photo update is committed only after alt text is supplied and both the
   blog Markdown and image files can be written together.
-- The current bot accepts one still photo per update. Multi-photo album and
-  video acceptance are planned and remain disabled until their grouping,
-  gallery, and metadata validation support is implemented. Unsupported media,
-  oversized files, missing alt text, and malformed updates get a Telegram
-  explanation and do not create a commit.
-- Telegram update IDs are recorded in a Cloudflare KV namespace before
-  processing completes, so webhook retries do not create duplicate posts.
+- The current bot handles a single photo or a text-only update. Multi-photo
+  grouping and video are not implemented; do not send them. The current Worker
+  does not explicitly reject all unsupported media, so a captioned video may
+  be published as text and an album may be treated as one photo. Oversized
+  photos, missing alt text, and malformed posts are not published.
+- A pending photo waits up to one hour for alt text. Successful update IDs are
+  recorded in Cloudflare KV after the Git commit and before the confirmation.
+  This suppresses later retries but is not an atomic lock: concurrent delivery
+  or a failure between the commit and KV write could still produce duplicates.
 - Telegram bot token, webhook secret, and GitHub credential are Worker secrets;
   user/chat IDs, repository name, branch, and album path are non-secret config.
 - Keep secrets out of Wrangler variables, Git, logs, and Telegram replies.
@@ -220,8 +220,7 @@ instead of weakening the image privacy checks.
 2. Record the numeric Telegram user ID and private chat ID allowed to publish.
 3. Create a GitHub App installed only on this repository, with repository
    **Contents: Read and write** permission. Save its app ID, installation ID,
-   and private key. A fine-grained token limited to this repository and
-   Contents write is a simpler fallback, but an App credential is preferred.
+   and private key. The current Worker implements GitHub App authentication.
 4. Confirm the Cloudflare account has Workers and the Images binding available
    for the chosen Worker.
 
@@ -251,11 +250,12 @@ instead of weakening the image privacy checks.
    secret as its credential. It calls Telegram's `setWebhook` with that same
    secret and subscribes only to message updates.
 
-### Verification before using it for real posts
+### Verification after Worker changes
 
-1. Run the Worker locally with synthetic webhook updates and confirm
-   unauthenticated users, groups, non-`/now` messages, duplicate updates,
-   unsupported files, and oversized images are rejected.
+1. Run the Worker locally with synthetic webhook updates and check
+   unauthenticated users, groups, non-`/now` messages, later duplicate
+   deliveries, and oversized photos. Account for the unsupported-media and
+   concurrent-delivery limitations above rather than assuming they are rejected.
 2. Test JPEG, PNG, and phone-rotated photos. Confirm the result is at most
    1440px, JPEG quality 95, correctly oriented, and free of embedded metadata.
 3. Test a text-only post and a photo post against a temporary branch first.

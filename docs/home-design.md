@@ -78,6 +78,9 @@ Keep the map and destination browsing, with a mobile-friendly photo layout.
 Tiles and photos have square corners. Light, subtly rotated backgrounds add a
 loose, cut-paper feel on the yellow section; they are not brutalist outlined
 boxes. Keep destination text readable and map controls accessible.
+The destinations, map coordinates and photo lists are curated in `home.json`
+through `/admin`; publishing a gallery album does not automatically add it to
+the home page.
 
 ## Education
 

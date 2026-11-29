@@ -29,7 +29,7 @@ product decision.
   normal public experience, feeds, and discovery surfaces.
 - Blog comment behavior and its GitHub issue mapping are documented in
   [Blog comments](docs/blog-comments.md).
-- Telegram `/now` publishing is planned in
+- Telegram `/now` publishing and its planned extensions are documented in
   [Telegram bot](docs/telegram-bot.md).
 - Before changing `/write` or `/upload`, read
   [Content authoring](docs/content-authoring.md) and

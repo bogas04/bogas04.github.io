@@ -6,7 +6,8 @@ Leopard Finder. The yellow window control minimizes it to a restorable “Now
 what?” panel, the green control expands and restores the window, and the red
 control asks before returning home. Minimize and maximize transitions respect
 reduced-motion preferences. Switching icon and list views animates the window
-height, except when reduced motion is requested. Clicking the current `/slashes` folder gently
+height, except when reduced motion is requested. The exit confirmation is a
+centered native dialog that can be dismissed with Escape. Clicking the current `/slashes` folder gently
 bounces the Finder window, respecting reduced motion. The toolbar switches
 between icon and list views.
 The panel and directory link to `/random/`, which redirects to a random

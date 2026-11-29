@@ -3,21 +3,24 @@
 The site uses Next.js static export and Tailwind. Static export is intentional:
 it keeps hosting simple and avoids ongoing server costs.
 
-GitHub Actions is the only deployment path. A push to `main` validates and
-builds the gallery, builds the static site, generates the output, and force
-publishes it to the `gh-pages` branch. Cloudflare serves the configured public
-domain.
+GitHub Actions deploys the static site. A push to `main`, a manual workflow
+dispatch, or the six-hour schedule validates and builds the gallery, refreshes
+friend updates, builds the site, and force publishes the output to `gh-pages`.
+The configured public domain serves that output. The Telegram authoring Worker
+has its own Cloudflare deployment; see [Telegram bot](telegram-bot.md).
 
-There are no preview deployments and the author commonly merges directly to
-`main`. Do not introduce a server dependency, runtime API, or deployment path
-without the author's explicit approval.
+The author commonly merges directly to `main`. Do not introduce a new site
+server dependency, runtime API, or deployment path without explicit approval.
+Cloudflare Worker preview builds are controlled separately in its dashboard;
+the `gh-pages` output branch should not trigger a build of the source project.
 
 `pnpm build` runs gallery validation and generation before the site build. The
 site build also produces the RSS, Atom, and sitemap output. Use focused checks
 for the changed area and run the integrated build when practical.
 
-After a build, `node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs`
-checks the exported sitemap and feed previews. The preview budget is 64 KiB per
-image and 256 KiB combined; this applies to the `/feeds/` thumbnails, not the
-full-size gallery images linked from image feeds. Deployment runs these checks
-before publishing.
+After a build, `node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs`
+checks the exported sitemap, feed previews, and simulated Telegram flows. The
+preview budget is 64 KiB per image and 256 KiB combined; this applies to the
+`/feeds/` thumbnails, not the full-size gallery images linked from image feeds.
+Deployment runs these checks before publishing. The site build also fetches the
+GitHub profile image into `public/profile.png` and copies it to the favicon.

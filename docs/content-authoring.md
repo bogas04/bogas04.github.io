@@ -16,8 +16,8 @@ read/write access. A command line tool cannot grant that browser permission or
 pass a directory handle to the page. The Connect repository button is focused
 when opened through either authoring command, and Chrome or Edge remembers the
 last directory used for this site. The saved directory handle stays only in that
-browser's local IndexedDB storage; neither page uploads files to a server or
-commits/pushes Git changes.
+browser's local IndexedDB storage. `/upload` sends images to the local-only
+optimisation service; the editors do not commit or push Git changes.
 
 These local-only pages deliberately return 404 in production, so they are not deployed to the
 public site.
@@ -46,8 +46,9 @@ editor, live preview, tags, draft status, and a list of existing posts.
 - Unsaved edits are kept locally in the browser and can be restored after a
   crash or accidental tab closure. They are not written to the repository until
   Save is selected.
-- Saving a draft keeps it private to the repository; commit and push only when
-  it is ready to publish.
+- Saving a draft keeps it out of ordinary published listings and feeds. Draft
+  metadata is included in an unlinked deployed preview, so drafts are not a
+  confidentiality mechanism; see [Content lifecycle](content-lifecycle.md).
 - Deleting a post removes its Markdown file after confirmation.
 - Image uploads are written to `public/img/blog` as WebP files. They are
   browser-reencoded at quality 0.86, limited to 2400px on the longest side,
@@ -175,8 +176,9 @@ During each build:
 1. `pnpm gallery:check` validates album configuration, image sidecars, and
    required accessibility metadata for published images.
 2. `pnpm gallery:build` reads published albums/images and creates
-   `gallery/generated/manifest.json` for the gallery pages. All displayed
-   images remain at their canonical `/img/**` paths.
+   `gallery/generated/manifest.json` for the gallery pages, plus up to six
+   small WebP previews for `/feeds/`. Gallery images remain at their canonical
+   `/img/**` paths.
 3. Next.js renders `/images`, each album page, and individual photo
    pages from that manifest.
 
@@ -192,7 +194,9 @@ The gallery index sends a compact form of this manifest as page data and restore
 its image fields for rendering. Photo pages only receive their navigation and
 album context; folder and album pages receive the images they need.
 
-The generated manifest is ignored by Git and recreated for every build.
+The manifest is regenerated for every build. Although its directory is listed
+in `.gitignore`, `gallery/generated/manifest.json` is currently tracked by Git;
+rebuilding can therefore change the working tree. Feed previews are ignored.
 GitHub Actions runs the gallery validation, generation, and site build on
 pushes to `main` before publishing the static site.
 
