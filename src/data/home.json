@@ -172,7 +172,7 @@
     {
       "id": "fizzy",
       "company": "Fizzy Food Lab's, Mumbai",
-      "companyUrl": "http://chefsbasket.com",
+      "companyUrl": "https://web.archive.org/web/20180224131042/http://www.chefsbasket.com/#welcome",
       "position": "Fullstack JavaScript Developer",
       "duration": "December 2015 - January 2016",
       "summary": "Built a React, Node.js, and PostgreSQL single-page application.",
@@ -207,7 +207,7 @@
     {
       "id": "refiral",
       "company": "Refiral, New Delhi",
-      "companyUrl": "//refiral.com",
+      "companyUrl": "https://web.archive.org/web/20160407181359/http://www.refiral.com/",
       "position": "Product Developer",
       "duration": "October 2013 - October 2014",
       "summary": "Co-founded and built product, analytics, and platform integrations.",
@@ -230,7 +230,7 @@
     {
       "id": "frrole",
       "company": "Frrole, Remote",
-      "companyUrl": "//frrole.com",
+      "companyUrl": "https://web.archive.org/web/20170704154429/https://frrole.ai/",
       "position": "Frontend Development Intern",
       "duration": "November 2013 - January 2014",
       "summary": "Built a responsive movie-buzz analytics web application.",
@@ -580,7 +580,7 @@
         "**79.48%**, fifth in a department of around 190 students. Consistently in the top ten, with a merit scholarship for all four years.",
         "Mentored a class of 30 in web development and design at IEEE NSIT, and worked on database watermarking research under Assistant Professor Vidhi Khanduja.",
         "Projects included [MVP Generator](https://github.com/bogas04/mvp-generator), [CollNet](https://github.com/bogas04/collnet), [CloudKeeper](https://github.com/bogas04/cloudkeeper), and the [Student Attendance System](https://github.com/bogas04/Attendance-System). I also wrote a [report on rapes](/Rapes.pdf).",
-        "Web developer at [IEEE NSIT](//ieeensit.org), core member at [Junoon](//junoonnsit.com), the photography club, and tech head at [CollegeSpace](//collegespace.in)."
+        "Web developer at [IEEE NSIT](https://web.archive.org/web/20160205062552/http://ieeensit.org/), core member at [Junoon](https://web.archive.org/web/20150525193346/http://www.junoonnsit.com:80/), the photography club, and tech head at [CollegeSpace](//collegespace.in)."
       ],
       "website": "https://nsut.ac.in/en/home",
       "websiteLabel": "College website ↗",

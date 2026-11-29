@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
 import React, {
   startTransition,
@@ -114,7 +115,7 @@ function Hero() {
   );
 }
 // Each boundary keeps its own angle, without skewing the section or its contents.
-const sectionEdge = "!pt-[clamp(12px,2.5vw,36px)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[clamp(12px,2.5vw,36px)] before:content-['']";
+const sectionEdge = "!pt-[clamp(12px,2.5vw,36px)] before:pointer-events-none before:absolute before:inset-x-0 before:top-[-1px] before:h-[calc(clamp(12px,2.5vw,36px)+1px)] before:content-['']";
 
 function Work() {
   const router = useRouter();
@@ -152,6 +153,7 @@ function Work() {
       url.hash = "work";
     } else {
       url.searchParams.delete("work");
+      if (url.hash === "#work") url.hash = "";
     }
     const href = `${url.pathname}${url.search}${url.hash}`;
     void (replace ? router.replace(href, undefined, { shallow: true, scroll: false }) : router.push(href, undefined, { shallow: true, scroll: false }));
@@ -218,6 +220,16 @@ function Work() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [reading]);
+  useEffect(() => {
+    if (reading) return;
+    const clearStaleWorkHash = () => {
+      if (window.location.hash === "#work" && document.getElementById("travel")!.getBoundingClientRect().top <= 0) {
+        updateWorkUrl(null, true);
+      }
+    };
+    window.addEventListener("scroll", clearStaleWorkHash, { passive: true });
+    return () => window.removeEventListener("scroll", clearStaleWorkHash);
+  }, [reading]);
   const bounds = workYearBounds;
   const firstYear = workFirstYear;
   const lastYear = workLastYear;
@@ -250,9 +262,8 @@ function Work() {
           <>
             <div className="sticky top-[calc(clamp(2.7rem,6vw,4.2rem)+4vw+1rem)] z-20 flex h-0 justify-end pr-[calc(5vw+10px)]">
               <button type="button" onClick={() => {
-                const close = () => changeReading(false);
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) close();
-                else startTransition(close);
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) changeReading(false);
+                else startTransition(() => changeReading(false));
               }} aria-label="Close highlights" className="flex h-11 w-11 items-center justify-center border-2 border-current bg-white text-3xl font-bold leading-none text-[#261a38] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none">×</button>
             </div>
             <WorkExperience jobs={chronologicalJobs[activeIndex]} offset={0} onSelect={() => {}} reading onReadingChange={changeReading} />
@@ -260,7 +271,7 @@ function Work() {
           </>
         ) : <>
         <div ref={carouselRef} onScroll={updateActive} role="region" aria-roledescription="carousel" aria-label="Work experience" tabIndex={0}
-          className="relative flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[max(1rem,calc((100%-min(34vw,14rem))/2))] py-8 [perspective:1000px] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+          className="relative flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[max(1rem,calc((100%-min(34vw,14rem))/2))] pt-16 pb-24 [perspective:1000px] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
           {chronologicalJobs.map((jobs, index) => (
             <div key={jobs[0].id} data-work-card style={{ zIndex: 100 - Math.abs(index - activeIndex) }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
               <WorkExperience jobs={jobs} offset={index - activeIndex} onSelect={() => moveTo(index)} reading={false} onReadingChange={changeReading} />
@@ -269,8 +280,8 @@ function Work() {
           <div data-work-card style={{ zIndex: 100 - Math.abs(chronologicalJobs.length - activeIndex) }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
             <a href={settings.wildcardUrl} target="_blank" rel="noopener noreferrer"
               onClick={(event) => { if (!isWildcard) { event.preventDefault(); moveTo(chronologicalJobs.length); } }}
-              style={{ transform: isWildcard ? "none" : "perspective(1000px) rotateY(-55deg) scale(0.88)" }}
-              className={`relative ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] flex w-[min(70vw,30rem)] shrink-0 flex-col justify-between bg-[#ffdf5d] p-5 text-[#261a38] no-underline shadow-[0_12px_35px_rgba(0,0,0,0.6)] transition-[transform,filter] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-8 motion-reduce:transition-none ${isWildcard ? "md:hover:grayscale" : "grayscale brightness-75"}`}>
+              style={{ transform: isWildcard ? "none" : "perspective(1000px) rotateY(-55deg) scale(0.9)" }}
+              className={`relative ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] flex w-[min(70vw,30rem)] shrink-0 flex-col justify-between bg-[#ffdf5d] p-5 text-[#261a38] no-underline shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-8 motion-reduce:transition-none ${isWildcard ? "" : "brightness-75 saturate-[.6]"} hover:brightness-100 hover:saturate-100 focus-visible:brightness-100 focus-visible:saturate-100`}>
               <span aria-hidden="true" className="font-body text-[clamp(7rem,20vw,12rem)] font-extrabold leading-none">?</span>
               <span><span className="block font-body text-2xl font-extrabold">{settings.wildcardTitle}</span><span className="mt-2 block font-display text-lg sm:text-xl">{settings.wildcardText}</span></span>
             </a>
@@ -371,8 +382,9 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
     : job.duration;
   const employmentLength = formatEmploymentLength(combinedDuration);
 
-  return (
-    <ViewTransition name={`work-tile-${job.id}`}>
+  const shared = (name: string, children: React.ReactNode) =>
+    offset === 0 ? <ViewTransition name={`work-${name}`}>{children}</ViewTransition> : children;
+  const card = (
     <article
       onClickCapture={(event) => {
         if (offset !== 0) {
@@ -383,9 +395,9 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
       }}
       onClick={reading ? undefined : handleCardClick}
       style={{
-        transform: offset === 0 ? "none" : `perspective(1000px) rotateY(${offset < 0 ? 55 : -55}deg) scale(0.88)`,
+        transform: offset === 0 ? "none" : `perspective(1000px) rotateY(${offset < 0 ? 55 : -55}deg) scale(0.9)`,
       }}
-      className={`relative p-5 ${reading ? "w-full cursor-auto" : "flex flex-col cursor-pointer"} ${reading ? "" : "ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] w-[min(70vw,30rem)] shrink-0"} shadow-[0_12px_35px_rgba(0,0,0,0.6)] transition-[transform,opacity,filter] duration-300 sm:p-8 motion-reduce:transition-none ${reading ? "!px-[calc(5vw+10px)] py-8 sm:py-12 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12" : ""} ${offset === 0 ? "" : "grayscale brightness-75"} ${theme} ${reading ? "" : "md:hover:grayscale"}`}
+      className={`relative p-5 ${reading ? "w-full cursor-auto" : "flex flex-col cursor-pointer"} ${reading ? "" : "ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] w-[min(70vw,30rem)] shrink-0"} shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-300 sm:p-8 motion-reduce:transition-none ${reading ? "!px-[calc(5vw+10px)] py-8 sm:py-12 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12" : ""} ${offset === 0 ? "" : "brightness-75 saturate-[.6]"} ${theme} ${reading ? "" : "hover:brightness-100 hover:saturate-100 focus-within:brightness-100 focus-within:saturate-100"}`}
     >
       <div className={reading ? `mx-auto w-full max-w-5xl ${hasLongAchievements ? "" : management.length ? "lg:[@media(min-height:1100px)]:sticky lg:[@media(min-height:1100px)]:top-[calc(clamp(2.7rem,6vw,4.2rem)+4vw+1rem)]" : "lg:sticky lg:top-[calc(clamp(2.7rem,6vw,4.2rem)+4vw+1rem)]"}` : "flex flex-1 flex-col"}>
         <h3 className={reading ? "m-0 pr-14" : "m-0"}>
@@ -396,18 +408,15 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
             onClick={toggleDetails}
             className={`cursor-pointer font-body text-left font-extrabold leading-tight tracking-[-0.03em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${reading ? "text-[clamp(2.25rem,5vw,4rem)]" : "text-[clamp(1.2rem,3vw,2.1rem)]"}`}
           >
-            <ViewTransition name={`work-company-${job.id}`}>
-              <span className="block">{job.company}</span>
-            </ViewTransition>
-            <ViewTransition name={`work-role-${job.id}`}>
-              <span className={`mt-3 block font-body font-medium normal-case ${reading ? "text-lg sm:text-2xl" : "text-base sm:text-lg"}`}>
+              {shared("company", <span className="block">{job.company}</span>)}
+
+              {shared("role", <span className={`mt-3 block font-body font-medium normal-case ${reading ? "text-lg sm:text-2xl" : "text-base sm:text-lg"}`}>
                 {roleProgression.join(" → ")}
-              </span>
-            </ViewTransition>
+              </span>)}
+
           </button>
         </h3>
-        <ViewTransition name={`work-meta-${job.id}`}>
-        <div className="mt-6 flex flex-wrap items-start gap-3 font-body text-sm font-semibold">
+        {shared("meta", <div className="mt-6 flex flex-wrap items-start gap-3 font-body text-sm font-semibold">
           <span className="bg-black/15 px-3 py-1.5">
             {combinedDuration}{" "}
             {employmentLength && <span className="block sm:inline">({employmentLength})</span>}
@@ -421,10 +430,10 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
           >
             Website ↗
           </a>
-        </div>
-        </ViewTransition>
+        </div>)}
+
         <div className={reading ? "mt-8 flex flex-col items-start gap-5 border-t border-current/30 pt-6" : "mt-6 flex flex-1 flex-col items-start gap-3"}>
-          <button
+          {shared("action", <button
             type="button"
             aria-expanded={isExpanded}
             aria-controls={contentId}
@@ -432,17 +441,17 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
             className={`flex min-h-11 shrink-0 items-center gap-3 border-2 border-[#261a38] bg-[#ffdf5d] px-4 py-2 font-body text-base font-extrabold text-[#261a38] shadow-[4px_4px_0_#261a38] transition-[transform,box-shadow] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#261a38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none ${reading ? "" : "order-2 mt-auto"}`}
           >
             {isExpanded ? "Hide highlights ↑" : "Read highlights ↓"}
-          </button>
-          <ViewTransition name={`work-summary-${job.id}`}>
-          <p className={`m-0 flex-1 font-display leading-relaxed normal-case ${reading ? "max-w-3xl text-lg font-medium sm:text-2xl" : "order-1 text-base sm:text-xl"}`}>
+          </button>)}
+          {shared("summary", <p className={`m-0 flex-1 font-display leading-relaxed normal-case ${reading ? "max-w-3xl text-lg font-medium sm:text-2xl" : "order-1 text-base sm:text-xl"}`}>
             {isGrouped
               ? (job.groupSummary || rolesInChronologicalOrder.map((role) => role.summary).join(" "))
               : job.summary}
-          </p>
-          </ViewTransition>
+          </p>)}
+
         </div>
         {reading && management.map((section) => (
-          <section key={section.title} className={`mt-8 border-t border-current/30 pt-6 ${workHighlightClasses}`}>
+          <ViewTransition key={section.title} name={`work-management-${section.title.replace(/[^a-z0-9]/gi, "-")}`}>
+          <section className={`mt-8 border-t border-current/30 pt-6 ${workHighlightClasses}`}>
             <h4 className="mb-4 font-display text-2xl font-semibold leading-tight sm:text-3xl">{section.title}</h4>
             <ul className="list-disc space-y-3 pl-6 text-base leading-relaxed sm:text-lg marker:opacity-70">
               {section.items.map((item, index) => (
@@ -450,19 +459,21 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
               ))}
             </ul>
           </section>
+          </ViewTransition>
         ))}
         {reading && achievements.length > 0 && (
-          <section className={`mt-8 border-t border-current/30 pt-6 ${workHighlightClasses}`}>
+          <ViewTransition name="work-achievements"><section className={`mt-8 border-t border-current/30 pt-6 ${workHighlightClasses}`}>
             <h4 className="mb-4 font-display text-2xl font-semibold leading-tight sm:text-3xl">Major Achievements</h4>
             <ul className="list-disc space-y-3 pl-6 text-base leading-relaxed sm:text-lg marker:opacity-70">
               {achievements.map((achievement, index) => (
                 <li key={index}><RichText>{achievement}</RichText></li>
               ))}
             </ul>
-          </section>
+          </section></ViewTransition>
         )}
       </div>
       {isExpanded && (
+        <ViewTransition name="work-details">
         <div id={contentId} className="mx-auto mt-12 w-full max-w-5xl border-t-2 border-current/30 pt-8 lg:mt-0 lg:border-t-0 lg:border-l-2 lg:pl-10 lg:pt-14">
           {jobs.map((role, index) => (
             <section key={role.id} className={index ? "mt-12 border-t-2 border-current/30 pt-10" : ""}>
@@ -475,10 +486,11 @@ function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { 
             </section>
           ))}
         </div>
+        </ViewTransition>
       )}
     </article>
-    </ViewTransition>
   );
+  return <ViewTransition name={`work-tile-${job.id}`} default={offset === 0 ? "auto" : "none"} enter="none" exit="none">{card}</ViewTransition>;
 }
 
 function WorkDetails({ job }: { job: (typeof workExperience)[number] }) {
@@ -514,7 +526,24 @@ function WorkDetails({ job }: { job: (typeof workExperience)[number] }) {
 }
 
 function Travel() {
-  const [shownCard, setShownCard] = useState(null);
+  const [shownCard, setShownCard] = useState<(typeof travelDestinations)[number] | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!shownCard) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? []);
+      if (!controls.length) { event.preventDefault(); return; }
+      const current = controls.indexOf(document.activeElement as HTMLElement);
+      if (event.shiftKey && current <= 0) { event.preventDefault(); controls[controls.length - 1].focus(); }
+      else if (!event.shiftKey && (current === -1 || current === controls.length - 1)) { event.preventDefault(); controls[0].focus(); }
+    };
+    document.addEventListener("keydown", trapFocus);
+    return () => { document.removeEventListener("keydown", trapFocus); trigger?.focus(); };
+  }, [shownCard]);
 
   useEffect(() => {
     const onEscapePress = (e: KeyboardEvent) => {
@@ -581,19 +610,17 @@ function Travel() {
           />
           {markers}
 
-          {shownCard ? (
-            <div
-              className="absolute z-[1000] w-[min(34rem,78vw)] -translate-x-1/2 overflow-visible"
-              style={{
-                top: coordsToPosition(shownCard.lat, shownCard.lng).y + "%",
-                left: coordsToPosition(shownCard.lat, shownCard.lng).x + "%",
-              }}
-            >
-              <PopOver destination={shownCard} />
-            </div>
-          ) : null}
+
         </div>
       </div>
+
+      {shownCard && createPortal(
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-4" onClick={() => setShownCard(null)}>
+          <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Photos from ${shownCard.name}`} className="w-[min(34rem,calc(100vw-10rem))] outline-none" onClick={(event) => event.stopPropagation()}>
+            <PopOver key={shownCard.name} destination={shownCard} />
+          </div>
+        </div>, document.body,
+      )}
 
       <div className="hidden max-sm:flex flex-col gap-5 mx-auto mr-2 mb-2">
         {travelDestinations.map((destination, index) => (
@@ -654,7 +681,7 @@ function Education() {
               </div>
               <a className={`${highlightedLinkStyle} mt-7 inline-block text-base`} href={school.website} target="_blank" rel="noopener noreferrer">{school.websiteLabel}</a>
             </div>
-            <blockquote className="relative isolate m-0 border-l-4 border-[#ffdf5d] px-6 pb-6 pt-12 font-display text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.5] before:absolute before:inset-0 before:-z-10 before:translate-x-2 before:translate-y-2 before:rotate-[1deg] before:bg-[#901044] before:content-[''] sm:px-10 sm:pb-10">
+            <blockquote className={`relative isolate m-0 border-l-4 border-[#ffdf5d] px-6 pb-6 pt-12 font-display text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.5] before:absolute before:inset-0 before:-z-10 before:translate-x-2 before:translate-y-2 ${index === 0 ? "before:rotate-[1deg]" : "before:rotate-[-1deg]"} before:bg-[#901044] before:content-[''] sm:px-10 sm:pb-10`}>
               <span aria-hidden="true" className="absolute -top-8 left-4 select-none text-[8rem] leading-none text-[#ffdf5d] sm:left-8">“</span>
               <div className="space-y-5 [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-yellow-200 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">{school.story.map((paragraph, i) => <p key={i}><RichText>{paragraph}</RichText></p>)}</div>
             </blockquote>
@@ -793,7 +820,7 @@ function ImageGallery({
 }) {
   // image carousel using css, overflow, scroll snap, mobile friendly
   return (
-    <div className="image-gallery flex overflow-x-auto gap-2 pb-2 mb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="image-gallery flex snap-x snap-mandatory overflow-x-auto gap-2 pb-2 mb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {images.map((image, index) => (
         <Link
           href={`/images/${encodeURIComponent(albumId)}/${encodeURIComponent(
@@ -821,6 +848,7 @@ function PopOver({
   destination: (typeof travelDestinations)[0];
 }) {
   const [rotateBy, setRotateBy] = useState(0);
+  const [highlightedSide, setHighlightedSide] = useState<"previous" | "next" | null>(null);
   const [pendingDirection, setPendingDirection] = useState<
     "previous" | "next" | null
   >(null);
@@ -830,7 +858,6 @@ function PopOver({
   const imageReadyPromises = useRef(new Map<string, Promise<void>>());
   const activeImageIndex = rotateBy % destination.images.length;
   const activeImage = destination.images[activeImageIndex];
-  const polaroidCount = Math.min(destination.images.length, 3);
   const getImageIndex = useCallback(
     (direction: "previous" | "next") =>
       (activeImageIndex +
@@ -871,15 +898,8 @@ function PopOver({
     void preloadImage(destination.images[getImageIndex("next")]);
   }, [destination.images, getImageIndex, preloadImage]);
 
-  const polaroidImages = Array.from(
-    { length: polaroidCount - 1 },
-    (_, index) => {
-      const offset = polaroidCount - 1 - index;
-      return destination.images[
-        (activeImageIndex - offset + destination.images.length) %
-          destination.images.length
-      ];
-    },
+  const polaroidImages = (["previous", "next"] as const).map((direction) =>
+    destination.images[getImageIndex(direction)],
   );
   const incomingImage = pendingDirection
     ? destination.images[getImageIndex(pendingDirection)]
@@ -919,21 +939,44 @@ function PopOver({
   };
   return (
     <div
-      className="relative mt-8 h-[clamp(24rem,45vw,38rem)] w-full text-black"
+      className="relative h-[min(38rem,85vh)] w-full text-black"
       onClick={(e) => e.stopPropagation()}
     >
-      {polaroidImages.map((image, index) => (
-        <div
-          key={`${image}-${index}`}
-          aria-hidden="true"
-          className="absolute left-1/2 top-0 h-[90%] w-[84%] bg-white p-3 shadow-lg"
-          style={{
-            transform: backgroundTransforms[index],
-            zIndex: index,
-          }}
+      {polaroidImages.map((image, index) => {
+        const direction = index === 0 ? "previous" : "next";
+        return (
+          <button
+            key={direction}
+            type="button"
+            aria-label={`Show ${direction} photo of ${destination.name}`}
+            title={`${direction === "previous" ? "Previous" : "Next"} photo`}
+            disabled={Boolean(pendingDirection || preparingDirection)}
+            onClick={() => void showPhoto(direction)}
+            onMouseEnter={() => setHighlightedSide(direction)}
+            onMouseLeave={() => setHighlightedSide(null)}
+            onFocus={() => setHighlightedSide(direction)}
+            onBlur={() => setHighlightedSide(null)}
+            className="absolute left-1/2 top-0 h-[90%] w-[84%] cursor-pointer border-0 bg-white p-3 shadow-lg transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black motion-reduce:transition-none"
+            style={{
+              transform: `${backgroundTransforms[index]} ${highlightedSide === direction ? "translateY(-12px)" : ""}`,
+              zIndex: index,
+            }}
+          >
+            <img src={image} alt="" className="h-full w-full object-contain" />
+          </button>
+        );
+      })}
+      {(["previous", "next"] as const).map((direction) => (
+        <button
+          key={direction}
+          type="button"
+          aria-label={direction === "previous" ? "Previous photo" : "Next photo"}
+          disabled={Boolean(pendingDirection || preparingDirection)}
+          onClick={() => void showPhoto(direction)}
+          className={`absolute top-[35%] z-20 flex h-11 w-11 items-center justify-center rounded-full border-0 bg-black text-2xl leading-none text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${direction === "previous" ? "-left-16" : "-right-16"}`}
         >
-          <img src={image} alt="" className="h-full w-full object-contain" />
-        </div>
+          <span aria-hidden="true">{direction === "previous" ? "←" : "→"}</span>
+        </button>
       ))}
 
       {incomingImage ? (
@@ -970,26 +1013,7 @@ function PopOver({
               alt={`${destination.name}, photo ${activeImageIndex + 1}`}
               className="h-full w-full object-contain"
             />
-            <button
-              type="button"
-              className="absolute inset-y-0 left-0 w-1/2 cursor-w-resize appearance-none border-0 bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-black"
-              onClick={(e) => {
-                e.stopPropagation();
-                void showPhoto("previous");
-              }}
-              disabled={Boolean(pendingDirection || preparingDirection)}
-              aria-label={`Show previous photo of ${destination.name}`}
-            />
-            <button
-              type="button"
-              className="absolute inset-y-0 right-0 w-1/2 cursor-e-resize appearance-none border-0 bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-black"
-              onClick={(e) => {
-                e.stopPropagation();
-                void showPhoto("next");
-              }}
-              disabled={Boolean(pendingDirection || preparingDirection)}
-              aria-label={`Show next photo of ${destination.name}`}
-            />
+
           </div>
 
           <div className="flex min-h-0 flex-1 flex-col pt-5">
@@ -1013,32 +1037,7 @@ function PopOver({
                 View all
               </Link>
             </div>
-            <div className="mt-auto flex items-center gap-2 pt-3">
-              <button
-                type="button"
-                aria-label="Show previous photo"
-                title="Previous photo"
-                className="rounded-md border border-gray-300 bg-gray-100 px-3 py-1 text-2xl leading-none hover:bg-gray-200"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  void showPhoto("previous");
-                }}
-              >
-                <span aria-hidden="true">👈</span>
-              </button>
-              <button
-                type="button"
-                aria-label="Show next photo"
-                title="Next photo"
-                className="rounded-md border border-gray-300 bg-gray-100 px-3 py-1 text-2xl leading-none hover:bg-gray-200"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  void showPhoto("next");
-                }}
-              >
-                <span aria-hidden="true">👉</span>
-              </button>
-            </div>
+
           </div>
         </div>
       </ViewTransition>

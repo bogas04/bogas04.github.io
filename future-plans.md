@@ -176,6 +176,37 @@ These are subjective invitations, not categories you need to fill or projects
 that must be maintained. They draw on the published essays, home page, `/now`,
 and `/plays`; personal writing does not imply an obligation to disclose more.
 
+### `/recipes`: a home for recipes
+
+Treat recipes as blog posts with a special tag, with a dedicated home like
+`/now` and nested pages for individual recipes.
+
+### `/ai`: a personal AI policy
+
+Explain the use of AI for code, CI/CD, performance optimization, and similar
+work, while keeping the output intentional and distinctive. The analogy is
+choosing bespoke furniture rather than making every piece from scratch, without
+filling the house with generic furniture. Writing remains personal: AI can
+check for bigotry, racism, and unintentional othering, helping make the text
+inclusive without changing individual beliefs. Express subjective beliefs as
+“I feel this way” rather than presenting them as universal facts.
+
+### `/work`: projects and work stories
+
+Consider whether work needs its own home, with bespoke work, related blog posts,
+and a project gallery including calow, Focused Day Planner, and gubbala-aqi.
+
+### `/travel`: places through personal experience
+
+Give travel room to grow beyond photos and a record of visits: what makes a
+place special, how it felt, and journal-like accounts of life there as seen
+through Divjot’s eyes.
+
+### Talks: memories of the experience
+
+Add two or three lines about how giving each talk felt, the venue, or other
+personal memories of the event.
+
 ### `/bread` or `/eats`: the bread multiverse
 
 A playful map of things you insist count as bread, from rumali roti and bao to

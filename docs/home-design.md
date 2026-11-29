@@ -49,9 +49,9 @@ The charcoal background lets the company colours stand out. Use an edge-to-edge,
 horizontally snapping Cover Flow carousel: the centred role faces forward and
 neighbours angle away. Roles run from older on the left to newer on the right,
 with the latest role initially centred. Cards should have matching heights.
-Off-centre cards are grayscale; avoid colour changes on hover that make a
-company appear to change identity, and avoid translucent cards whose overlaps
-create distracting patches.
+Keep the centred card in full colour. Mute neighbouring cards to 60% saturation
+until hovered or keyboard-focused.
+Avoid translucent cards whose overlaps create distracting patches.
 
 The year ruler runs left to right with visible markings. Selecting a year finds
 the most recent role active then, or the closest available role. The undated
@@ -68,9 +68,8 @@ mobile, stack content and place the duration length on its own line.
 The highlights action is a prominent button. Close returns to the carousel and
 brings it into view. Scrolling past the expanded view collapses it without
 pulling the reader back up. Preserve shareable `?work=...#work` URLs and browser
-history; see [URL compatibility](url-compatibility.md). Use View Transitions
-where available, respecting reduced-motion preferences and avoiding misplaced
-or flashing elements.
+history; see [URL compatibility](url-compatibility.md). Only the selected work card participates in the shared-element View Transition;
+keep neighbouring cards in the carousel snapshot so they cannot cover it.
 
 ## Travel
 

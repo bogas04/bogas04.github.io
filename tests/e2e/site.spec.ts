@@ -129,10 +129,20 @@ test("desktop travel thumbnails open a photo card whose controls change photos",
   const activePhoto = page.getByRole("img", { name: "Thailand, photo 1" });
 
   await expect(activePhoto).toBeVisible();
-  await next.click();
+  const dialog = page.getByRole("dialog", { name: "Photos from Thailand" });
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("link", { name: "View all" })).toBeFocused();
+  const bounds = await dialog.boundingBox();
+  const viewport = page.viewportSize();
+  expect(bounds && viewport && Math.abs(bounds.y + bounds.height / 2 - viewport.height / 2)).toBeLessThan(2);
+  await page.getByRole("button", { name: "Next photo", exact: true }).click();
   await expect(page.getByRole("img", { name: "Thailand, photo 2" })).toBeVisible();
-  await previous.click();
+  await previous.focus();
+  await previous.press("Enter");
   await expect(page.getByRole("img", { name: "Thailand, photo 1" })).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toHaveCount(0);
 });
 
 test("work timeline opens the selected role without closing when reading", async ({ page }) => {
@@ -151,6 +161,31 @@ test("work timeline opens the selected role without closing when reading", async
   await expect(page.getByRole("button", { name: "Show work from 2020" })).toHaveAttribute("aria-pressed", "true");
 });
 
+test("work cards animate when changing the selected year", async ({ page }) => {
+  await page.goto("/#work");
+  const carousel = page.getByRole("region", { name: "Work experience" });
+  await carousel.evaluate((element) => {
+    (window as any).__workTransforms = 0;
+    element.addEventListener("transitionrun", (event) => {
+      if ((event as TransitionEvent).propertyName === "transform") (window as any).__workTransforms++;
+    });
+  });
+  await page.getByRole("button", { name: "Show work from 2016" }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__workTransforms)).toBeGreaterThan(0);
+});
+
+test("closing work highlights keeps the selected card in front", async ({ page }) => {
+  await page.goto("/?work=swiggy#work");
+  await expect(page.getByRole("button", { name: "Close highlights" })).toBeVisible();
+  await page.getByRole("button", { name: "Close highlights" }).click();
+  const selected = page.getByRole("region", { name: "Work experience" }).locator("article").filter({ hasText: "Swiggy, Bengaluru" });
+  await expect(selected).toBeVisible();
+  await expect.poll(() => selected.evaluate((card) => {
+    const bounds = card.getBoundingClientRect();
+    return card.contains(document.elementFromPoint(bounds.left + bounds.width * 0.2, bounds.top + bounds.height * 0.5));
+  })).toBe(true);
+});
+
 test("work highlights have shareable URLs and follow browser history", async ({ page }) => {
   await page.goto("/?source=test&work=swiggy#work");
   await expect(page.locator("#work-experience-swiggy-sde3")).toBeVisible();
@@ -164,6 +199,31 @@ test("work highlights have shareable URLs and follow browser history", async ({ 
   await expect(page.locator("#work-experience-swiggy-sde3")).toBeVisible();
   await page.goForward();
   await expect(page.getByRole("region", { name: "Work experience" })).toBeVisible();
+});
+
+test("scrolling past work clears its route and preserves travel position on return", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?source=test&work=udaan#work");
+  await expect(page.getByRole("button", { name: "Close highlights" })).toBeVisible();
+  const before = await page.evaluate(() => {
+    const travel = document.getElementById("travel")!;
+    window.scrollTo({ top: window.scrollY + travel.getBoundingClientRect().top + 150, behavior: "instant" });
+    return travel.getBoundingClientRect().top;
+  });
+  await expect(page.getByRole("region", { name: "Work experience" })).toBeAttached();
+  await expect(page).toHaveURL(/\/?source=test$/);
+  await expect.poll(() => page.locator("#travel").evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(before, -1);
+  const photoLink = page.locator("#travel .image-gallery a").first();
+  if (await photoLink.isVisible()) {
+    await photoLink.click();
+  } else {
+    await page.locator("#travel .travel-map").getByRole("button").first().click();
+    await page.getByRole("link", { name: "View all" }).click();
+  }
+  await expect(page).toHaveURL(/\/images\//);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/?source=test$/);
+  await expect.poll(() => page.locator("#travel").evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(500);
 });
 
 test("work duration stays readable and the website link does not stretch", async ({ page }, testInfo) => {
