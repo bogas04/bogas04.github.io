@@ -1,6 +1,84 @@
 {
-  "updatedAt": "2026-11-29T09:45:23.297Z",
+  "updatedAt": "2026-11-30T20:43:34.122Z",
   "items": [
+    {
+      "author": "Digital Foundry",
+      "title": "Feature: The Big World of Warcraft: Forever Tech Interview",
+      "url": "https://www.digitalfoundry.net/features/the-big-world-of-warcraft-forever-tech-interview",
+      "publishedAt": "2026-11-30T16:52:00.000Z"
+    },
+    {
+      "author": "Digital Foundry",
+      "title": "GTA 6 Patch Removes Quick Resume Unlocked Frame-Rate Glitch on Xbox",
+      "url": "https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox",
+      "publishedAt": "2026-11-30T13:30:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Indians that should get Caro'd",
+      "url": "https://atharvaraykar.com/indian-caro-treatment/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T20:11:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "It's time to hyper-personalize models, again",
+      "url": "https://lepisma.xyz/2026/11/30/its-time-to-hyper-personalize-models-again/index.html?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T18:30:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "I Write Club (IWC) - Chapter One",
+      "url": "https://www.rajveer.ink//i-write-club-iwc-chapter-one/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T17:37:26.834Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Optimizing power consumption for commonly available MAX30102 modules",
+      "url": "https://sounddrill31.github.io/blog/p/optimizing-power-consumption-for-commonly-available-max30102-modules/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T17:13:17.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Tools for My Wife: Part 1",
+      "url": "https://musings.thedataareclean.com/ideas/2026-11-29-sunday-table/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T17:03:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "100 Days of Deception",
+      "url": "https://idlip.in/pose/?ref=blr.indiewebclub.org#2026-11-29",
+      "publishedAt": "2026-11-29T16:30:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "The week of 23rd November, 2026",
+      "url": "https://aninosaintlife.wordpress.com/2026/11/29/the-week-of-23rd-november-2026/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T15:42:57.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Week 48/2026",
+      "url": "https://yashgarg.dev/weekly-notes-48-2026/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T15:02:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Weeknotes: Week #48 (2026)",
+      "url": "https://msfjarvis.dev/weeknotes/week-48-2026/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T13:23:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Forever writing prompts",
+      "url": "https://journal.jatan.space/forever-writing-prompts/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T07:04:38.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Week 47 In the Year of our Lord, 2026, light and dark",
+      "url": "https://abelievablefiction.net/posts/weeknotes/2026-47/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-29T04:30:00.000Z"
+    },
     {
       "author": "IndieWeb Club Bengaluru",
       "title": "Some days",
@@ -9,9 +87,33 @@
     },
     {
       "author": "IndieWeb Club Bengaluru",
+      "title": "Details of the Digital Signature of E-Aadhaar",
+      "url": "https://asd.learnlearn.in/e-aadhaar-digital-signature/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-28T13:21:54.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Last Weekend",
+      "url": "https://arsam.space/blog/2026/last-weekend/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-28T09:27:03.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
       "title": "The Ban Hammer Has Spoken",
       "url": "https://blog.allsparkinfinite.name/153/?ref=blr.indiewebclub.org",
       "publishedAt": "2026-11-28T06:30:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "postmortems: a brief, opinionated introduction",
+      "url": "https://itihas.review/postmortems_a_brief_opinionated_introduction.html?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-28T02:18:00.000Z"
+    },
+    {
+      "author": "IndieWeb Club Bengaluru",
+      "title": "Weeknote 48 2026",
+      "url": "https://fknil.com/weeknote/2026-week-48/?ref=blr.indiewebclub.org",
+      "publishedAt": "2026-11-28T00:00:00.000Z"
     },
     {
       "author": "IndieWeb Club Bengaluru",
@@ -38,12 +140,6 @@
       "publishedAt": "2026-11-27T16:30:00.000Z"
     },
     {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Anchors matter",
-      "url": "https://blog.haripriya.org/post/anchors-matter?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-27T14:11:37.000Z"
-    },
-    {
       "author": "Digital Foundry",
       "title": "Get Three Pieces of DF Merch for £25 with Our New Mystery Box",
       "url": "https://www.digitalfoundry.net/news/2026/11/get-three-pieces-of-df-merch-for-p25-with-our-new-mystery-box",
@@ -56,18 +152,6 @@
       "publishedAt": "2026-11-27T13:00:00.000Z"
     },
     {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Udupi Mangalore Trip Day 1",
-      "url": "https://fknil.com/blog/udupi-mangalore-oct-2026-day-1/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-27T00:00:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "When the hands know, the mind is free",
-      "url": "https://idlip.in/pose/?ref=blr.indiewebclub.org#2026-11-26",
-      "publishedAt": "2026-11-26T16:30:00.000Z"
-    },
-    {
       "author": "Digital Foundry",
       "title": "Feature: GTA 6 on Xbox One Tested: The Power of the Cloud Delivers - Save for One Big Issue",
       "url": "https://www.digitalfoundry.net/features/gta-6-on-xbox-one-tested-the-power-of-the-cloud-delivers-save-for-one-big-issue",
@@ -78,78 +162,6 @@
       "title": "Review: Keychron&#039;s $90 G6 HE Mouse Combines Swappable Batteries and Magnetic Clicks for Half the Price of Its Rivals",
       "url": "https://www.digitalfoundry.net/reviews/keychrons-usd90-g6-he-mouse-combines-swappable-batteries-and-magnetic-clicks-for-half-the-price-of-its-rivals",
       "publishedAt": "2026-11-26T13:00:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "We Blog #3: Web publishing workshop at Atta Galatta on December 6",
-      "url": "https://journal.jatan.space/we-blog-3/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-26T11:30:02.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Some Dreams Are Dead",
-      "url": "https://purposewithpals.wordpress.com/2026/11/26/some-dreams-are-dead/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-26T04:27:12.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "The Firms Just Want to Grow",
-      "url": "https://re.nihalsahu.net/firms-want-to-grow/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-25T18:30:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Veg protein is all bloat",
-      "url": "https://idlip.in/pose/?ref=blr.indiewebclub.org#2026-11-25",
-      "publishedAt": "2026-11-25T16:30:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Power of Habit",
-      "url": "https://idlip.in/log/power-of-habit/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-25T16:30:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Ending your non-fiction book on space with space-crafty poetry",
-      "url": "https://jatan.space/poem-crafty-moon-craft/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-25T15:38:31.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "CDs are great. Buying them in India isn’t",
-      "url": "https://drewsh.com/buying-cds-in-india.html?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-25T14:37:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "What the Pho, Rosh? - #8",
-      "url": "https://www.roshniranganathan.com/life-blog/what-the-pho-rosh-8?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-25T12:30:30.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Hamilton",
-      "url": "https://re.nihalsahu.net/hamilton/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-24T18:30:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "cycloids",
-      "url": "https://itihas.review/cycloids.html?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-24T17:27:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Give everything, or only what is asked",
-      "url": "https://idlip.in/pose/?ref=blr.indiewebclub.org#2026-11-24",
-      "publishedAt": "2026-11-24T16:30:00.000Z"
-    },
-    {
-      "author": "IndieWeb Club Bengaluru",
-      "title": "Quick writing &amp; editing tips",
-      "url": "https://journal.jatan.space/quick-writing-editing-tips/?ref=blr.indiewebclub.org",
-      "publishedAt": "2026-11-24T15:42:23.000Z"
     },
     {
       "author": "Digital Foundry",
@@ -230,22 +242,118 @@
       "publishedAt": "2026-11-18T13:38:00.000Z"
     },
     {
-      "author": "Digital Foundry",
-      "title": "Review: Grand Theft Auto 6: A Landmark Achievement That Redefines a Console Generation",
-      "url": "https://www.digitalfoundry.net/reviews/grand-theft-auto-6-a-landmark-achievement-that-redefines-a-console-generation",
-      "publishedAt": "2026-11-18T11:00:00.000Z"
-    },
-    {
-      "author": "Digital Foundry",
-      "title": "Feature: The Legacy of Xbox Series S: Why Microsoft&#039;s Pint-Sized Console Matters",
-      "url": "https://www.digitalfoundry.net/features/the-legacy-of-xbox-series-s-why-microsofts-pint-sized-console-matters",
-      "publishedAt": "2026-11-17T15:00:00.000Z"
-    },
-    {
       "author": "Just Good Shit",
       "title": "Ahhhhhhhh I'm so sick of A.I. ahhhhhhhh!!!!!!!",
       "url": "https://www.justgoodshit.com/blog/ai-reading-list",
       "publishedAt": "2026-11-15T22:03:33.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "💬 Manage Your Skills Across Coding Agents",
+      "url": "https://sids.in/posts/manage-your-skills-across-coding-agents",
+      "publishedAt": "2026-11-02T18:34:10.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "💬 /bro",
+      "url": "https://sids.in/posts/bro",
+      "publishedAt": "2026-11-02T17:33:10.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "💬 Prompts for Better Code from Coding Agents",
+      "url": "https://sids.in/posts/prompts-for-better-code-from-coding-agents",
+      "publishedAt": "2026-11-01T07:37:43.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "💬 November AI Tips of the Day",
+      "url": "https://sids.in/posts/november-ai-tips-of-the-day",
+      "publishedAt": "2026-11-01T02:44:50.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "It&#039;s Still OK to Enjoy Programming",
+      "url": "https://sids.in/posts/its-still-ok-to-enjoy-programming",
+      "publishedAt": "2026-10-20T10:43:53.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "On Not Becoming a Cyborg",
+      "url": "https://sids.in/posts/on-not-becoming-a-cyborg",
+      "publishedAt": "2026-09-08T01:22:02.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "There&#039;s No Limit to How Bad Code Can Get",
+      "url": "https://sids.in/posts/theres-no-limit-to-how-bad-code-can-get",
+      "publishedAt": "2026-09-07T16:19:41.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Everyone Is Building a Software Factory",
+      "url": "https://sids.in/posts/everyone-is-building-a-software-factory",
+      "publishedAt": "2026-08-29T14:28:02.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "A Tale of Two Bridges",
+      "url": "https://sids.in/posts/a-tale-of-two-bridges",
+      "publishedAt": "2026-08-29T14:27:48.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "AI is removing the middle class of software engineering",
+      "url": "https://sids.in/posts/ai-is-removing-the-middle-class-of-software-engineering",
+      "publishedAt": "2026-08-14T12:14:14.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Advanced AI Sycophancy",
+      "url": "https://sids.in/posts/advanced-ai-sycophancy",
+      "publishedAt": "2026-08-12T09:20:49.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Solving a Largely Imaginary User Goal",
+      "url": "https://sids.in/posts/solving-a-largely-imaginary-user-goal",
+      "publishedAt": "2026-08-08T17:28:53.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Systems Thinking Is Brain Rot for Analysts",
+      "url": "https://sids.in/posts/systems-thinking-is-brain-rot-for-analysts",
+      "publishedAt": "2026-08-08T17:22:46.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "In Defense of Not Understanding Your Codebase",
+      "url": "https://sids.in/posts/in-defense-of-not-understanding-your-codebase",
+      "publishedAt": "2026-08-03T04:20:28.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "What&#039;s True About AI",
+      "url": "https://sids.in/posts/whats-true-about-ai",
+      "publishedAt": "2026-08-01T12:56:04.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Pure and Impure Software Engineering",
+      "url": "https://sids.in/posts/pure-and-impure-software-engineering",
+      "publishedAt": "2026-08-01T12:55:44.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "You Don&#039;t Have to Be Smart If You Can Think Clearly",
+      "url": "https://sids.in/posts/you-dont-have-to-be-smart-if-you-think-clearly",
+      "publishedAt": "2026-08-01T12:45:51.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Ask for No, Don&#039;t Ask for Yes",
+      "url": "https://sids.in/posts/ask-for-no-dont-ask-for-yes",
+      "publishedAt": "2026-06-30T05:07:21.000Z"
     },
     {
       "author": "Just Good Shit",
@@ -258,6 +366,18 @@
       "title": "‘The Nice Life’ cover design + pre-order links!",
       "url": "https://www.justgoodshit.com/blog/the-nice-life-book-cover",
       "publishedAt": "2026-06-14T20:00:00.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "They&#039;re Made Out of Weights",
+      "url": "https://sids.in/posts/theyre-made-out-of-weights",
+      "publishedAt": "2026-06-05T15:15:18.000Z"
+    },
+    {
+      "author": "Sid",
+      "title": "Why Japanese companies do so many different things",
+      "url": "https://sids.in/posts/why-japanese-companies-do-so-many-different-things",
+      "publishedAt": "2026-06-05T05:07:56.000Z"
     },
     {
       "author": "Just Good Shit",

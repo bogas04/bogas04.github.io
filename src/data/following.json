@@ -12,5 +12,10 @@
     "name": "Digital Foundry",
     "url": "https://www.digitalfoundry.net/",
     "feedUrl": "https://www.digitalfoundry.net/feeds/latest"
+  },
+  {
+    "name": "Sid",
+    "url": "https://sids.in",
+    "feedUrl": "https://sids.in/posts/feed.xml"
   }
 ]

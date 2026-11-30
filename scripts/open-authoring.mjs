@@ -14,7 +14,7 @@ const openCommand =
       : ["xdg-open", []];
 
 let opened = false;
-const server = spawn("pnpm", ["start"], {
+const server = spawn("bun", ["run", "start"], {
   cwd: process.cwd(),
   stdio: ["inherit", "pipe", "pipe"],
 });

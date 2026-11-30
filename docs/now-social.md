@@ -35,7 +35,7 @@ narrow screens the profile photo sits beside the introduction.
 
 ## Local composer
 
-When `/now` runs through `pnpm start`, its scrapbook has a local-only composer.
+When `/now` runs through `bun run start`, its scrapbook has a local-only composer.
 It uses the browser's File System Access API to write a published Markdown post
 to `src/blog` with the `now` tag; it is not included in the static export.
 Pasting an HTTP or HTTPS link into the update field, or using **add preview**,
@@ -59,7 +59,7 @@ crowd out people who post less often.
 
 Feed discovery starts from a friend's website and checks its advertised feed,
 then conventional feed paths. Add `"feedUrl": "https://example.com/feed.xml"`
-to a friend when discovery needs an explicit URL. Run `pnpm refresh:friends`
+to a friend when discovery needs an explicit URL. Run `bun run refresh:friends`
 to refresh the local snapshot; it fetches up to four feeds concurrently, while
 reporting and skipping individual failures.
 
@@ -69,7 +69,7 @@ The following tab has a source dropdown to show all followed posts or only one
 source. It shows recent posts from feeds listed in
 `src/data/following.json`. Add a name and website URL, and optionally an
 explicit `feedUrl` when discovery is insufficient. The existing six-hour
-GitHub Actions refresh and `pnpm refresh:friends` also refresh
+GitHub Actions refresh and `bun run refresh:friends` also refresh
 `src/data/following-updates.json`, taking up to 20 entries per source and
 linking to the original posts. These are public snapshots, not a private reader
 or an archive; they do not track read state. The site's own `/now` feeds remain

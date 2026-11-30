@@ -8,7 +8,7 @@ links the published blog, Now, images and game screenshot streams in RSS and Ato
 formats contains the same items; unpublished posts, albums and images are
 excluded. The gadgets show the first three entries from each stream, generated
 from the same published content at build time; images and screenshots use
-lazy-loaded, locally generated 240px WebP previews. `pnpm gallery:build` creates
+lazy-loaded, locally generated 240px WebP previews. `bun run gallery:build` creates
 only the six current previews and leaves the original images untouched. The clock uses the visitor's
 local time and needs JavaScript. The images feeds exclude the `screenshots` gallery category, which has
 its own `/screenshots.xml` and `/screenshots.atom` feeds. Together they include

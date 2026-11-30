@@ -239,7 +239,7 @@ instead of weakening the image privacy checks.
 2. Test JPEG, PNG, and phone-rotated photos. Confirm the result is at most
    1440px, JPEG quality 95, correctly oriented, and free of embedded metadata.
 3. Test a text-only post and a photo post against a temporary branch first.
-   Run `pnpm gallery:check` and `pnpm build` on the resulting content.
+   Run `bun run gallery:check` and `bun run build` on the resulting content.
 4. Deploy the Worker, set the webhook, send one private test post, and verify
    the GitHub commit, GitHub Actions run, `/now` entry, `/images/now/` entry,
    and direct image URL.

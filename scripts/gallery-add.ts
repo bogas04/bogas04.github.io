@@ -13,7 +13,7 @@ import {
 import { OPTIMIZATION_VERSION, optimizeImage } from "./image-optimizer.ts";
 
 function usage(): never {
-  console.error("Usage: pnpm gallery:add <image> --album <album-id> [--category travel|blog|random|screenshots] [--id <image-id>]");
+  console.error("Usage: bun run gallery:add <image> --album <album-id> [--category travel|blog|random|screenshots] [--id <image-id>]");
   process.exit(1);
 }
 

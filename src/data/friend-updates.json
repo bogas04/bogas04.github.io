@@ -1,41 +1,65 @@
 {
-  "updatedAt": "2026-09-23T08:19:15.477Z",
+  "updatedAt": "2026-11-30T20:43:33.308Z",
   "items": [
     {
       "author": "Jatan",
-      "title": "Water on the Moon and Chandrayaan the first, collaboratively catalyzing a global lunar rush",
-      "url": "https://jatan.space/chandrayaan-1-the-collaborative-catalyst/",
-      "publishedAt": "2026-09-21T14:49:46.000Z"
-    },
-    {
-      "author": "Ankur Sethi",
-      "title": "Use date trees to organize chronological notes in Obsidian",
-      "url": "https://ankursethi.com/blog/use-date-trees-to-organize-chronological-notes-in-obsidian/",
-      "publishedAt": "2026-09-21T11:08:13.000Z"
-    },
-    {
-      "author": "ascelpius",
-      "title": "Weeknote September 15 - September 20 2026",
-      "url": "https://ascelpius.mataroa.blog/blog/weeknote-september-15-september-20-2026/",
-      "publishedAt": "2026-09-21T00:00:00.000Z"
-    },
-    {
-      "author": "Signal Shore",
-      "title": "Day 1 / 15: Kathmandu to Machakhola",
-      "url": "https://signalshore.net/day-1--15-kathmandu-to-machakhola/",
-      "publishedAt": "2026-09-19T18:30:00.000Z"
+      "title": "Chinese and international scientists share new sample research in Hong Kong to shed light on our Moon’s past",
+      "url": "https://jatan.space/moon-monday-issue-302/",
+      "publishedAt": "2026-11-30T16:13:17.000Z"
     },
     {
       "author": "Arpit",
-      "title": "Thirty seconds at a time",
-      "url": "https://musings.thedataareclean.com/ideas/2026-09-19-thrity-seconds/",
-      "publishedAt": "2026-09-19T13:41:00.000Z"
+      "title": "Tools for My Wife: Part 1",
+      "url": "https://musings.thedataareclean.com/ideas/2026-11-29-sunday-table/",
+      "publishedAt": "2026-11-29T17:03:00.000Z"
+    },
+    {
+      "author": "ascelpius",
+      "title": "Weeknote November 17 - November 23 2026",
+      "url": "https://ascelpius.mataroa.blog/blog/weeknote-november-17-november-23-2026-1722d275/",
+      "publishedAt": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "author": "Akhil Unnikrishnan",
+      "title": "Week of November 15, 2026",
+      "url": "https://akhilunnikrishnan.com/2026/11/week-of-november-15-2026/",
+      "publishedAt": "2026-11-22T00:30:00.000Z"
     },
     {
       "author": "Abhi",
-      "title": "A Cantonment Road",
-      "url": "https://abhi.now/blog/a-cantontment-road/",
-      "publishedAt": "2026-09-18T00:00:00.000Z"
+      "title": "Shifting From Linux to macOS",
+      "url": "https://abhi.now/blog/shifting-from-linux-to-macos/",
+      "publishedAt": "2026-11-22T00:00:00.000Z"
+    },
+    {
+      "author": "Tanvi Bhakta",
+      "title": "Where you at?",
+      "url": "https://tanvibhakta.in/blog/where-you-at/",
+      "publishedAt": "2026-11-21T09:23:00.000Z"
+    },
+    {
+      "author": "Ankur Sethi",
+      "title": "An experiment with SIMD in Rust using fearless_simd",
+      "url": "https://ankursethi.com/blog/an-experiment-with-simd-in-rust-using-fearless_simd/",
+      "publishedAt": "2026-11-20T13:33:43.000Z"
+    },
+    {
+      "author": "Yash Garg",
+      "title": "Where did the ACK go?",
+      "url": "https://yashgarg.dev/posts/where-did-the-ack-go/",
+      "publishedAt": "2026-11-16T19:17:00.000Z"
+    },
+    {
+      "author": "Signal Shore",
+      "title": "Week on 2026-11-15",
+      "url": "https://signalshore.net/week-on-2026-11-15/",
+      "publishedAt": "2026-11-14T18:30:00.000Z"
+    },
+    {
+      "author": "Kashyap Suhas",
+      "title": "30 things at 30",
+      "url": "https://www.kashyapsuhas.com/blog/30",
+      "publishedAt": "2026-11-07T01:55:07.000Z"
     },
     {
       "author": "Aakrit",
@@ -44,34 +68,10 @@
       "publishedAt": "2026-09-14T10:00:00.000Z"
     },
     {
-      "author": "Kashyap Suhas",
-      "title": "Internationalization (i18n) and Localization (l10n)",
-      "url": "https://www.kashyapsuhas.com/blog/i18n-l10n",
-      "publishedAt": "2026-09-07T00:52:25.000Z"
-    },
-    {
-      "author": "Yash Garg",
-      "title": "The Schrödinger Email",
-      "url": "https://yashgarg.dev/posts/the-schrodinger-email/",
-      "publishedAt": "2026-08-22T09:50:00.000Z"
-    },
-    {
-      "author": "Tanvi Bhakta",
-      "title": "What my hands learn every time I log in",
-      "url": "https://tanvibhakta.in/blog/what-my-hands-learn-every-time-i-log-in/",
-      "publishedAt": "2026-07-18T00:00:00.000Z"
-    },
-    {
       "author": "Azan",
       "title": "My contributions to the 'chai article'",
       "url": "https://blog.azan-n.com/posts/20260510-my-contributions-to-the-chai-article",
       "publishedAt": "2026-05-09T18:30:00.000Z"
-    },
-    {
-      "author": "Akhil Unnikrishnan",
-      "title": "Hills that I will die on",
-      "url": "https://akhilunnikrishnan.com/2026/05/hills-that-i-will-die-on/",
-      "publishedAt": "2026-05-02T13:30:00.000Z"
     }
   ]
 }

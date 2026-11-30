@@ -53,5 +53,5 @@ product decision.
 
 Before handoff, review the change for broken links, RSS or Atom feed regressions,
 broken images, unintended draft exposure, and offensive or insensitive published
-prose. Run the relevant focused checks; `pnpm build` is the integrated static
+prose. Run the relevant focused checks; `bun run build` is the integrated static
 site and gallery validation build.

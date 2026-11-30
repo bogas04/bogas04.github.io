@@ -4,10 +4,10 @@ build:
 	# use profile image as favicon
 	cp public/profile.png public/favicon.ico
 	# build website
-	pnpm exec next build && \
+	bun run next build && \
 	( \
-		pnpm run generate:rss & rss_pid=$$!; \
-		pnpm run generate:sitemap & sitemap_pid=$$!; \
+		bun run generate:rss & rss_pid=$$!; \
+		bun run generate:sitemap & sitemap_pid=$$!; \
 		wait $$rss_pid && wait $$sitemap_pid; \
 	) && \
 	touch out/.nojekyll

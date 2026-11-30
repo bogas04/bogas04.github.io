@@ -17,11 +17,11 @@ server dependency, runtime API, or deployment path without explicit approval.
 Cloudflare Worker preview builds are controlled separately in its dashboard;
 the `gh-pages` output branch should not trigger a build of the source project.
 
-`pnpm build` runs gallery validation and generation before the site build. The
+`bun run build` runs gallery validation and generation before the site build. The
 site build also produces the RSS, Atom, and sitemap output. Use focused checks
 for the changed area and run the integrated build when practical.
 
-After a build, `node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs`
+After a build, `bun test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs`
 checks the exported sitemap, feed previews, and simulated Telegram flows. The
 preview budget is 64 KiB per image and 256 KiB combined; this applies to the
 `/feeds/` thumbnails, not the full-size gallery images linked from image feeds.

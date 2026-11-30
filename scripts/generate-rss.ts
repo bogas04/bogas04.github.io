@@ -144,7 +144,7 @@ function main(): void {
     url: `${WEBSITE_URL}/now`, rss: `${WEBSITE_URL}/now.xml`, atom: `${WEBSITE_URL}/now.atom`,
   };
   if (!fs.existsSync(path.join(process.cwd(), "gallery", "generated", "manifest.json"))) {
-    throw new Error("Gallery manifest missing; run pnpm gallery:build before generating feeds.");
+    throw new Error("Gallery manifest missing; run bun run gallery:build before generating feeds.");
   }
   const gallery = getGalleryManifest();
   const galleryItems = (screenshots: boolean): RssItem[] => getGalleryFeedImages(gallery, screenshots).map(({ image, date }) => {

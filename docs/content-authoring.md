@@ -6,8 +6,8 @@ This repository has a local-only authoring hub and two standalone editors:
 - `/write` creates and edits blog posts.
 - `/upload` creates and manages image-gallery albums and photos.
 
-Use `pnpm write` or `pnpm upload` to start the development server and open the
-right authoring page. `pnpm start` remains available when you want the whole
+Use `bun run write` or `bun run upload` to start the development server and open the
+right authoring page. `bun run start` remains available when you want the whole
 site without opening an editor.
 
 The editors use the browser's File System Access API, so the first connection
@@ -88,13 +88,13 @@ file after confirmation. Save unsaved details first, and choose and save a new
 cover before deleting an image used as the album cover. Deletion can break
 existing links. The local server watches gallery files and refreshes the manifest
 after changes; reload an open gallery page to see the update.
-`pnpm start` runs a local-only Sharp service alongside Next.js, so `/upload`
-works whether it is opened through `pnpm upload` or visited from an ordinary
-local development session. Both it and `pnpm gallery:add` use the same image
+`bun run start` runs a local-only Sharp service alongside Next.js, so `/upload`
+works whether it is opened through `bun run upload` or visited from an ordinary
+local development session. Both it and `bun run gallery:add` use the same image
 optimizer: it reduces images to 1440px on their longest edge, reencodes them as
 quality-95 JPEGs, bakes orientation into pixels, and removes embedded metadata.
 Their filename base is retained; for example, `sunset.png` becomes
-`sunset.jpg`. `pnpm gallery:add` also accepts HEIC/HEIF sources; the shared
+`sunset.jpg`. `bun run gallery:add` also accepts HEIC/HEIF sources; the shared
 optimizer decodes their primary photo before resizing and sanitizing it. The
 uploader sends up to four images to this local service at once. **Optimize all
 images** applies the same process to every unprocessed
@@ -103,7 +103,7 @@ control reports that the album is already optimized instead of reprocessing the
 files.
 
 Pressing Ctrl+C stops both the local HTTP listener and Next.js's development
-runtime. A subsequent `pnpm start` can reuse the same port without manual
+runtime. A subsequent `bun run start` can reuse the same port without manual
 cleanup.
 
 Mark both the album and an image as published before it appears in the gallery.
@@ -116,7 +116,7 @@ or unsanitised material there.
 
 Before every commit, the pre-commit hook checks every staged image added or
 modified below `public/img`. It blocks images larger than 25 MiB or 100 million
-pixels; use `/upload` or `pnpm gallery:add` to re-encode oversized originals.
+pixels; use `/upload` or `bun run gallery:add` to re-encode oversized originals.
 
 ## How the gallery is built
 
@@ -137,7 +137,7 @@ in the leaf game folders rather than the `screenshots` folder itself.
 ```mermaid
 flowchart TD
   Upload["/upload + local Sharp service"] --> UploadImage["Shared image optimizer\nResize to 1440px maximum\nRe-encode to JPEG, quality 95\nBake orientation and remove metadata"]
-  CLI["pnpm gallery:add"] --> CLIImage["Shared image optimizer"]
+  CLI["bun run gallery:add"] --> CLIImage["Shared image optimizer"]
   Manual["Manually add an image"] --> Source
   UploadImage --> Source["public/img/<album-folder>/<image>.<ext>"]
   CLIImage --> Source
@@ -146,7 +146,7 @@ flowchart TD
   Source --- Album["index.md\ntitle, cover, category, startDate, published"]
   Album --- Registry["gallery/albums.json\nalbum ID → folder"]
 
-  Source --> Check["pnpm gallery:check"]
+  Source --> Check["bun run gallery:check"]
   Sidecar --> Check
   Album --> Check
   Registry --> Check
@@ -173,9 +173,9 @@ image is not published in the image gallery.
 
 During each build:
 
-1. `pnpm gallery:check` validates album configuration, image sidecars, and
+1. `bun run gallery:check` validates album configuration, image sidecars, and
    required accessibility metadata for published images.
-2. `pnpm gallery:build` reads published albums/images and creates
+2. `bun run gallery:build` reads published albums/images and creates
    `gallery/generated/manifest.json` for the gallery pages, plus up to six
    small WebP previews for `/feeds/`. Gallery images remain at their canonical
    `/img/**` paths.
@@ -205,7 +205,7 @@ pushes to `main` before publishing the static site.
 For one-off terminal uploads, use:
 
 ```sh
-pnpm gallery:add ~/Pictures/photo.jpg --album my-trip --category travel
+bun run gallery:add ~/Pictures/photo.jpg --album my-trip --category travel
 ```
 
 It creates the same quality-95 JPEG, strips metadata, and adds a Markdown

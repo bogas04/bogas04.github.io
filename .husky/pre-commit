@@ -1,2 +1,2 @@
-pnpm gallery:check
-pnpm gallery:check:staged
+bun run gallery:check
+bun run gallery:check:staged

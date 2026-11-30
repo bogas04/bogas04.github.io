@@ -32,7 +32,7 @@ function escapeXml(value: string): string {
 function main(): void {
   const manifestPath = path.join(process.cwd(), "gallery", "generated", "manifest.json");
   if (!fs.existsSync(manifestPath)) {
-    throw new Error("Gallery manifest missing; run pnpm gallery:build before generating the sitemap.");
+    throw new Error("Gallery manifest missing; run bun run gallery:build before generating the sitemap.");
   }
   // Photo routes can be nested at any depth, so use the manifest rather than
   // inferring which /images paths are albums from their number of segments.

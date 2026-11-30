@@ -21,28 +21,30 @@ jobs:
     steps:
       - name: 📚 checkout
         uses: actions/checkout@v4
-      - name: Enable pnpm
-        uses: pnpm/action-setup@v4
+      - name: Enable Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          version: 10.33.0
-      - name: 🟢 node
-        uses: actions/setup-node@v4
+          bun-version: 1.4.5
+      - name: 💾 cache Bun packages
+        uses: actions/cache@v4
         with:
-          node-version: lts/*
-          cache: pnpm
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
       - name: ⬇️ install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
       - name: 💾 restore Next.js build cache
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.js', 'src/**/*.jsx', 'src/**/*.ts', 'src/**/*.tsx', 'next.config.js') }}
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-${{ hashFiles('src/**/*.js', 'src/**/*.jsx', 'src/**/*.ts', 'src/**/*.tsx', 'next.config.js') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
+            ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-
       - name: 🖼️ validate and generate gallery
         run: |
-          pnpm gallery:check
-          pnpm gallery:build
+          bun run gallery:check
+          bun run gallery:build
       - name: Restore previously deployed feed snapshots
         run: |
           remote_branch=$(git ls-remote --heads origin gh-pages)
@@ -55,15 +57,15 @@ jobs:
             done
           fi
       - name: 🫂 refresh friend updates
-        run: pnpm refresh:friends
+        run: bun run refresh:friends
       - name: 🛠 build project
-        run: pnpm run build:site
+        run: bun run build:site
       - name: Save feed snapshots in deployment
         run: |
           mkdir -p out/_feed-snapshots
           cp src/data/friend-updates.json src/data/following-updates.json out/_feed-snapshots/
       - name: ✅ verify sitemap, feeds, and Telegram bot
-        run: node --test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs tests/unit/feed-refresh.test.mjs
+        run: bun test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs tests/unit/feed-refresh.test.mjs
       - name: 🚀 publish generated site to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

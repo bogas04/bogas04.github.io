@@ -1,2 +1,2 @@
-pnpm gallery:check
-pnpm build
+bun run gallery:check
+bun run build
