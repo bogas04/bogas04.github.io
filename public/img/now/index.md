@@ -4,7 +4,7 @@ summary: Small moments, shared as they happen.
 cover: 20261121-000005-journaling
 category: random
 startDate: 2026-11-21
-endDate: 2026-11-29
+endDate: 2026-12-03
 published: true
 ---
 
