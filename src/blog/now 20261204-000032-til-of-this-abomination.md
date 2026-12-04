@@ -6,4 +6,4 @@ categories: []
 keywords: [now]
 ---
 
-https://support.google.com/mail/thread/147356817/how-to-insert-a-hyperlink-using-mobile-version-the-google-support-directions-don-t-seem-to-work?hl=en
+[How hard could it be to add a hyperlink on Gmail on iOS](https://support.google.com/mail/thread/147356817/how-to-insert-a-hyperlink-using-mobile-version-the-google-support-directions-don-t-seem-to-work?hl=en)

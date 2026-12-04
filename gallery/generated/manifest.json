@@ -77,13 +77,14 @@
       "category": "random",
       "cover": "20261121-000005-journaling",
       "startDate": "2026-11-21",
-      "endDate": "2026-11-29",
+      "endDate": "2026-12-03",
       "images": [
         "20261121-000005-journaling",
         "20261122-000009-meh-but-interesting",
         "20261123-000016-missing-galle",
         "20261127-000020-weirdly-obsessed-with-sh",
-        "20261129-000024-thinking-about-that-rain"
+        "20261129-000024-thinking-about-that-rain",
+        "20261203-000028-liminal-alleys"
       ]
     },
     {
@@ -2057,6 +2058,25 @@
       "thumbUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg",
       "displayUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg",
       "fallbackUrl": "/img/now/20261129-000024-thinking-about-that-rain.jpg"
+    },
+    {
+      "id": "20261203-000028-liminal-alleys",
+      "album": "now",
+      "albumTitle": "now",
+      "category": "random",
+      "title": "Liminal Alleys",
+      "alt": "An alleyway with beautiful indirect sunlight bouncing through warm tones of yellow painted walls and specular highlights of metallic fence.",
+      "caption": "Idk why I really enjoy taking such shots. These places are literally for us to go through, but there’s some beauty to them. In a way they remind us that life happens to us as we are going through it, and THAT in itself is beautiful. If we are too obsessed with getting over with it, we make everything bleak and pointless.",
+      "takenAt": "2026-12-03",
+      "location": "",
+      "featured": false,
+      "width": 960,
+      "height": 1280,
+      "aspectRatio": 0.75,
+      "photoUrl": "/images/now/20261203-000028-liminal-alleys/",
+      "thumbUrl": "/img/now/20261203-000028-liminal-alleys.jpg",
+      "displayUrl": "/img/now/20261203-000028-liminal-alleys.jpg",
+      "fallbackUrl": "/img/now/20261203-000028-liminal-alleys.jpg"
     },
     {
       "id": "A Plague Tale_ Innocence-2021_06_04-08_48_42",
