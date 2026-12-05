@@ -1370,6 +1370,7 @@
         "asynchronous-vs-synchronous",
         "caps-escape",
         "ecmascript",
+        "journaling-on-my-last-working-day",
         "macos",
         "me-in-a-mirror",
         "need for speed underground on ROG Ally",
@@ -10608,6 +10609,25 @@
       "thumbUrl": "/img/blog/ecmascript.png",
       "displayUrl": "/img/blog/ecmascript.png",
       "fallbackUrl": "/img/blog/ecmascript.png"
+    },
+    {
+      "id": "journaling-on-my-last-working-day",
+      "album": "blog",
+      "albumTitle": "Blog",
+      "category": "blog",
+      "title": "Journaling on my last working day",
+      "alt": "A picture of my journal notebook in a Third Wave Coffee cafe, looking out to sunny day",
+      "caption": "",
+      "takenAt": "2026-11-30T10:30:00Z",
+      "location": "Third Wave Coffee, Harlur, Bengaluru, India",
+      "featured": false,
+      "width": 1800,
+      "height": 2400,
+      "aspectRatio": 0.75,
+      "photoUrl": "/images/blog/journaling-on-my-last-working-day/",
+      "thumbUrl": "/img/blog/journaling-on-my-last-working-day.webp",
+      "displayUrl": "/img/blog/journaling-on-my-last-working-day.webp",
+      "fallbackUrl": "/img/blog/journaling-on-my-last-working-day.webp"
     },
     {
       "id": "macos",

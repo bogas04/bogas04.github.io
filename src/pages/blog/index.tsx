@@ -35,16 +35,20 @@ const formatBlogPreviewDate = (date: string) =>
 const getBlogPreviewTags = (keywords: IBlogPostSummary["keywords"]) =>
   Array.isArray(keywords) ? keywords : keywords ? [keywords] : [];
 
-export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) {
+export function BlogListing({
+  posts,
+  heading,
+  breadcrumbs,
+}: IBlogListingProps) {
   const router = useRouter();
   const isLocalDevelopment = process.env.NODE_ENV === "development";
   const [drafts, setDrafts] = useState<IBlogPostSummary[]>([]);
   const [selectedDraft, setSelectedDraft] = useState<IBlogPostSummary | null>(
-    null
+    null,
   );
-  const [transitioningPostSlug, setTransitioningPostSlug] = useState<string | null>(
-    consumePendingBlogPostTransition
-  );
+  const [transitioningPostSlug, setTransitioningPostSlug] = useState<
+    string | null
+  >(consumePendingBlogPostTransition);
   const showDrafts =
     isLocalDevelopment || router.query["be-more-vulnerable"] === "1";
 
@@ -59,7 +63,7 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
 
   const visiblePosts = showDrafts
     ? [...posts, ...drafts].sort(
-        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
       )
     : posts;
   const selectedDraftUrl = selectedDraft
@@ -68,10 +72,9 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
 
   return (
     <BlogLayout
-      breadcrumbs={breadcrumbs || [
-        { href: "/", label: "divjot" },
-        { label: "blog" },
-      ]}
+      breadcrumbs={
+        breadcrumbs || [{ href: "/", label: "divjot" }, { label: "blog" }]
+      }
       title="divjot's blog"
     >
       <SeoTags
@@ -83,20 +86,27 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
 
       {!heading && (
         <p className="mb-10 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-200">
-          If you&apos;re interested in sporadic writing about React, React Native,
-          and emotions, then you&apos;ve come to the right place. There&apos;s{" "}
-          <a href="/blog.xml">/blog.xml</a> and <a href="/blog.atom">/blog.atom</a>{" "}
-          support as well! See <Link href="/feeds/">all feeds</Link> for more ways to follow along.
+          If you&apos;re interested in sporadic writing about React, React
+          Native, and emotions, then you&apos;ve come to the right place.
+          There&apos;s <a href="/blog.xml">/blog.xml</a> and{" "}
+          <a href="/blog.atom">/blog.atom</a> support as well! See{" "}
+          <Link href="/feeds/">all feeds</Link> for more ways to follow along.
         </p>
       )}
 
-      {heading && <p className="mb-8 text-sm text-slate-500 lowercase dark:text-slate-300">{heading}</p>}
+      {heading && (
+        <p className="mb-8 text-sm text-slate-500 lowercase dark:text-slate-300">
+          {heading}
+        </p>
+      )}
 
       <ul className="m-0 p-0 leading-normal">
         {visiblePosts.map((post) => {
           const tags = getBlogPreviewTags(post.keywords);
           const articleHref = getBlogPostPath(post);
-          const handlePostClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+          const handlePostClick = (
+            event: React.MouseEvent<HTMLAnchorElement>,
+          ) => {
             if (post.isDraft && !isLocalDevelopment) {
               event.preventDefault();
               setSelectedDraft(post);
@@ -106,83 +116,114 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
           };
 
           return (
-          <li
-            className="list-none border-b border-slate-200 py-8 first:pt-0 dark:border-white/15"
-            key={post.title}
-          >
-            <div className="flex flex-col-reverse items-start justify-between gap-6 transition-colors min-[801px]:flex-row">
-              <div className="flex flex-col content-between">
+            <li
+              className="list-none border-b border-slate-200 py-8 first:pt-0 dark:border-white/15"
+              key={post.title}
+            >
+              <div className="flex flex-col-reverse items-start justify-between gap-6 transition-colors min-[801px]:flex-row">
+                <div className="flex flex-col content-between">
+                  <Link
+                    href={articleHref}
+                    data-blog-transition={
+                      !post.isDraft || isLocalDevelopment || undefined
+                    }
+                    className="no-underline"
+                    onClick={handlePostClick}
+                  >
+                    <h2
+                      className="flex items-center pb-2 font-body text-xl font-semibold tracking-[-0.02em]"
+                      style={
+                        transitioningPostSlug === post.slug
+                          ? { viewTransitionName: "blog-title" }
+                          : undefined
+                      }
+                    >
+                      {post.title}{" "}
+                      {post.isDraft && (
+                        <small className="ml-2.5 bg-yellow-400 p-1 text-[8px] font-bold uppercase text-black">
+                          draft
+                        </small>
+                      )}
+                    </h2>
+                  </Link>
+
+                  {tags.length > 0 && (
+                    <div
+                      className="mb-2 flex flex-wrap gap-1.5"
+                      aria-label="Tags"
+                    >
+                      {tags.map((tag) => {
+                        const colors = getBlogTagColors(tag);
+                        return (
+                          <Link
+                            href={`/blog/tags/${getBlogTagSlug(tag)}`}
+                            className="blog-preview-tag"
+                            key={tag}
+                            style={
+                              {
+                                "--tag-background-color":
+                                  colors.backgroundColor,
+                                "--tag-text-color": colors.textColor,
+                                "--tag-background-color-dark":
+                                  colors.darkBackgroundColor,
+                                "--tag-text-color-dark": colors.darkTextColor,
+                              } as React.CSSProperties
+                            }
+                          >
+                            {tag}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <Link
+                    href={articleHref}
+                    data-blog-transition={
+                      !post.isDraft || isLocalDevelopment || undefined
+                    }
+                    className="no-underline"
+                    onClick={handlePostClick}
+                  >
+                    <p className="mb-3 leading-relaxed text-slate-600 dark:text-slate-200">
+                      {post.description}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-200">
+                      <time dateTime={post.date}>
+                        {formatBlogPreviewDate(post.date)}
+                      </time>
+                      <time
+                        className="before:mr-2 before:content-['·']"
+                        dateTime={`PT${post.readingTimeMinutes}M`}
+                        aria-label={`${post.readingTimeMinutes} ${post.readingTimeMinutes === 1 ? "minute" : "minutes"} estimated reading time`}
+                      >
+                        {post.readingTimeMinutes}{" "}
+                        {post.readingTimeMinutes === 1 ? "min" : "mins"} read
+                      </time>
+                    </div>
+                  </Link>
+                </div>
                 <Link
                   href={articleHref}
-                  data-blog-transition={!post.isDraft || isLocalDevelopment || undefined}
-                  className="no-underline"
+                  data-blog-transition={
+                    !post.isDraft || isLocalDevelopment || undefined
+                  }
+                  className="h-52 w-full overflow-hidden rounded-lg min-[801px]:h-auto min-[801px]:min-w-[30%] min-[801px]:max-w-[30%]"
                   onClick={handlePostClick}
                 >
-                  <h2
-                    className="flex items-center pb-2 font-body text-xl font-semibold tracking-[-0.02em]"
+                  <img
+                    className="h-full w-full object-cover aspect-[5/3]"
                     style={
                       transitioningPostSlug === post.slug
-                        ? { viewTransitionName: "blog-title" }
+                        ? { viewTransitionName: "blog-image" }
                         : undefined
                     }
-                  >
-                    {post.title} {post.isDraft && <small className="ml-2.5 bg-yellow-400 p-1 text-[8px] font-bold uppercase text-black">draft</small>}
-                  </h2>
-                </Link>
-
-                {tags.length > 0 && (
-                  <div className="mb-2 flex flex-wrap gap-1.5" aria-label="Tags">
-                    {tags.map((tag) => {
-                      const colors = getBlogTagColors(tag);
-                      return (
-                        <Link
-                          href={`/blog/tags/${getBlogTagSlug(tag)}`}
-                          className="blog-preview-tag"
-                          key={tag}
-                          style={{
-                            "--tag-background-color": colors.backgroundColor,
-                            "--tag-text-color": colors.textColor,
-                            "--tag-background-color-dark": colors.darkBackgroundColor,
-                            "--tag-text-color-dark": colors.darkTextColor,
-                          } as React.CSSProperties}
-                        >
-                          {tag}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-
-                <Link href={articleHref} data-blog-transition={!post.isDraft || isLocalDevelopment || undefined} className="no-underline" onClick={handlePostClick}>
-                  <p className="mb-3 leading-relaxed text-slate-600 dark:text-slate-200">{post.description}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-200">
-                    <time dateTime={post.date}>
-                      {formatBlogPreviewDate(post.date)}
-                    </time>
-                    <time
-                      className="before:mr-2 before:content-['·']"
-                      dateTime={`PT${post.readingTimeMinutes}M`}
-                      aria-label={`${post.readingTimeMinutes} ${post.readingTimeMinutes === 1 ? "minute" : "minutes"} estimated reading time`}
-                    >
-                      {post.readingTimeMinutes} {post.readingTimeMinutes === 1 ? "min" : "mins"} read
-                    </time>
-                  </div>
+                    src={post.image || "/img/travel/uk/uk-14.jpg"}
+                    alt={`Image for ${post.title}`}
+                  />
                 </Link>
               </div>
-              <Link href={articleHref} data-blog-transition={!post.isDraft || isLocalDevelopment || undefined} className="h-52 w-full overflow-hidden rounded-lg min-[801px]:h-auto min-[801px]:min-w-[30%] min-[801px]:max-w-[30%]" onClick={handlePostClick}>
-                <img
-                  className="h-full w-full object-cover"
-                  style={
-                    transitioningPostSlug === post.slug
-                      ? { viewTransitionName: "blog-image" }
-                      : undefined
-                  }
-                  src={post.image || "/img/travel/uk/uk-14.jpg"}
-                  alt={`Image for ${post.title}`}
-                />
-              </Link>
-            </div>
-          </li>
+            </li>
           );
         })}
       </ul>
@@ -200,12 +241,25 @@ export function BlogListing({ posts, heading, breadcrumbs }: IBlogListingProps) 
             aria-labelledby="draft-modal-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <h2 id="draft-modal-title" className="mt-0">Uh-uh-uh!</h2>
-            <p>You are attempting to read a draft, which would be unpolished.</p>
+            <h2 id="draft-modal-title" className="mt-0">
+              Uh-uh-uh!
+            </h2>
+            <p>
+              You are attempting to read a draft, which would be unpolished.
+            </p>
             <p>Are you sure you want to read it?</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a className="cursor-pointer border border-current bg-[CanvasText] px-3 py-2 no-underline text-[Canvas]" href={selectedDraftUrl}>Yes, take me to the draft</a>
-              <button className="cursor-pointer rounded-none border border-current bg-transparent px-3 py-2 font-inherit text-inherit" type="button" onClick={() => setSelectedDraft(null)}>
+              <a
+                className="cursor-pointer border border-current bg-[CanvasText] px-3 py-2 no-underline text-[Canvas]"
+                href={selectedDraftUrl}
+              >
+                Yes, take me to the draft
+              </a>
+              <button
+                className="cursor-pointer rounded-none border border-current bg-transparent px-3 py-2 font-inherit text-inherit"
+                type="button"
+                onClick={() => setSelectedDraft(null)}
+              >
                 No, take me back
               </button>
             </div>
