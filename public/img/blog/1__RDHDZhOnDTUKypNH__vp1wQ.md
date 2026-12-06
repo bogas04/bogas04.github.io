@@ -1,9 +1,8 @@
 ---
-title: "Imagee of Hwaseong Fortress"
-alt: "Imagee of Hwaseong Fortress"
+title: "Image of Hwaseong Fortress"
+alt: "Image of Hwaseong Fortress"
 takenAt:
 location:
 published: true
 featured: false
 ---
-

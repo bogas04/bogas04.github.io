@@ -47,7 +47,9 @@ Hotel staff at DreamVill
 I was lucky enough to witness both falls; fall fall and first snowfall, former being a phenomenon that doesn’t really exist in India.
 
 ![](/img/blog/1__KvkZ__uwm7oa3ENgorLT5ug.jpeg)
+
 ![Fall Leaves](/img/blog/1__BrdQH1cUwbrbO6MO7QF__aQ.jpeg)
+
 Fall Leaves
 
 ![Snow Falls](/img/blog/1__zRKNo__JVjQFn2EOCwQ1QNA.gif)
@@ -55,10 +57,9 @@ Snow Falls
 
 However, as a vegetarian I found myself at great discomfort in finding food outside DreamVill that serves Indian cuisine. So for vegetarian/vegan visitors, please bring some packaged food if you’re planning a long visit.
 
-[Hwaseong Fortress](https://www.google.co.kr/maps/place/Hwaseong+Fortress/@37.2807935,127.0102456,15z/data=!4m2!3m1!1s0x0:0x809c61d30ab56214?sa=X&ved=0ahUKEwipktCA7sjQAhWFybwKHUA4B8QQ_BIIgwEwDg)]
+[Hwaseong Fortress](https://www.google.co.kr/maps/place/Hwaseong+Fortress/@37.2807935,127.0102456,15z/data=!4m2!3m1!1s0x0:0x809c61d30ab56214?sa=X&ved=0ahUKEwipktCA7sjQAhWFybwKHUA4B8QQ_BIIgwEwDg)
 
-[Imagee of Hwaseong Fortress](/img/blog/1__RDHDZhOnDTUKypNH__vp1wQ.jpeg)
-
+![Image of Hwaseong Fortress](/img/blog/1__RDHDZhOnDTUKypNH__vp1wQ.jpeg)
 Some places like [Paris Baguette](https://www.google.com/maps/place/%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8+%EC%98%81%ED%86%B5%EB%89%B4%EC%9B%94%EB%93%9C%EC%A0%90/@37.2536243,127.0674148,15z/data=!4m8!1m2!2m1!1sparis+baguette!3m4!1s0x0:0x794b659d3dad89b8!8m2!3d37.2520187!4d127.0710522?hl=en), [Tous Les Jours](https://www.google.com/maps/place/%EB%9A%9C%EB%A0%88%EC%A5%AC%EB%A5%B4/@37.2536913,127.0674148,15z/data=!4m8!1m2!2m1!1sTous+Les+Jours!3m4!1s0x357b44c4c1f2a6bd:0xb1aff268e48c54e2!8m2!3d37.2520193!4d127.0709693?hl=en) etc. are good to look for vegan/vegetarian bread or salad sandwiches. If you’re lucky enough, you can find meat-free salads at bakeries and eateries of the like however.
 
 ![Early Christmas Decorations in Seoul](/img/blog/1__axarHRa8ZbcIwJwJr2xGoA.jpeg)
