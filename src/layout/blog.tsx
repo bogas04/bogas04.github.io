@@ -68,7 +68,7 @@ const BlogLayout = ({
               </p>
             )}
             <section
-              className="blog-view-reading-controls mb-5 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-300"
+              className="blog-view-reading-controls mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-300"
               aria-label="Reading controls"
               style={{ fontSize: `${1 / fontScale}em` }}
             >
@@ -81,6 +81,10 @@ const BlogLayout = ({
               <button className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md bg-slate-100 px-2 text-[0.8em] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:hover:bg-white/20" type="button" onClick={() => updateFontStep(-1)} disabled={fontStep <= -10} aria-label="Decrease text size">Aa−</button>
               <button className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md bg-slate-100 px-2 text-[0.8em] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:hover:bg-white/20" type="button" onClick={() => updateFontStep(1)} disabled={fontStep >= 10} aria-label="Increase text size">Aa+</button>
               <button className="inline-flex min-h-8 items-center justify-center rounded-md px-2 text-[0.8em] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10" type="button" onClick={resetFontStep} disabled={fontStep === 0} aria-label="Reset text size">reset</button>
+              <nav aria-label="Explore blog" className="ml-1 flex items-center gap-3 text-[0.8em]">
+                <Link href="/blog/archive" data-blog-transition>archive</Link>
+                <Link href="/blog/tags" data-blog-transition>tags</Link>
+              </nav>
             </section>
             <nav aria-label="Breadcrumb">
               <ol className="blog-view-breadcrumbs mb-6 flex list-none flex-wrap gap-[0.4em] p-0 text-sm font-medium lowercase text-slate-500 dark:text-slate-300 [&_li]:flex [&_li]:items-center [&_li+li]:before:mr-[0.4em] [&_li+li]:before:content-['/'] [&_li+li]:before:opacity-65">

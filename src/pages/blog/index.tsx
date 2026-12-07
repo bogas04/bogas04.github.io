@@ -43,6 +43,7 @@ export function BlogListing({
   const router = useRouter();
   const isLocalDevelopment = process.env.NODE_ENV === "development";
   const [drafts, setDrafts] = useState<IBlogPostSummary[]>([]);
+  const [batchCount, setBatchCount] = useState(1);
   const [selectedDraft, setSelectedDraft] = useState<IBlogPostSummary | null>(
     null,
   );
@@ -66,6 +67,31 @@ export function BlogListing({
         (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
       )
     : posts;
+  const paginate = !heading;
+  const storageKey = `blog-batches:${router.asPath}`;
+  const visibleCount = paginate ? Math.min(visiblePosts.length, batchCount * 10) : visiblePosts.length;
+  const displayedPosts = visiblePosts.slice(0, visibleCount);
+  const archiveYears = [...new Set(posts.map((post) => new Date(post.date).getUTCFullYear()).filter(Number.isFinite))];
+
+  useEffect(() => {
+    if (!router.isReady || !paginate) return;
+    try {
+      const saved = Number(window.sessionStorage.getItem(storageKey));
+      setBatchCount(Number.isSafeInteger(saved) && saved > 0 ? saved : 1);
+    } catch {
+      setBatchCount(1);
+    }
+  }, [router.isReady, paginate, storageKey]);
+
+  const loadMorePosts = () => {
+    const next = batchCount + 1;
+    setBatchCount(next);
+    try {
+      window.sessionStorage.setItem(storageKey, String(next));
+    } catch {
+      // Pagination still works when browser storage is unavailable.
+    }
+  };
   const selectedDraftUrl = selectedDraft
     ? `https://github.com/bogas04/bogas04.github.io/blob/main/src/blog/${encodeURIComponent(selectedDraft.fileName)}`
     : "";
@@ -100,8 +126,8 @@ export function BlogListing({
         </p>
       )}
 
-      <ul className="m-0 p-0 leading-normal">
-        {visiblePosts.map((post) => {
+      <ul aria-label="Blog posts" className="m-0 p-0 leading-normal">
+        {displayedPosts.map((post) => {
           const tags = getBlogPreviewTags(post.keywords);
           const articleHref = getBlogPostPath(post);
           const handlePostClick = (
@@ -227,6 +253,13 @@ export function BlogListing({
           );
         })}
       </ul>
+
+      {paginate && visibleCount < visiblePosts.length && (
+        <button type="button" onClick={loadMorePosts} className="blog-load-more mt-8 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-white/30 dark:text-slate-100 dark:hover:bg-white/10">
+          Load more posts
+        </button>
+      )}
+      {paginate && <noscript><style>{".blog-load-more { display: none; }"}</style><nav aria-label="Blog archives"><p>Browse older posts by year:</p>{archiveYears.map((year) => <span key={year}><Link href={`/blog/${year}`}>{year}</Link>{" "}</span>)}</nav></noscript>}
 
       {selectedDraft && (
         <div
