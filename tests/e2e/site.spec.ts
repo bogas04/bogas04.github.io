@@ -101,6 +101,7 @@ test("mobile travel galleries are horizontally scrollable carousels", async ({
   const photos = gallery.getByRole("link", { name: /View photo \d+ from/ });
   expect(await photos.count()).toBeGreaterThan(1);
   await expect(photos.first()).toHaveAttribute("href", /^\/images\//);
+  await expect(gallery.locator("..").getByRole("link", { name: /View all photos from/ })).toHaveAttribute("href", /^\/images\/.+\/$/);
 
   const initialScrollLeft = await gallery.evaluate((element) => element.scrollLeft);
   await gallery.evaluate((element) => {

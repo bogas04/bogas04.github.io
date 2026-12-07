@@ -640,6 +640,9 @@ function Travel() {
             <p style={{ margin: "0", fontSize: "1.2rem", opacity: 0.8 }}>
               {destination.description}
             </p>
+            <Link href={`/images/${destination.albumId}/`} className="mt-3 inline-block bg-black px-3 py-2 text-base font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+              View all <span className="sr-only">photos from {destination.name}</span>
+            </Link>
           </div>
         ))}
       </div>
