@@ -26,4 +26,5 @@ checks the exported sitemap, feed previews, and simulated Telegram flows. The
 preview budget is 64 KiB per image and 256 KiB combined; this applies to the
 `/feeds/` thumbnails, not the full-size gallery images linked from image feeds.
 Deployment runs these checks before publishing. The site build also fetches the
-GitHub profile image into `public/profile.png` and copies it to the favicon.
+GitHub profile image into `public/profile.png`, preserves the legacy favicon,
+and regenerates the 32-pixel favicon and 180-pixel Apple touch icon from it.

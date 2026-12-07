@@ -3,6 +3,8 @@ build:
 	curl -L https://github.com/bogas04.png > public/profile.png
 	# use profile image as favicon
 	cp public/profile.png public/favicon.ico
+	# regenerate the explicitly linked browser and Apple touch icons
+	bun scripts/generate-profile-icons.ts
 	# build website
 	bun run next build && \
 	( \
