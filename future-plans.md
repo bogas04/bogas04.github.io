@@ -68,13 +68,8 @@ visitor downloads on a single page. Figures change as images are added.
 
 ### Follow-up
 
-- **Consider pagination for `/blog` as it grows.** The primary
-  concern may be rendered DOM nodes and images, even if the underlying post
-  data remains manageable. Measure DOM size, rendering cost, and scroll
-  performance first. Explore pagination or progressively loading batches while
-  preserving each page's character, individual post URLs, feeds, keyboard
-  access, and back navigation. `/now` now progressively loads recent updates;
-  its behavior is documented in `docs/now-social.md`.
+- **Measure the paginated `/blog` and `/now` listings.** Check DOM size, image
+  requests, rendering cost, and scroll performance as their content grows.
 - The `/images` index now uses compact page data, but its size still grows with
   every photo. Keep the current static export, and consider year or album
   partitions only when measurements justify the added navigation complexity.
@@ -173,6 +168,8 @@ not all developer dependencies or an independent supply-chain review.
   older technical writing, personal essays, and gaming. Keep RSS and Atom easy
   to discover and preserve existing routes. Do not force every thought into a
   polished long-form post.
+- **Revisit the blog's visual style.** Choose a new direction when the author
+  is ready, keeping reading and existing links in mind.
 - **Page-specific design stays intentional.** New slash pages should have a
   distinct reason and a visual direction chosen with Divjot; they need not all
   resemble the home page or become generic dashboards.
@@ -202,6 +199,15 @@ inclusive without changing individual beliefs. Express subjective beliefs as
 
 Consider whether work needs its own home, with bespoke work, related blog posts,
 and a project gallery including calow, Focused Day Planner, and gubbala-aqi.
+
+### A project page
+
+Give personal projects a home on the site. Candidates so far are calow,
+[Gubbalala AQI](https://bogas04.fyi/gubbalala-aqi),
+[Day Planner](https://github.com/bogas04/day-planner),
+[Kirpan](https://bogas04.fyi/kirpan/), and
+[SikhJS](https://bogas04.fyi/SikhJS/). Decide its visual direction and how it
+relates to the possible `/work` page later.
 
 ### `/travel`: places through personal experience
 
