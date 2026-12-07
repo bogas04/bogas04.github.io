@@ -17,3 +17,21 @@ test("blog listing, tag archive, post, and in-post image render", async ({ page 
   await expect(articleImage).toHaveAttribute("src", /\/img\/blog\//);
   await expect(articleImage.locator("xpath=.."), "Blog images should link to their source file.").toHaveClass(/blog-image-link/);
 });
+
+test("adjacent blog photos form a viewport-wide, scrollable carousel", async ({ page }) => {
+  await page.goto("/blog/2016/11/living-in-suwon-korea");
+  const carousel = page.getByRole("region", { name: "Post photos, scroll horizontally" }).first();
+  await expect(carousel.locator("img")).toHaveCount(2);
+  await expect(carousel.locator("img").first()).toBeVisible();
+  const dimensions = await carousel.evaluate((element) => {
+    const first = element.querySelector("img")!.getBoundingClientRect();
+    const content = element.closest(".blog-content")!.getBoundingClientRect();
+    return { width: element.getBoundingClientRect().width, viewport: window.innerWidth, left: first.left, contentLeft: content.left, scrollable: element.scrollWidth > element.clientWidth };
+  });
+  expect(Math.abs(dimensions.width - dimensions.viewport)).toBeLessThan(2);
+  expect(Math.abs(dimensions.left - dimensions.contentLeft)).toBeLessThan(2);
+  expect(dimensions.scrollable).toBe(true);
+  await carousel.focus();
+  await page.keyboard.press("End");
+  await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+});

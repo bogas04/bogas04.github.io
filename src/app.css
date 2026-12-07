@@ -92,6 +92,22 @@
 .blog-content img, .blog-content video, .blog-content h4 { margin: 1em 0; }
 .blog-content img, .blog-placeholder-image { border-radius: 0.5rem; }
 .blog-content .blog-image-link { display: block; cursor: zoom-in; }
+.blog-content .blog-photo-carousel {
+  --carousel-inset: max(2.5rem, calc((100vw - 46rem) / 2 + 2.5rem));
+  --carousel-slide: clamp(17rem, 28vw, 28rem);
+  display: flex; align-items: start; gap: 0.75rem;
+  width: 100vw; margin: 1.5em 0 1.5em calc(-1 * var(--carousel-inset));
+  padding: 0 max(var(--carousel-inset), calc(100vw - var(--carousel-inset) - var(--carousel-slide))) 0.5rem var(--carousel-inset);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--carousel-inset); scrollbar-width: thin;
+}
+.blog-content .blog-photo-carousel:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.blog-content .blog-photo-carousel-slide { flex: 0 0 var(--carousel-slide); margin: 0; scroll-snap-align: start; }
+.blog-content .blog-photo-carousel img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0.5rem; }
+.blog-content .blog-photo-carousel figcaption { margin-top: 0.5rem; font-size: 0.9em; line-height: 1.4; }
+@media (max-width: 639px) {
+  .blog-content .blog-photo-carousel { --carousel-inset: 1.5rem; --carousel-slide: 78vw; }
+}
 .blog-content pre { overflow-x: auto; padding: 10px; font-size: 20px; line-height: 26px; }
 .blog-content pre code { background-color: initial; }
 .blog-content blockquote { position: relative; margin-block: 3rem; font-style: italic; }

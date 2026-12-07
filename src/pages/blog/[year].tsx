@@ -20,6 +20,7 @@ import BlogLayout from "../../layout/blog";
 import Link from "next/link";
 import { ShareLinks } from "../../components/ShareLinks/ShareLinks";
 import BlogArchive from "../../components/BlogArchive";
+import { formatBlogPhotoCarousels } from "../../utils/blogPhotoCarousel";
 
 const BLOG_PLACEHOLDER_IMAGE = "/img/travel/uk/uk-14.jpg";
 const BLOG_PLACEHOLDER_ALT = "DJ shrugging infront of Awkward Hill Cottage in UK";
@@ -166,7 +167,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
 
       <div
         className="blog-content"
-        dangerouslySetInnerHTML={{ __html: post.html }}
+        dangerouslySetInnerHTML={{ __html: formatBlogPhotoCarousels(post.html) }}
       />
 
       <footer
