@@ -184,6 +184,9 @@ During each build:
 
 The `/images` timeline groups all published images by calendar year. Individual
 image and album metadata retains their more specific dates.
+On mobile, gallery thumbnails use a CSS grid with row spans calculated from the
+images' known dimensions. Container-relative row heights keep the masonry layout
+packed without waiting for JavaScript or moving images after the first paint.
 The year picker and mobile gallery navigation use immediate scrolling when the
 visitor requests reduced motion.
 On mobile, screenshot images and nested game albums are omitted from the index

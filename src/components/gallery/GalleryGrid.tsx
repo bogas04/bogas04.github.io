@@ -29,9 +29,10 @@ export default function GalleryGrid({
   return (
     <>
       {images.length ? (
-        <div className="columns-2 [column-gap:0.25rem] lg:columns-3 xl:columns-4">
+        <div className="@container">
+        <div className="grid grid-cols-2 auto-rows-[calc((100cqw_-_4px)_/_200)] items-start gap-x-[4px] sm:block sm:columns-2 sm:[column-gap:0.25rem] lg:columns-3 xl:columns-4">
           {images.map((image) => (
-            <figure key={`${image.album}-${image.id}`} className="relative mb-1 break-inside-avoid">
+            <figure key={`${image.album}-${image.id}`} className="relative break-inside-avoid sm:mb-1" style={{ gridRowEnd: `span ${Math.ceil(100 * image.height / image.width) + 3}` }}>
               <Link
                 href={image.photoUrl}
                 aria-label={image.title}
@@ -47,6 +48,7 @@ export default function GalleryGrid({
               </figcaption>
             </figure>
           ))}
+        </div>
         </div>
       ) : (
         <p className="p-8 text-center text-sm lowercase text-white/45">this folder is empty.</p>

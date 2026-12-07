@@ -3,6 +3,19 @@ import { expect, test } from "@playwright/test";
 const isDesktop = (projectName: string) => projectName === "desktop";
 const isMobile = (projectName: string) => projectName === "mobile";
 
+test("mobile gallery places consecutive photos across each row", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), "This assertion covers the mobile gallery layout.");
+  await page.goto("/images/ireland/");
+  const photos = page.locator("main figure");
+  const boxes = await Promise.all([0, 1, 2].map((index) => photos.nth(index).boundingBox()));
+  expect(boxes.every(Boolean)).toBe(true);
+  expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
+  expect(boxes[1]!.y).toBeCloseTo(boxes[0]!.y, 0);
+  expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y);
+  const preceding = boxes[2]!.x < boxes[1]!.x ? boxes[0]! : boxes[1]!;
+  expect(boxes[2]!.y - (preceding.y + preceding.height)).toBeLessThan(10);
+});
+
 test("mobile gallery keeps game captures in the screenshots folder", async ({ page }, testInfo) => {
   test.skip(!isMobile(testInfo.project.name), "This assertion covers the mobile-only gallery.");
   await page.goto("/images/");
