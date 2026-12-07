@@ -25,6 +25,7 @@ type Community = {
   url: string;
   initials?: string;
   color?: string;
+  iconUrl?: string;
 };
 
 type FriendUpdate = {
@@ -32,12 +33,16 @@ type FriendUpdate = {
   title: string;
   url: string;
   publishedAt: string | null;
+  postAuthor?: string;
+  summary?: string;
 };
 
 const friends = social.friends as Friend[];
 const communities = social.communities as Community[];
 const updates = friendUpdates.items as FriendUpdate[];
 const following = followingUpdates.items as FriendUpdate[];
+const friendIcons = (friendUpdates as { icons?: Record<string, string> }).icons || {};
+const followingIcons = (followingUpdates as { icons?: Record<string, string> }).icons || {};
 const avatarPastels = ["#f6c4d7", "#d8edc8", "#cce5f7", "#f9e5ad", "#e1d3f2", "#f6d6b8"];
 const MY_UPDATES_HASH = "#my-updates";
 const FRIEND_UPDATES_HASH = "#updates-from-my-friends";
@@ -52,6 +57,7 @@ interface NowPostProps {
   nowPostCount?: number;
   photoCount?: number;
   blogPostCount?: number;
+  feedCutoff: string;
 }
 
 function formatNowPageUpdate(date?: string) {
@@ -88,20 +94,26 @@ function avatarColor(name: string) {
   return avatarPastels[value % avatarPastels.length];
 }
 
-function FriendAvatar({ friend, compact = false }: { friend: Friend; compact?: boolean }) {
+function Avatar({ name, icon, compact = false }: { name: string; icon?: string; compact?: boolean }) {
+  const [failedIcon, setFailedIcon] = useState<string>();
   const avatarSize = compact ? "h-7 w-7" : "h-16 w-16";
   const spacing = compact ? "" : "mb-1";
   return (
-    <span className={`${spacing} grid ${avatarSize} place-items-center px-0.5 text-center ${compact ? "text-[9px]" : "text-[12px]"} font-bold leading-[13px] text-[#39516b] shadow-[inset_0_0_0_1px_rgb(0_0_0/8%)]`} style={{ backgroundColor: avatarColor(friend.name) }}>
-      {initials(friend.name)}
+    <span className={`${spacing} grid ${avatarSize} shrink-0 place-items-center overflow-hidden text-center ${compact ? "text-[9px]" : "text-[12px]"} font-bold leading-[13px] text-[#39516b] shadow-[inset_0_0_0_1px_rgb(0_0_0/8%)]`} style={{ backgroundColor: avatarColor(name) }}>
+      {icon && icon !== failedIcon ? <img src={icon} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setFailedIcon(icon)} className="h-full w-full object-contain" /> : initials(name)}
     </span>
   );
 }
 
+function FriendAvatar({ friend, compact = false }: { friend: Friend; compact?: boolean }) {
+  return <Avatar name={friend.name} icon={friendIcons[friend.name]} compact={compact} />;
+}
+
 function CommunityAvatar({ community }: { community: Community }) {
+  const [failedIcon, setFailedIcon] = useState<string>();
   return (
-    <span className="mb-1 grid h-16 w-16 place-items-center px-1 text-center font-[Arial,Helvetica,sans-serif] text-[13px] font-bold leading-[14px] text-[#39516b] shadow-[inset_0_0_0_1px_rgb(0_0_0/8%)]" style={{ backgroundColor: community.color || "#d8e7f6" }}>
-      {community.initials || community.name.slice(0, 2).toUpperCase()}
+    <span className="mb-1 grid h-16 w-16 place-items-center overflow-hidden text-center font-[Arial,Helvetica,sans-serif] text-[13px] font-bold leading-[14px] text-[#39516b] shadow-[inset_0_0_0_1px_rgb(0_0_0/8%)]" style={{ backgroundColor: community.color || "#d8e7f6" }}>
+      {community.iconUrl && community.iconUrl !== failedIcon ? <img src={community.iconUrl} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setFailedIcon(community.iconUrl)} className="h-full w-full object-contain" /> : community.initials || community.name.slice(0, 2).toUpperCase()}
     </span>
   );
 }
@@ -164,22 +176,36 @@ function CommunityTile({ community }: { community: Community }) {
   );
 }
 
-function StreamAvatar({ author }: { author: string }) {
-  const friend = friends.find((entry) => entry.name === author);
-  if (friend) return <FriendAvatar friend={friend} compact />;
-  return <span className="grid h-7 w-7 place-items-center bg-[#d8e7f6] text-[9px] font-bold text-[#39516b]">{initials(author)}</span>;
+function StreamAvatar({ author, isFriend }: { author: string; isFriend: boolean }) {
+  return <Avatar name={author} icon={(isFriend ? friendIcons : followingIcons)[author]} compact />;
 }
 
-export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCount = 0, blogPostCount = 0 }: NowPostProps) {
+export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount = 0, blogPostCount = 0, feedCutoff }: NowPostProps) {
   const [activeUpdates, setActiveUpdates] = useState<"mine" | "friends" | "following">("mine");
   const [followingSource, setFollowingSource] = useState("");
+  const [mineCount, setMineCount] = useState(10);
+  const [followingCount, setFollowingCount] = useState(10);
+  const [mineFadeStart, setMineFadeStart] = useState<number | null>(null);
+  const [followingFadeStart, setFollowingFadeStart] = useState<number | null>(null);
   const [centerView, setCenterView] = useState<"updates" | "friends" | "communities">("updates");
   const [showAllFriends, setShowAllFriends] = useState(false);
   const [showAllCommunities, setShowAllCommunities] = useState(false);
   const postUrl = post ? `${WEBSITE_URL}/now/${post.slug}` : `${WEBSITE_URL}/now`;
   const updatedAt = formatNowPageUpdate(post?.date);
-  const myUpdates = nowPosts.length > 0 ? nowPosts : post ? [post] : [];
-  const streamUpdates = activeUpdates === "friends" ? updates : following.filter((update) => !followingSource || update.author === followingSource);
+  const myUpdates = nowPosts || (post ? [post] : []);
+  const streamUpdates = activeUpdates === "friends" ? updates : following.filter((update) => update.publishedAt && (followingSource ? update.author === followingSource : update.publishedAt >= feedCutoff));
+  const recentFollowingCount = streamUpdates.filter((update) => update.publishedAt && update.publishedAt >= feedCutoff).length;
+  const visibleFollowingCount = followingSource ? Math.min(10, recentFollowingCount) + followingCount - 10 : followingCount;
+
+  const loadNextUpdates = (stream: "mine" | "following") => {
+    if (stream === "mine") {
+      setMineFadeStart(mineCount);
+      setMineCount((count) => count + 10);
+    } else {
+      setFollowingFadeStart(visibleFollowingCount);
+      setFollowingCount((count) => count + 10);
+    }
+  };
 
   useEffect(() => {
     const syncUpdatesTab = () => {
@@ -229,7 +255,8 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
   };
 
   return (
-    <main className="min-h-screen bg-[#d9e7f7] font-[Arial,Helvetica,sans-serif] text-[13px] leading-[1.25] text-black xl:[zoom:1.4]">
+    <main className="[overflow-anchor:none] min-h-screen bg-[#d9e7f7] font-[Arial,Helvetica,sans-serif] text-[13px] leading-[1.25] text-black xl:[zoom:1.4]">
+      <style>{`@keyframes now-update-enter { from { opacity: 0; } to { opacity: 1; } }`}</style>
       <Head><link rel="alternate" type="application/rss+xml" title="Now updates (RSS)" href="/now.xml" /><link rel="alternate" type="application/atom+xml" title="Now updates (Atom)" href="/now.atom" /></Head>
       <SeoTags
         title={post ? "Right here, right now | divjot" : "now | divjot"}
@@ -285,10 +312,11 @@ export default function NowPost({ post, nowPosts = [], nowPostCount = 0, photoCo
 
           {activeUpdates === "mine" ? <>
             {isLocalAuthoring && <NowComposer />}
-            <Panel className="overflow-hidden p-0"><div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.map((update) => <li key={update.fileName} className="border-b border-[#e5ebf1] last:border-0"><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: formatNowPhotoCarousels(update.html) }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}</Panel>
-          </> : <Panel className="overflow-hidden p-0">
-            <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> {activeUpdates === "friends" ? <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span> : <select aria-label="Filter following by source" value={followingSource} onChange={(event) => setFollowingSource(event.target.value)} className="ml-1 max-w-full border border-[#c7d3df] bg-white px-1 py-px text-[10px] text-black"><option value="">all following</option>{followingSources.map((source) => <option key={source.url} value={source.name}>{source.name}</option>)}</select>}</div>
-            {streamUpdates.length > 0 ? <ol className="m-0 list-none p-0">{streamUpdates.map((update) => <li key={update.url} className="flex gap-2 border-b border-[#e5ebf1] px-3 py-1.5 last:border-0"><StreamAvatar author={update.author} /><div className="min-w-0"><div className="text-[11px] font-bold text-[#075a9f]">{update.author}</div><a href={update.url} className="block text-[11px] leading-[1.3] text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a><time className="mt-0.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">{activeUpdates === "following" && followingSource ? "No recent updates from this source yet." : "No recent updates yet. The next GitHub Actions refresh will look for feeds."}</p>}
+            <Panel className="overflow-hidden p-0 [overflow-anchor:none]"><div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.slice(0, mineCount).map((update, index) => <li key={update.fileName} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setMineFadeStart(null); }} className={`border-b border-[#e5ebf1] last:border-0 ${mineFadeStart !== null && index >= mineFadeStart ? "motion-safe:animate-[now-update-enter_400ms_ease-out]" : ""}`}><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: formatNowPhotoCarousels(update.html) }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}{myUpdates.length > mineCount && <button type="button" onClick={() => loadNextUpdates("mine")} className="m-3 text-[11px]"><SmallButton>next updates</SmallButton></button>}</Panel>
+          </> : <Panel className="overflow-hidden p-0 [overflow-anchor:none]">
+            <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> {activeUpdates === "friends" ? <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span> : <select aria-label="Filter following by source" value={followingSource} onChange={(event) => { setFollowingSource(event.target.value); setFollowingCount(10); setFollowingFadeStart(null); }} className="ml-1 max-w-full border border-[#c7d3df] bg-white px-1 py-px text-[10px] text-black"><option value="">all following</option>{followingSources.map((source) => <option key={source.url} value={source.name}>{source.name}</option>)}</select>}</div>
+            {(activeUpdates === "friends" ? streamUpdates.length : visibleFollowingCount) > 0 ? <ol className="m-0 list-none p-0">{(activeUpdates === "following" ? streamUpdates.slice(0, visibleFollowingCount) : streamUpdates).map((update, index) => <li key={update.url} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setFollowingFadeStart(null); }} className={`border-b border-[#e5ebf1] last:border-0 ${activeUpdates === "following" && followingFadeStart !== null && index >= followingFadeStart ? "motion-safe:animate-[now-update-enter_400ms_ease-out]" : ""}`}><article className="flex gap-2 px-3 py-2"><StreamAvatar author={update.author} isFriend={activeUpdates === "friends"} /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">{update.postAuthor ? <>{update.postAuthor} <span className="font-normal text-[#555]">in {update.author}</span></> : update.author}</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2]"><a href={update.url} className="text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a></h2>{update.summary && <p className="mb-1 text-[12px] leading-[1.45] text-[#333]">{update.summary}</p>}<time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">{activeUpdates === "following" ? "No updates from the last 30 days." : "No recent updates yet. The next GitHub Actions refresh will look for feeds."}</p>}
+            {activeUpdates === "following" && streamUpdates.length > visibleFollowingCount && <button type="button" onClick={() => loadNextUpdates("following")} className="m-3 text-[11px]"><SmallButton>next updates</SmallButton></button>}
           </Panel>}
           </> : centerView === "friends" ? <Panel className="p-3">
             <h2 className="mb-3 font-[Arial,Helvetica,sans-serif] text-[18px] font-bold text-black">my friends ({friends.length})</h2>

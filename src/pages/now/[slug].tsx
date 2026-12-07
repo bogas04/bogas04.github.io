@@ -25,6 +25,7 @@ export async function getStaticProps(context: { params: { slug: string } }) {
   return {
     props: {
       post,
+      feedCutoff: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
       nowPostCount: posts.length,
       photoCount: getGalleryManifest().images.length,
       blogPostCount: getBlogPostSummaries().length,

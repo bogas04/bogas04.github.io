@@ -1,77 +1,103 @@
 {
-  "updatedAt": "2026-11-30T20:43:33.308Z",
+  "updatedAt": "2026-12-07T11:59:38.437Z",
+  "icons": {
+    "Jatan": "https://jatan.space/content/images/size/w256h256/2026/03/our-moon-transparent-black-bg-logo-1.png",
+    "Yash Garg": "https://yashgarg.dev/favicon.ico",
+    "Azan": "https://azan-n.com/favicon.svg",
+    "Tanvi Bhakta": "https://tanvibhakta.in/favicon.ico",
+    "Aakrit": "https://aakritwrites.com/favicon-32x32.png",
+    "Abhi": "https://abhi.now/favicon.png",
+    "Kashyap Suhas": "https://www.kashyapsuhas.com/favicon.ico?favicon.f6e44544.ico",
+    "Akhil Unnikrishnan": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>",
+    "Signal Shore": "https://signalshore.net/assets/images/favicon.png",
+    "ascelpius": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAEwSURBVHgB7ZVBTsMwEEX/2GolQEjkBrkBPQI5ATlKd12SLrtr78EinACOkBuQG7QSEiClzuBpWYFUTxxY1W8ZfWe+7fEfIJFInDuEgbwtyjsQlUTm3q/Oj1+58b9qOueW2apuMQC1ge28vJlcmQcwzU8KmdfdR7/M1vUOf2XgUPzSPHv5DCq46d77QmPCQMFh5+riAs0mF7JGoQwJtosyn1j7igjYUXG9enw5pQmegDW2QizkypAkaMAYvkUkZPxLGWvAd/2Au/9FHhKomvA/0RhoEQtLQI00wOifEAvReANwtkYkEs0hTdCAvGMGNhgI99ho5oKqCfdTVx0Hjrp8s/+UNWFUBrKq3nXTvtCchOxcOweEweNYolnS0ZAE1HdGMFpm36xs61D0JhKJxE++AMI7Z3YRUW4wAAAAAElFTkSuQmCC",
+    "Ankur Sethi": "https://ankursethi.com/static/favicon/favicon.4ca4d6b9b671.ico",
+    "Arpit": "https://thedataareclean.com/assets/favicon.png"
+  },
   "items": [
     {
       "author": "Jatan",
-      "title": "Chinese and international scientists share new sample research in Hong Kong to shed light on our Moon’s past",
-      "url": "https://jatan.space/moon-monday-issue-302/",
-      "publishedAt": "2026-11-30T16:13:17.000Z"
+      "title": "How Chandrayaan 1 captured a solar eclipse from the Moon despite being in an ailing state",
+      "url": "https://jatan.space/capturing-a-solar-eclipse-from-luna/",
+      "publishedAt": "2026-12-07T10:52:20.000Z",
+      "summary": "Moon Monday #303 and Indian Space Progress #47."
+    },
+    {
+      "author": "Tanvi Bhakta",
+      "title": "Where am I at? Bengaluru",
+      "url": "https://tanvibhakta.in/blog/where-am-i-at/",
+      "publishedAt": "2026-12-06T11:12:00.000Z",
+      "summary": "Answers to the questions posed in Where you at? Trace the water you drink from precipitation to tap. My building gets two kinds of water supply. Borewell and Kaveri. The Kaveri water supply we get is controlled by the government. Typically, the government supply “opens” two-three times a week [citation needed] , and then people fill up their underground (sumps) and overhead tanks. Most times, the Kaveri supply is not enough, so most residences supplement by opening borewells. Bangalore has a really good water table, as a result of the large amount of in-ground irrigation tanks that were ope…"
+    },
+    {
+      "author": "Abhi",
+      "title": "Turning Twenty Two",
+      "url": "https://abhi.now/blog/twenty-two/",
+      "publishedAt": "2026-12-05T00:00:00.000Z",
+      "summary": "Birthdays don't come around that often. Or do they?"
+    },
+    {
+      "author": "ascelpius",
+      "title": "A comprehensive review of GTA 6 - Chapter 1",
+      "url": "https://ascelpius.mataroa.blog/blog/a-comprehensive-review-of-gta-6-chapter-1/",
+      "publishedAt": "2026-12-05T00:00:00.000Z",
+      "summary": "Hello Vice City If you have to start a review of GTA 6, you need some context. The first thing you should understand is that the roman numeral conversion of 6 (VI) lends itself well to the name VICE CITY. We all speculated for a long time that the next setting was going to be Vice City, because it was the obvious choice and because it had not yet been rendered in the HD universe. GTA 6 came out 8 years after RDR2 and 13 years after GTA 5. RDR 2 is a beautiful game and it was a showcase on how beautiful Rockstar games look. It is probably the very few games that is able to justify it's big b…"
+    },
+    {
+      "author": "Ankur Sethi",
+      "title": "I can’t type Hindustani into my terminal emulator, and that makes me very sad",
+      "url": "https://ankursethi.com/blog/terminal-emulators-complex-scripts/",
+      "publishedAt": "2026-12-03T09:11:00.000Z",
+      "summary": "ecs in all the ways in which terminals’ text rendering is bad ( archive link ): terminals really want text to be a 2d grid of characters which can be rendered by just mapping each character onto a box on the screen. now, if your language uses a latin script, this can probably be made to work good enough. unfortunately, it turns out that language is complex, orthography is complex, and if you try to generalize this approach to text rendering to handle unicode properly, you’re gonna end up with Problems As a software developer, I’m forced to use the terminal for a large portion of my daily wo…"
+    },
+    {
+      "author": "Akhil Unnikrishnan",
+      "title": "TIL what a writer's complete body of work is called",
+      "url": "https://akhilunnikrishnan.com/2026/12/til-what-a-writers-complete-body-of-work-is-called/",
+      "publishedAt": "2026-12-01T05:37:00.000Z",
+      "summary": "Was going through Harsh’s weeknote and noticed this little tangent. Someone’s got to come up with a word for the collected works of an author. Music : discography; writing : ___ ? A quick Google DuckDuckGo search surfaced “literary work” as a useful phrase. Useful, but not as easy on the tongue as “discography” is for musicians. A bit of refining led me to “ oeuvre ”. Per Merrian-Webster : a substantial body of work constituting the lifework of a writer, an artists, or a composer. You learn something new every day."
     },
     {
       "author": "Arpit",
       "title": "Tools for My Wife: Part 1",
       "url": "https://musings.thedataareclean.com/ideas/2026-11-29-sunday-table/",
-      "publishedAt": "2026-11-29T17:03:00.000Z"
-    },
-    {
-      "author": "ascelpius",
-      "title": "Weeknote November 17 - November 23 2026",
-      "url": "https://ascelpius.mataroa.blog/blog/weeknote-november-17-november-23-2026-1722d275/",
-      "publishedAt": "2026-11-23T00:00:00.000Z"
-    },
-    {
-      "author": "Akhil Unnikrishnan",
-      "title": "Week of November 15, 2026",
-      "url": "https://akhilunnikrishnan.com/2026/11/week-of-november-15-2026/",
-      "publishedAt": "2026-11-22T00:30:00.000Z"
-    },
-    {
-      "author": "Abhi",
-      "title": "Shifting From Linux to macOS",
-      "url": "https://abhi.now/blog/shifting-from-linux-to-macos/",
-      "publishedAt": "2026-11-22T00:00:00.000Z"
-    },
-    {
-      "author": "Tanvi Bhakta",
-      "title": "Where you at?",
-      "url": "https://tanvibhakta.in/blog/where-you-at/",
-      "publishedAt": "2026-11-21T09:23:00.000Z"
-    },
-    {
-      "author": "Ankur Sethi",
-      "title": "An experiment with SIMD in Rust using fearless_simd",
-      "url": "https://ankursethi.com/blog/an-experiment-with-simd-in-rust-using-fearless_simd/",
-      "publishedAt": "2026-11-20T13:33:43.000Z"
+      "publishedAt": "2026-11-29T17:03:00.000Z",
+      "summary": "Solving problems for her, while scratching my own itch."
     },
     {
       "author": "Yash Garg",
       "title": "Where did the ACK go?",
       "url": "https://yashgarg.dev/posts/where-did-the-ack-go/",
-      "publishedAt": "2026-11-16T19:17:00.000Z"
+      "publishedAt": "2026-11-16T19:17:00.000Z",
+      "summary": "Breaking things with JioFiber, SIP and Asterisk."
     },
     {
       "author": "Signal Shore",
       "title": "Week on 2026-11-15",
       "url": "https://signalshore.net/week-on-2026-11-15/",
-      "publishedAt": "2026-11-14T18:30:00.000Z"
+      "publishedAt": "2026-11-14T18:30:00.000Z",
+      "summary": "Week on 2026-11-15 (from the end of the last weeknote ) Life Abhishek and Kevin The more I share the living space ..."
     },
     {
       "author": "Kashyap Suhas",
       "title": "30 things at 30",
       "url": "https://www.kashyapsuhas.com/blog/30",
-      "publishedAt": "2026-11-07T01:55:07.000Z"
+      "publishedAt": "2026-11-07T01:55:07.000Z",
+      "summary": "ಹೇಳ್ಬೇಕನ್ಸಿದ್ದ್ ಹೇಳ್ದೆ"
     },
     {
       "author": "Aakrit",
       "title": "The surprising amount of product thinking behind 'Delivering in 10 minutes'",
       "url": "https://aakritwrites.com/quick-commerce-eta-widget/",
-      "publishedAt": "2026-09-14T10:00:00.000Z"
+      "publishedAt": "2026-09-14T10:00:00.000Z",
+      "summary": "Orange Health Labs collects a blood sample in 15 minutes, and reaches on time 99% of the time. I was on the team that built the customer-facing side of that. This is the Product, Engineering and Design thinking that goes into one small widget most people never look at twice."
     },
     {
       "author": "Azan",
       "title": "My contributions to the 'chai article'",
       "url": "https://blog.azan-n.com/posts/20260510-my-contributions-to-the-chai-article",
-      "publishedAt": "2026-05-09T18:30:00.000Z"
+      "publishedAt": "2026-05-09T18:30:00.000Z",
+      "summary": "How I make nun chai (salted tea) at home"
     }
   ]
 }

@@ -65,6 +65,7 @@
     {
       "name": "blr indieweb",
       "url": "https://blr.indiewebclub.org/",
+      "iconUrl": "https://blr.indiewebclub.org/favicon.svg",
       "initials": "BIWC",
       "color": "#f6c4d7"
     },

@@ -9,8 +9,9 @@ Add a friend with a name and website URL:
 { "name": "Name", "url": "https://example.com" }
 ```
 
-Friend and community tiles always use pastel backgrounds and initials; do not
-load favicons or other remote avatar images. Add a community with a name,
+Friend tiles and updates use the site's favicon when discovered, with pastel
+initials as a fallback. Community tiles can also supply an `iconUrl`; otherwise
+they use pastel backgrounds and initials. Add a community with a name,
 website URL, initials, and pastel `color`:
 
 ```json
@@ -22,10 +23,11 @@ file, so visitors can suggest entries through a normal repository change.
 
 ## Scrapbook updates
 
-`/now` shows every published blog post tagged `now` in one newest-first
-scrapbook feed that expands to fit its content. Do not replace the feed with an
-older/newer pager or a nested scroll area. Individual `/now/<slug>` routes
-remain available as canonical links to each update.
+`/now` shows published blog posts tagged `now`, newest first. It initially
+renders up to 10 and the next updates button adds up to 10 older posts at a
+time. Loading leaves the reader's scroll position alone and new updates fade
+in unless reduced motion is requested; the button remains below the updates.
+Individual `/now/<slug>` routes remain available as canonical links.
 The static build publishes the 20 most recent published updates as RSS at
 `/now.xml` and Atom at `/now.atom`, linked below the communities panel. Drafts
 are excluded. Consecutive linked images in an entry form a horizontally
@@ -63,15 +65,36 @@ to a friend when discovery needs an explicit URL. Run `bun run refresh:friends`
 to refresh the local snapshot; it fetches up to four feeds concurrently, while
 reporting and skipping individual failures.
 
+The same refresh discovers favicons from each friend's website and stores their
+URLs in the friend snapshot. Direct following sources use the following
+snapshot in the same way. Small embedded image favicons are saved directly in
+the snapshot. Otherwise the visitor's browser loads images from the source
+sites, with no referrer; unavailable images fall back to initials.
+Group feeds use the group's favicon rather than an individual author's. A failed
+refresh keeps a previously discovered URL, and removing a source removes it.
+
 ## Following
 
 The following tab has a source dropdown to show all followed posts or only one
 source. It shows recent posts from feeds listed in
 `src/data/following.json`. Add a name and website URL, and optionally an
-explicit `feedUrl` when discovery is insufficient. The existing six-hour
+explicit `feedUrl` when discovery is insufficient. Sources are individuals by
+default; set `"type": "group"` for a multi-author feed to display entry-level
+Atom author names or RSS creators alongside the source when available. Missing
+authors fall back to the source name. The existing six-hour
 GitHub Actions refresh and `bun run refresh:friends` also refresh
-`src/data/following-updates.json`, taking up to 20 entries per source and
-linking to the original posts. These are public snapshots, not a private reader
+`src/data/following-updates.json`, retaining dated entries from the last 30 days
+and up to 100 older entries per source, as available in its feed. The all
+following view shows entries from the 30 days before the build, initially up
+to 10, with a button to add the next 10. A selected source starts with up to 10
+recent entries; its next button can also load older entries in batches of 10.
+As in the scrapbook, loading leaves the scroll position alone and new updates
+fade in unless reduced motion is requested.
+Changing the source resets that count. Friends remain unpaginated and may include undated entries.
+When a feed supplies a summary or description, the refresh stores a short
+plain-text excerpt and the page displays it below the linked title. Feed HTML
+and remote images are not rendered.
+These are public snapshots, not a private reader
 or an archive; they do not track read state. The site's own `/now` feeds remain
 limited to its own published updates. If a source cannot be fetched, has no discoverable feed, or returns a non-feed
 response, the refresh retains its last successful entries and logs a warning.

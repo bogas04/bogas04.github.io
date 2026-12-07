@@ -5,6 +5,7 @@
   },
   {
     "name": "IndieWeb Club Bengaluru",
+    "type": "group",
     "url": "https://blr.indiewebclub.org/",
     "feedUrl": "https://blr.indiewebclub.org/blogroll.atom"
   },
