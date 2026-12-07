@@ -46,7 +46,7 @@ Hotel staff at DreamVill
 
 I was lucky enough to witness both falls; fall fall and first snowfall, former being a phenomenon that doesn’t really exist in India.
 
-![](/img/blog/1__KvkZ__uwm7oa3ENgorLT5ug.jpeg)
+![Beautiful orange](/img/blog/1__KvkZ__uwm7oa3ENgorLT5ug.jpeg)
 
 ![Fall Leaves](/img/blog/1__BrdQH1cUwbrbO6MO7QF__aQ.jpeg)
 
