@@ -3,7 +3,7 @@
 export function formatNowPhotoCarousels(html: string) {
   const imageParagraph = String.raw`<p>\s*<a\b[^>]*>\s*<img\b[^>]*>\s*</a>\s*</p>`;
   return html.replace(new RegExp(`(?:${imageParagraph}\\s*){2,}`, "gi"), (photos) =>
-    `<div class="my-3 overflow-hidden"><div role="region" aria-label="Post photos" tabindex="0" class="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075a9f] [&>p]:m-0 [&>p]:w-[85%] [&>p]:shrink-0 [&>p]:snap-start [&_img]:my-0">${photos}</div></div>`,
+    `<div class="my-3 ml-[calc(50%-50vw-1rem)] w-screen overflow-hidden [--photo-inset:calc(max(0px,(100vw-63rem)/2)+3.25rem+1px)] lg:-ml-11 lg:-mr-3 lg:w-auto lg:[--photo-inset:2.75rem]"><div role="region" aria-label="Post photos" tabindex="0" class="flex snap-x snap-mandatory scroll-pl-(--photo-inset) gap-2 overflow-x-auto overscroll-x-contain pl-(--photo-inset) [scrollbar-width:thin] after:w-[15%] after:shrink-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075a9f] [&>p]:!m-0 [&>p]:w-[85%] [&>p]:shrink-0 [&>p]:snap-start [&_img]:!my-0">${photos}</div></div>`,
   );
 }
 
