@@ -155,7 +155,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
               <li key={tag} className="flex min-w-0">
                 <Link
                   href={`/blog/tags/${getBlogTagSlug(tag)}`}
-                  className="min-h-8 max-w-full !text-[var(--tag-text-color)] dark:!text-[var(--tag-text-color-dark)]"
+                  className="min-h-8 min-w-[calc(5ch+0.9em)] max-w-full !text-[var(--tag-text-color)] dark:!text-[var(--tag-text-color-dark)]"
                   style={{
                     "--tag-background-color": getBlogTagColors(tag).backgroundColor,
                     "--tag-text-color": getBlogTagColors(tag).textColor,
