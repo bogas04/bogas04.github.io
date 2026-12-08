@@ -39,7 +39,7 @@ export function getBlogTagColors(tag: string): {
   return {
     backgroundColor: `hsl(${hue} 30% 88%)`,
     textColor: `hsl(${hue} 25% 30%)`,
-    darkBackgroundColor: `hsl(${hue} 24% 24%)`,
-    darkTextColor: `hsl(${hue} 32% 78%)`,
+    darkBackgroundColor: `hsl(${hue} 42% 72%)`,
+    darkTextColor: `hsl(${hue} 35% 16%)`,
   };
 }

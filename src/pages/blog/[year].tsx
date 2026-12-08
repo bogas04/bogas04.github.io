@@ -90,6 +90,17 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
     const container = document.getElementById("utterances_thread");
     if (!container) return;
 
+    // Utterances creates its iframe with loading="lazy". Start loading it as
+    // soon as it is inserted, even when the reader has not reached the footer.
+    const observer = new MutationObserver(() => {
+      const frame = container.querySelector<HTMLIFrameElement>("iframe.utterances-frame");
+      if (frame) {
+        frame.loading = "eager";
+        observer.disconnect();
+      }
+    });
+    observer.observe(container, { childList: true, subtree: true });
+
     const script = document.createElement("script");
     script.src = "https://utteranc.es/client.js";
     script.async = true;
@@ -101,15 +112,18 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
     container.appendChild(script);
 
     return () => {
+      observer.disconnect();
       container.replaceChildren();
     };
   }, [postUrl]);
+
   return (
     <BlogLayout
       title={post.title}
       description={post.description}
       readingTimeMinutes={post.readingTimeMinutes}
       transitionSlug={post.slug}
+      showComments
       breadcrumbs={[
         { href: "/", label: "divjot" },
         { href: "/blog", label: "blog" },
@@ -134,14 +148,14 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
         noIndex={post.isDraft}
       />
 
-      <header>
+      <div className="mb-7 border-t border-slate-200 pt-4 dark:border-white/15">
         {tags.length > 0 && (
-          <ul className="blog-tags" aria-label="Tags">
+          <ul className="blog-tags !m-0 min-w-0 !items-start" aria-label="Tags">
             {tags.map((tag) => (
-              <li key={tag}>
+              <li key={tag} className="flex min-w-0">
                 <Link
                   href={`/blog/tags/${getBlogTagSlug(tag)}`}
-                  className="!text-[var(--tag-text-color)] dark:!text-[var(--tag-text-color-dark)]"
+                  className="min-h-8 max-w-full !text-[var(--tag-text-color)] dark:!text-[var(--tag-text-color-dark)]"
                   style={{
                     "--tag-background-color": getBlogTagColors(tag).backgroundColor,
                     "--tag-text-color": getBlogTagColors(tag).textColor,
@@ -149,13 +163,13 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
                     "--tag-text-color-dark": getBlogTagColors(tag).darkTextColor,
                   } as React.CSSProperties}
                 >
-                  <span className="tag-name">{tag}</span>
+                  <span className="tag-name [overflow-wrap:anywhere]">{tag}</span>
                 </Link>
               </li>
             ))}
           </ul>
         )}
-      </header>
+      </div>
 
       {!post.image && (
         <img
@@ -211,7 +225,9 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
           <ShareLinks url={postUrl} description={post.description} />
         </div>
         <div style={{ marginTop: 24 }}>
-          <div id="utterances_thread" />
+          <section id="comments" aria-label="Comments">
+            <div id="utterances_thread" />
+          </section>
         </div>
       </footer>
     </BlogLayout>

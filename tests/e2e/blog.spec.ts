@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+test("comments load eagerly and the post links to them", async ({ page }) => {
+  await page.route("https://utteranc.es/client.js", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: `document.currentScript.insertAdjacentHTML('afterend', '<div><iframe class="utterances-frame" loading="lazy"></iframe></div>');`,
+  }));
+  await page.goto("/blog/2020/11/effective-remote-communication");
+  await expect(page.getByRole("link", { name: /conversation/ })).toHaveAttribute("href", "#comments");
+  await expect(page.locator("iframe.utterances-frame")).toHaveAttribute("loading", "eager");
+});
+
 test("blog listing, tag archive, post, and in-post image render", async ({ page }) => {
   await page.goto("/blog");
   await expect(page.getByRole("heading", { name: "divjot's blog" })).toBeVisible();
