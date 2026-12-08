@@ -197,9 +197,9 @@ The gallery index sends a compact form of this manifest as page data and restore
 its image fields for rendering. Photo pages only receive their navigation and
 album context; folder and album pages receive the images they need.
 
-The manifest is regenerated for every build. Although its directory is listed
-in `.gitignore`, `gallery/generated/manifest.json` is currently tracked by Git;
-rebuilding can therefore change the working tree. Feed previews are ignored.
+The manifest is regenerated for every build and is ignored by Git, as are feed
+previews. Run `bun run gallery:build` before using commands that read the
+manifest directly in a fresh checkout.
 GitHub Actions runs the gallery validation, generation, and site build on
 pushes to `main` before publishing the static site.
 
