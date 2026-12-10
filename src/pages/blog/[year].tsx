@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { memo, useEffect } from "react";
+import { memo, useEffect, useState } from "react";
 import "prism-themes/themes/prism-ghcolors.css";
 
 import { WEBSITE_URL } from "../../constants";
@@ -87,10 +87,31 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
   const keywords = ((post.keywords || []) as string[]).join(", ");
   const tags = (post.keywords || []) as string[];
   const dateParts = getBlogDateParts(post.date);
+  const [commentsAttempt, setCommentsAttempt] = useState(0);
+  const [showCommentsRetry, setShowCommentsRetry] = useState(false);
 
   useEffect(() => {
     const container = document.getElementById("utterances_thread");
     if (!container) return;
+
+    let widgetResponded = false;
+    setShowCommentsRetry(false);
+    const onMessage = (event: MessageEvent) => {
+      const frame = container.querySelector<HTMLIFrameElement>("iframe.utterances-frame");
+      if (event.origin === "https://utteranc.es" && event.source === frame?.contentWindow && event.data?.type === "resize") {
+        widgetResponded = true;
+        setShowCommentsRetry(false);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    const helpTimer = window.setTimeout(() => {
+      if (widgetResponded) return;
+      try {
+        setShowCommentsRetry(Boolean(window.localStorage.getItem("utterances-session")));
+      } catch {
+        // The widget remains available even when storage is unavailable.
+      }
+    }, 8000);
 
     // Utterances creates its iframe with loading="lazy". Start loading it as
     // soon as it is inserted, even when the reader has not reached the footer.
@@ -115,9 +136,21 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
 
     return () => {
       observer.disconnect();
+      window.clearTimeout(helpTimer);
+      window.removeEventListener("message", onMessage);
       container.replaceChildren();
     };
-  }, [postUrl]);
+  }, [postUrl, commentsAttempt]);
+
+  const retryCommentsSignedOut = () => {
+    try {
+      window.localStorage.removeItem("utterances-session");
+      setShowCommentsRetry(false);
+      setCommentsAttempt((attempt) => attempt + 1);
+    } catch {
+      // If storage is blocked, retain the existing widget and session.
+    }
+  };
 
   return (
     <BlogLayout
@@ -231,6 +264,14 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
         <div style={{ marginTop: 24 }}>
           <section id="comments" aria-label="Comments">
             <div id="utterances_thread" />
+            {showCommentsRetry && (
+              <p role="status" className="mt-3 text-sm">
+                Comments taking a while?{" "}
+                <button type="button" className="underline underline-offset-2" onClick={retryCommentsSignedOut}>
+                  Retry signed out
+                </button>
+              </p>
+            )}
           </section>
         </div>
       </footer>

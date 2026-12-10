@@ -3,11 +3,47 @@ import { expect, test } from "@playwright/test";
 test("comments load eagerly and the post links to them", async ({ page }) => {
   await page.route("https://utteranc.es/client.js", (route) => route.fulfill({
     contentType: "application/javascript",
-    body: `document.currentScript.insertAdjacentHTML('afterend', '<div><iframe class="utterances-frame" loading="lazy"></iframe></div>');`,
+    body: `document.currentScript.insertAdjacentHTML('afterend', '<div><iframe class="utterances-frame" loading="lazy" src="https://utteranc.es/test-frame"></iframe></div>');`,
   }));
+  await page.route("https://utteranc.es/test-frame", (route) => route.fulfill({ contentType: "text/html", body: "Comments" }));
+  const frameRequest = page.waitForResponse("https://utteranc.es/test-frame");
   await page.goto("/blog/2020/11/effective-remote-communication");
   await expect(page.getByRole("link", { name: /conversation/ })).toHaveAttribute("href", "#comments");
   await expect(page.locator("iframe.utterances-frame")).toHaveAttribute("loading", "eager");
+  await frameRequest;
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("a stalled signed-in comments widget can be retried signed out", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (window.top === window) localStorage.setItem("utterances-session", "dummy-session");
+  });
+  await page.route("https://utteranc.es/client.js", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: `document.currentScript.insertAdjacentHTML('afterend', '<div><iframe class="utterances-frame" loading="lazy"></iframe></div>');`,
+  }));
+  await page.goto("/blog/2020/11/effective-remote-communication");
+  const retry = page.getByRole("button", { name: "Retry signed out" });
+  await expect(retry).toBeVisible({ timeout: 12000 });
+  await retry.click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("utterances-session"))).toBeNull();
+  await expect(retry).toBeHidden();
+  await expect(page.locator("iframe.utterances-frame")).toHaveCount(1);
+});
+
+test("blog listing hints the browser to prefetch post artwork", async ({ page }) => {
+  await page.goto("/blog");
+  const links = page.locator('head link[rel="prefetch"][as="image"]');
+  await expect(links).toHaveCount(4);
+  await expect(page.locator('head link[rel="prefetch"][as="script"][href="https://utteranc.es/client.js"]')).toHaveCount(1);
+  await expect(page.locator("iframe.utterances-frame")).toHaveCount(0);
+  const urls = await links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")).sort());
+  expect(urls).toEqual([
+    "/design/blog-botanical-5.webp",
+    "/design/blog-botanical-8.webp",
+    "/design/blog-botanical-hibiscus.webp",
+    "/design/blog-botanical-trumpets.webp",
+  ]);
 });
 
 test("blog listing, tag archive, post, and in-post image render", async ({ page }) => {

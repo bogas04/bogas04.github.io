@@ -10,8 +10,9 @@ the page character without a frame or repeating wallpaper. Keep lists and posts
 responsive and legible in both color schemes. The text-size controls remain
 available. Local display fonts use metric-adjusted serif fallbacks to reduce layout
 shifts during font loading. The header renders without an entrance fade, and its
-artwork has reserved space and high fetch priority. A small document-head script
-applies any saved text-size scale before the page renders, avoiding a shift at
+artwork has reserved space and high fetch priority. The main blog page hints
+the browser to prefetch the four post artworks for subsequent navigation. A
+small document-head script applies any saved text-size scale before the page renders, avoiding a shift at
 hydration; the default size remains usable if storage or JavaScript is unavailable.
 
 The main blog page has its own fixed Marianne North [lotus overlay](https://github.com/bogas04/day-planner/blob/main/assets/overlays/image-1.png).

@@ -1,3 +1,4 @@
+import Head from "next/head";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { useEffect, useState } from "react";
@@ -129,6 +130,14 @@ const BlogLayout = ({
 
   return (
     <div className={`blog-theme-wall ${lora.variable} ${playfair.variable}`} data-botanical={botanical}>
+    <Head>
+      {isBlogIndex && Object.entries(BOTANICAL_ARTWORKS)
+        .filter(([key]) => key !== "home")
+        .map(([, item]) => <link key={item.image} rel="prefetch" as="image" href={item.image} />)}
+      {(isBlogIndex || showComments) && <link rel="preconnect" href="https://utteranc.es" crossOrigin="anonymous" />}
+      {(isBlogIndex || showComments) && <link rel="preconnect" href="https://api.utteranc.es" crossOrigin="use-credentials" />}
+      {isBlogIndex && <link rel="prefetch" as="script" href="https://utteranc.es/client.js" crossOrigin="anonymous" />}
+    </Head>
     <main
         className="blog-page relative mx-auto box-border max-w-[46rem] bg-white px-6 py-10 text-slate-800 dark:bg-[#333] dark:text-white [&_a]:dark:text-[lightsalmon] [&_img]:w-full sm:px-10"
         data-blog-transition-slug={transitionSlug}
