@@ -43,7 +43,7 @@ export default {
     },
     {
       company: "Swiggy",
-      position: "Software Development Engineer III",
+      position: "SDE3",
       website: "https://www.swiggy.com",
       startDate: "2019-11-01",
       endDate: "2020-04-02",
@@ -52,7 +52,7 @@ export default {
     },
     {
       company: "Swiggy",
-      position: "Software Development Engineer II",
+      position: "SDE2",
       website: "https://www.swiggy.com",
       startDate: "2018-01-22",
       endDate: "2019-11-01",

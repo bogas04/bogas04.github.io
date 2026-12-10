@@ -51,17 +51,13 @@
         "==Unwavering Dedication Award==",
         "==Leading Without Authority Award== (winner twice)"
       ],
-      "roleProgression": [
-        "SDE3",
-        "SDE4",
-        "UI Architect"
-      ]
+      "roleProgression": ["SDE3", "SDE4", "UI Architect"]
     },
     {
       "id": "swiggy-sde3",
       "company": "Swiggy, Bengaluru",
       "companyUrl": "https://swiggy.com",
-      "position": "Software Development Engineer III",
+      "position": "SDE3",
       "duration": "November 2019 - April 2020",
       "summary": "Led launches across Swiggy Go, Stores, checkout, and Genie.",
       "team": "[@SwiggyTech](https://www.twitter.com/SwiggyTech \"target=_blank;rel=noopener noreferrer\") - New Initiatives Team (Web)",
@@ -86,7 +82,7 @@
       "id": "swiggy-sde2",
       "company": "Swiggy, Bengaluru",
       "companyUrl": "https://swiggy.com",
-      "position": "Software Development Engineer II",
+      "position": "SDE2",
       "duration": "January 2018 - November 2019",
       "summary": "Built payments, platform tooling, and high-scale PWA features.",
       "team": "[@SwiggyTech](https://www.twitter.com/SwiggyTech \"target=_blank;rel=noopener noreferrer\") - Web Team",
@@ -108,9 +104,7 @@
           ]
         }
       ],
-      "achievements": [
-        "Awards: ==MVP (Oct 2018)=="
-      ]
+      "achievements": ["Awards: ==MVP (Oct 2018)=="]
     },
     {
       "id": "housing",
