@@ -1,4 +1,5 @@
 import Link from "next/link";
+import localFont from "next/font/local";
 import { useEffect, useState } from "react";
 
 export interface BlogBreadcrumbItem {
@@ -18,6 +19,23 @@ interface BlogLayoutProps {
   botanicalIndex?: number;
 }
 
+const lora = localFont({
+  src: "../../public/fonts/lora/italic.ttf",
+  style: "italic",
+  weight: "400 700",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  variable: "--blog-title-font",
+});
+const playfair = localFont({
+  src: "../../public/fonts/playfair-display/regular.ttf",
+  style: "normal",
+  weight: "400 900",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  variable: "--blog-display-font",
+});
+
 let cachedFontStep = 0;
 
 function botanicalForTitle(title: string): string {
@@ -29,30 +47,35 @@ function botanicalForTitle(title: string): string {
   return String(((hash >>> 0) % 4) + 1);
 }
 
-const BOTANICAL_ARTWORKS: Record<string, { label: string; href: string; altered: boolean }> = {
+const BOTANICAL_ARTWORKS: Record<string, { label: string; href: string; image: string; altered: boolean }> = {
   home: {
     label: "Foliage, Flowers and Fruit of the Sacred Lotus in Java",
     href: "https://www.getdailyart.com/en/25278/marianne-north/foliage-flowers-and-fruit-of-the-sacred-lotus-in-java",
+    image: "/design/blog-botanical.webp",
     altered: false,
   },
   "1": {
     label: "Foliage and Fruit of Sterculia parviflora",
     href: "https://www.wikiart.org/en/marianne-north/foliage-and-fruit-of-sterculia-parviflora-1870",
+    image: "/design/blog-botanical-5.webp",
     altered: false,
   },
   "2": {
     label: "Victoria Regia",
     href: "https://artuk.org/discover/artworks/victoria-regia-88434",
+    image: "/design/blog-botanical-8.webp",
     altered: false,
   },
   "3": {
     label: "A New Caledonian Plant, Hibiscus cooperi",
     href: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_A_New_Caledonian_Plant,_Hibiscus_cooperi_-_MN708_-_Marianne_North_Gallery.jpg",
+    image: "/design/blog-botanical-hibiscus.webp",
     altered: true,
   },
   "4": {
     label: "Flowers of Datura and Humming Birds, Brazil",
     href: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Flowers_of_Datura_and_Humming_Birds,_Brazil_-_MN47_-_Marianne_North_Gallery.jpg",
+    image: "/design/blog-botanical-trumpets.webp",
     altered: true,
   },
 };
@@ -69,17 +92,21 @@ const BlogLayout = ({
   botanicalIndex,
 }: BlogLayoutProps) => {
   const [fontStep, setFontStep] = useState(() => cachedFontStep);
-  const fontScale = Math.pow(1.1, fontStep);
   const botanical = isBlogIndex ? "home" : botanicalIndex === undefined
     ? botanicalForTitle(title || "")
     : String((botanicalIndex % 4) + 1);
   const artwork = BOTANICAL_ARTWORKS[botanical];
 
   useEffect(() => {
-    const storedStep = Number(window.localStorage.getItem("blog-font-step"));
-    if (Number.isInteger(storedStep) && storedStep >= -10 && storedStep <= 10) {
-      cachedFontStep = storedStep;
-      setFontStep(storedStep);
+    try {
+      const storedStep = Number(window.localStorage.getItem("blog-font-step"));
+      if (Number.isInteger(storedStep) && storedStep >= -10 && storedStep <= 10) {
+        cachedFontStep = storedStep;
+        setFontStep(storedStep);
+        document.documentElement.style.setProperty("--blog-font-scale", String(Math.pow(1.1, storedStep)));
+      }
+    } catch {
+      // Reading controls still work if browser storage is unavailable.
     }
   }, []);
 
@@ -87,24 +114,26 @@ const BlogLayout = ({
     setFontStep((currentStep) => {
       const nextStep = Math.min(10, Math.max(-10, currentStep + amount));
       cachedFontStep = nextStep;
-      window.localStorage.setItem("blog-font-step", String(nextStep));
+      document.documentElement.style.setProperty("--blog-font-scale", String(Math.pow(1.1, nextStep)));
+      try { window.localStorage.setItem("blog-font-step", String(nextStep)); } catch { /* Storage is optional. */ }
       return nextStep;
     });
   };
 
   const resetFontStep = () => {
-    window.localStorage.removeItem("blog-font-step");
+    try { window.localStorage.removeItem("blog-font-step"); } catch { /* Storage is optional. */ }
+    document.documentElement.style.removeProperty("--blog-font-scale");
     cachedFontStep = 0;
     setFontStep(0);
   };
 
   return (
-    <div className="blog-theme-wall" data-botanical={botanical}>
+    <div className={`blog-theme-wall ${lora.variable} ${playfair.variable}`} data-botanical={botanical}>
     <main
         className="blog-page relative mx-auto box-border max-w-[46rem] bg-white px-6 py-10 text-slate-800 dark:bg-[#333] dark:text-white [&_a]:dark:text-[lightsalmon] [&_img]:w-full sm:px-10"
         data-blog-transition-slug={transitionSlug}
         style={{
-          fontSize: `${fontScale}em`,
+          fontSize: "calc(1em * var(--blog-font-scale, 1))",
         }}
       >
         {breadcrumbs && (
@@ -127,7 +156,7 @@ const BlogLayout = ({
             <section
               className="blog-view-reading-controls mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-300"
               aria-label="Reading controls"
-              style={{ fontSize: `${1 / fontScale}em` }}
+              style={{ fontSize: "calc(1em / var(--blog-font-scale, 1))" }}
             >
               {readingTimeMinutes && (
                 <time dateTime={`PT${readingTimeMinutes}M`}>
@@ -147,7 +176,7 @@ const BlogLayout = ({
               {!showComments && <Link href="/blog/tags" data-blog-transition>tags</Link>}
             </nav>
             <figure className="blog-botanical">
-              <div className="blog-botanical-image" aria-hidden="true" />
+              <img className="blog-botanical-image" src={artwork.image} alt="" width={240} height={112} fetchPriority="high" />
               <figcaption>
                 <a className="block" href={artwork.href}>{artwork.label}</a>
                 <span className="block">Marianne North</span>

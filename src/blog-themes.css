@@ -1,17 +1,3 @@
-@font-face {
-  font-family: "Blog Lora";
-  src: url('/fonts/lora/italic.ttf') format('truetype');
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Blog Playfair";
-  src: url('/fonts/playfair-display/regular.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-}
 /* Rose Garden in light mode; Lavender Salon in dark mode. */
 .blog-theme-wall {
   --paper: #fffdf7;
@@ -55,9 +41,9 @@
 .blog-theme-wall .blog-page h1,
 .blog-theme-wall .blog-page h2,
 .blog-theme-wall .blog-page h3,
-.blog-theme-wall .blog-page h4 { font-family: "Blog Playfair", Georgia, serif; letter-spacing: 0; font-weight: 700; }
+.blog-theme-wall .blog-page h4 { font-family: var(--blog-display-font), Georgia, serif; letter-spacing: 0; font-weight: 700; }
 .blog-theme-wall .blog-page h1,
-.blog-theme-wall .blog-list-item h2 { font-family: "Blog Lora", Georgia, serif; font-style: italic; font-weight: 600; }
+.blog-theme-wall .blog-list-item h2 { font-family: var(--blog-title-font), Georgia, serif; font-style: italic; font-weight: 600; }
 .blog-theme-wall .blog-content,
 .blog-theme-wall .blog-view-description,
 .blog-theme-wall .blog-list-description { font-family: Georgia, serif; }
@@ -126,7 +112,7 @@
 }
 
 .blog-theme-wall .blog-list-item .blog-list-description {
-  font-family: "Blog Playfair", Georgia, serif;
+  font-family: var(--blog-display-font), Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   .blog-theme-wall .blog-preview-tag {
@@ -138,22 +124,15 @@
 /* A single painted flower gives the header a botanical focal point. */
 .blog-theme-wall .blog-botanical { margin: 1.5rem 0 2.5rem; }
 .blog-theme-wall .blog-botanical-image {
+  display: block;
   height: 7rem;
-  background: var(--blog-botanical, url('/design/blog-botanical-5.webp')) center / contain no-repeat;
+  object-fit: contain;
 }
 .blog-theme-wall .blog-botanical figcaption { margin-top: .5rem; font: .75rem/1.4 var(--font-body); color: var(--ink); }
 @media (max-width: 480px) {
   .blog-theme-wall .blog-botanical { margin: 1rem 0 2rem; }
   .blog-theme-wall .blog-botanical-image { height: 5.5rem; }
 }
-
-.blog-theme-wall[data-botanical="1"] { --blog-botanical: url('/design/blog-botanical-5.webp'); }
-.blog-theme-wall[data-botanical="2"] { --blog-botanical: url('/design/blog-botanical-8.webp'); }
-
-.blog-theme-wall[data-botanical="home"] { --blog-botanical: url('/design/blog-botanical.webp'); }
-
-.blog-theme-wall[data-botanical="3"] { --blog-botanical: url('/design/blog-botanical-hibiscus.webp'); }
-.blog-theme-wall[data-botanical="4"] { --blog-botanical: url('/design/blog-botanical-trumpets.webp'); }
 
 /* Keep tag labels legible against their opaque pastel backgrounds. */
 .blog-theme-wall .blog-page .blog-tag { color: var(--tag-text-color); }

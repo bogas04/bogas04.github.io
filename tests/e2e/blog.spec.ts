@@ -45,3 +45,24 @@ test("adjacent blog photos form a viewport-wide, scrollable carousel", async ({ 
   await page.keyboard.press("End");
   await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
 });
+
+test("saved text size applies before hydration and remains adjustable", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("blog-font-step", "2"));
+  await page.route(/\/_next\/static\/.*\.js(?:\?.*)?$/, (route) => route.abort());
+  await page.goto("/blog", { waitUntil: "domcontentloaded" });
+  const blog = page.locator(".blog-page");
+  const sizes = await page.evaluate(() => ({
+    body: parseFloat(getComputedStyle(document.body).fontSize),
+    blog: parseFloat(getComputedStyle(document.querySelector(".blog-page")!).fontSize),
+    controls: parseFloat(getComputedStyle(document.querySelector(".blog-view-reading-controls")!).fontSize),
+  }));
+  expect(sizes.blog).toBeCloseTo(sizes.body * 1.21, 1);
+  expect(sizes.controls).toBeCloseTo(sizes.body, 1);
+
+  await page.unrouteAll();
+  await page.reload();
+  await page.getByRole("button", { name: "Reset text size" }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("blog-font-step"))).toBeNull();
+  await expect.poll(() => blog.evaluate((element) => getComputedStyle(element).fontSize))
+    .toBe(`${sizes.body}px`);
+});
