@@ -59,6 +59,21 @@
       "name": "Arpit",
       "url": "https://thedataareclean.com/",
       "feedUrl": "https://musings.thedataareclean.com/feed.xml"
+    },
+    {
+      "name": "Vaxitas",
+      "url": "https://vaxitas.xyz/",
+      "feedUrl": "https://vaxitas.xyz/feed.atom"
+    },
+    {
+      "name": "Rithvik Upadhya",
+      "url": "https://rithvikupadhya.com/blog",
+      "feedUrl": "https://rithvikupadhya.com/rss.xml"
+    },
+    {
+      "name": "aspizu",
+      "url": "https://aspiz.uk/",
+      "feedUrl": "https://aspiz.uk/rss.xml"
     }
   ],
   "communities": [
