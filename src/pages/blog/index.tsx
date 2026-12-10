@@ -98,6 +98,7 @@ export function BlogListing({
 
   return (
     <BlogLayout
+      isBlogIndex={!heading && !breadcrumbs}
       breadcrumbs={
         breadcrumbs || [{ href: "/", label: "divjot" }, { label: "blog" }]
       }
@@ -111,13 +112,19 @@ export function BlogListing({
       />
 
       {!heading && (
-        <p className="mb-10 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-200">
+        <div className="mb-10">
+        <p className="blog-list-description mb-5 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-200">
           If you&apos;re interested in sporadic writing about React, React
           Native, and emotions, then you&apos;ve come to the right place.
           There&apos;s <a href="/blog.xml">/blog.xml</a> and{" "}
           <a href="/blog.atom">/blog.atom</a> support as well! See{" "}
           <Link href="/feeds/">all feeds</Link> for more ways to follow along.
         </p>
+        <p className="blog-inspiration blog-list-description max-w-2xl leading-relaxed">
+          <Link href="/slashes">Each page</Link> on my website is inspired by something. My blog pages are
+          inspired by the Victorian era, Jane Austen and Marianne North.
+        </p>
+        </div>
       )}
 
       {heading && (
@@ -143,7 +150,7 @@ export function BlogListing({
 
           return (
             <li
-              className="list-none border-b border-slate-200 py-8 first:pt-0 dark:border-white/15"
+              className="blog-list-item list-none border-b border-slate-200 py-8 first:pt-0 dark:border-white/15"
               key={post.title}
             >
               <div className="flex flex-col-reverse items-start justify-between gap-6 transition-colors min-[801px]:flex-row">
@@ -157,7 +164,7 @@ export function BlogListing({
                     onClick={handlePostClick}
                   >
                     <h2
-                      className="flex items-center pb-2 font-body text-xl font-semibold tracking-[-0.02em]"
+                      className="flex items-center pb-2 text-xl font-semibold tracking-[-0.02em]"
                       style={
                         transitioningPostSlug === post.slug
                           ? { viewTransitionName: "blog-title" }
@@ -211,7 +218,7 @@ export function BlogListing({
                     className="no-underline"
                     onClick={handlePostClick}
                   >
-                    <p className="mb-3 leading-relaxed text-slate-600 dark:text-slate-200">
+                    <p className="blog-list-description mb-3 leading-relaxed text-slate-600 dark:text-slate-200">
                       {post.description}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-200">
@@ -234,11 +241,11 @@ export function BlogListing({
                   data-blog-transition={
                     !post.isDraft || isLocalDevelopment || undefined
                   }
-                  className="h-52 w-full overflow-hidden rounded-lg min-[801px]:h-auto min-[801px]:min-w-[30%] min-[801px]:max-w-[30%]"
+                  className="blog-list-image relative h-52 w-full overflow-hidden rounded-lg min-[801px]:h-auto min-[801px]:min-w-[30%] min-[801px]:max-w-[30%]"
                   onClick={handlePostClick}
                 >
                   <img
-                    className="h-full w-full object-cover aspect-[5/3]"
+                    className="blog-list-image-main relative z-10 h-full w-full object-cover aspect-[5/3]"
                     style={
                       transitioningPostSlug === post.slug
                         ? { viewTransitionName: "blog-image" }
@@ -246,6 +253,12 @@ export function BlogListing({
                     }
                     src={post.image || "/img/travel/uk/uk-14.jpg"}
                     alt={`Image for ${post.title}`}
+                  />
+                  <img
+                    className="blog-list-image-backdrop"
+                    src={post.image || "/img/travel/uk/uk-14.jpg"}
+                    alt=""
+                    aria-hidden="true"
                   />
                 </Link>
               </div>

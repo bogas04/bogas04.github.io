@@ -37,7 +37,11 @@ export async function getStaticProps(context: {
   if (!postSummary) return { notFound: true };
   const post = getBlogPost(postSummary.fileName);
   if (!post) return { notFound: true };
-  const tagCounts = getBlogPostSummaries().reduce<Record<string, number>>(
+  const publishedPosts = getBlogPostSummaries();
+  const publishedIndex = publishedPosts.findIndex((candidate) => candidate.fileName === postSummary.fileName);
+  // Count from oldest to newest so publishing a new post leaves earlier choices alone.
+  const botanicalIndex = publishedIndex < 0 ? null : publishedPosts.length - 1 - publishedIndex;
+  const tagCounts = publishedPosts.reduce<Record<string, number>>(
     (counts, candidate) => {
       ((candidate.keywords || []) as string[]).forEach((tag) => {
         counts[tag] = (counts[tag] || 0) + 1;
@@ -47,14 +51,15 @@ export async function getStaticProps(context: {
     {}
   );
 
-  return { props: { post, tagCounts } };
+  return { props: { post, tagCounts, botanicalIndex } };
 }
 
 interface BlogPostPageProps {
   post: IBlogPost;
   tagCounts: Record<string, number>;
+  botanicalIndex: number | null;
 }
 
-export default function BlogPostPage({ post, tagCounts }: BlogPostPageProps) {
-  return <BlogRoute post={post} tagCounts={tagCounts} />;
+export default function BlogPostPage({ post, tagCounts, botanicalIndex }: BlogPostPageProps) {
+  return <BlogRoute post={post} tagCounts={tagCounts} botanicalIndex={botanicalIndex ?? undefined} />;
 }

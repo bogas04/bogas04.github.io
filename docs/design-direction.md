@@ -7,7 +7,7 @@ and accessible.
 Current directions:
 
 - Home page: bold colour and personal presence. See [Home page design](home-design.md).
-- Blog: easy reading takes priority.
+- Blog: easy reading takes priority, with a restrained floral design. See [Blog design](blog-design.md).
 - `/plays`: a modern Xbox-inspired games dashboard. See [Plays design](plays-design.md).
 - Image gallery: Metro or Windows Phone inspired presentation.
 - `/feeds`: an iGoogle-inspired start page with a personal gallery wallpaper,

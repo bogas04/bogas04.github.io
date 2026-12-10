@@ -68,6 +68,7 @@ export async function getStaticProps(context: { params: { year: string } }) {
 interface IBlogPostProps {
   post: IBlogPost;
   tagCounts?: Record<string, number>;
+  botanicalIndex?: number;
 }
 
 interface IBlogRouteProps {
@@ -76,9 +77,10 @@ interface IBlogRouteProps {
   year?: string;
   legacyDestination?: string;
   tagCounts?: Record<string, number>;
+  botanicalIndex?: number;
 }
 
-function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
+function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
   const postTitle = `${post.title} | blog | divjot`;
   const postUrl = `${WEBSITE_URL}${getBlogPostPath(post)}`;
   const postImage = `${WEBSITE_URL}${post.image || BLOG_PLACEHOLDER_IMAGE}`;
@@ -119,6 +121,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
 
   return (
     <BlogLayout
+      botanicalIndex={botanicalIndex}
       title={post.title}
       description={post.description}
       readingTimeMinutes={post.readingTimeMinutes}
@@ -148,7 +151,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
         noIndex={post.isDraft}
       />
 
-      <div className="mb-7 border-t border-slate-200 pt-4 dark:border-white/15">
+      <div className="blog-post-tags mb-7 border-t border-slate-200 pt-4 dark:border-white/15">
         {tags.length > 0 && (
           <ul className="blog-tags !m-0 min-w-0 !items-start" aria-label="Tags">
             {tags.map((tag) => (
@@ -185,6 +188,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
       />
 
       <footer
+        className="blog-post-footer"
         style={{
           borderTop: "1px solid black",
           marginTop: 48,
@@ -234,7 +238,7 @@ function BlogPost({ post, tagCounts = {} }: IBlogPostProps) {
   );
 }
 
-function BlogRoute({ post, posts, year, legacyDestination, tagCounts }: IBlogRouteProps) {
+function BlogRoute({ post, posts, year, legacyDestination, tagCounts, botanicalIndex }: IBlogRouteProps) {
   const router = useRouter();
 
   useEffect(() => {
@@ -255,7 +259,7 @@ function BlogRoute({ post, posts, year, legacyDestination, tagCounts }: IBlogRou
     );
   }
 
-  if (post) return <BlogPost post={post} tagCounts={tagCounts} />;
+  if (post) return <BlogPost post={post} tagCounts={tagCounts} botanicalIndex={botanicalIndex} />;
 
   return (
     <BlogArchive

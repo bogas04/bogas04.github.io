@@ -14,9 +14,48 @@ interface BlogLayoutProps {
   description?: string;
   transitionSlug?: string;
   showComments?: boolean;
+  isBlogIndex?: boolean;
+  botanicalIndex?: number;
 }
 
 let cachedFontStep = 0;
+
+function botanicalForTitle(title: string): string {
+  let hash = 5381;
+  for (const character of title) {
+    hash = Math.imul(hash, 33) + character.codePointAt(0)!;
+  }
+  hash ^= hash >>> 16;
+  return String(((hash >>> 0) % 4) + 1);
+}
+
+const BOTANICAL_ARTWORKS: Record<string, { label: string; href: string; altered: boolean }> = {
+  home: {
+    label: "Foliage, Flowers and Fruit of the Sacred Lotus in Java",
+    href: "https://www.getdailyart.com/en/25278/marianne-north/foliage-flowers-and-fruit-of-the-sacred-lotus-in-java",
+    altered: false,
+  },
+  "1": {
+    label: "Foliage and Fruit of Sterculia parviflora",
+    href: "https://www.wikiart.org/en/marianne-north/foliage-and-fruit-of-sterculia-parviflora-1870",
+    altered: false,
+  },
+  "2": {
+    label: "Victoria Regia",
+    href: "https://artuk.org/discover/artworks/victoria-regia-88434",
+    altered: false,
+  },
+  "3": {
+    label: "A New Caledonian Plant, Hibiscus cooperi",
+    href: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_A_New_Caledonian_Plant,_Hibiscus_cooperi_-_MN708_-_Marianne_North_Gallery.jpg",
+    altered: true,
+  },
+  "4": {
+    label: "Flowers of Datura and Humming Birds, Brazil",
+    href: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Flowers_of_Datura_and_Humming_Birds,_Brazil_-_MN47_-_Marianne_North_Gallery.jpg",
+    altered: true,
+  },
+};
 
 const BlogLayout = ({
   children,
@@ -26,9 +65,15 @@ const BlogLayout = ({
   description,
   transitionSlug,
   showComments = false,
+  isBlogIndex = false,
+  botanicalIndex,
 }: BlogLayoutProps) => {
   const [fontStep, setFontStep] = useState(() => cachedFontStep);
   const fontScale = Math.pow(1.1, fontStep);
+  const botanical = isBlogIndex ? "home" : botanicalIndex === undefined
+    ? botanicalForTitle(title || "")
+    : String((botanicalIndex % 4) + 1);
+  const artwork = BOTANICAL_ARTWORKS[botanical];
 
   useEffect(() => {
     const storedStep = Number(window.localStorage.getItem("blog-font-step"));
@@ -54,6 +99,7 @@ const BlogLayout = ({
   };
 
   return (
+    <div className="blog-theme-wall" data-botanical={botanical}>
     <main
         className="blog-page relative mx-auto box-border max-w-[46rem] bg-white px-6 py-10 text-slate-800 dark:bg-[#333] dark:text-white [&_a]:dark:text-[lightsalmon] [&_img]:w-full sm:px-10"
         data-blog-transition-slug={transitionSlug}
@@ -100,10 +146,19 @@ const BlogLayout = ({
               <Link href="/blog/archive" data-blog-transition>archive</Link>
               {!showComments && <Link href="/blog/tags" data-blog-transition>tags</Link>}
             </nav>
+            <figure className="blog-botanical">
+              <div className="blog-botanical-image" aria-hidden="true" />
+              <figcaption>
+                <a className="block" href={artwork.href}>{artwork.label}</a>
+                <span className="block">Marianne North</span>
+                {artwork.altered && <span className="block">(AI-altered)</span>}
+              </figcaption>
+            </figure>
           </header>
         )}
         {children}
     </main>
+    </div>
   );
 };
 

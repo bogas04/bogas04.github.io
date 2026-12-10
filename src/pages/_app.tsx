@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { setPendingBlogPostTransition } from "../utils/blogViewTransition";
 
 import "../app.css";
+import "../blog-themes.css";
 
 type NativeViewTransition = {
   finished: Promise<void>;

@@ -1,0 +1,162 @@
+@font-face {
+  font-family: "Blog Lora";
+  src: url('/fonts/lora/italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Blog Playfair";
+  src: url('/fonts/playfair-display/regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* Rose Garden in light mode; Lavender Salon in dark mode. */
+.blog-theme-wall {
+  --paper: #fffdf7;
+  --ink: #493a3a;
+  --accent: #77515a;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 13%, var(--paper)), var(--paper) 65%);
+}
+.blog-theme-wall::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/design/blog-grain.svg') repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+.blog-theme-wall .blog-page {
+  max-width: 50rem;
+  min-height: 100vh;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) 4rem;
+  background: transparent;
+  color: var(--ink);
+}
+.blog-theme-wall .blog-page > header { text-align: center; }
+.blog-theme-wall .blog-view-breadcrumbs,
+.blog-theme-wall .blog-view-reading-controls,
+.blog-theme-wall .blog-page > header nav { justify-content: center; }
+.blog-theme-wall .blog-content hr,
+.blog-theme-wall .blog-post-footer::before {
+  display: block;
+  height: 3.5rem;
+  margin: 1.5rem 0 2rem;
+  border: 0;
+  background: url('/design/blog-floral-divider.svg') center / auto 3.5rem no-repeat;
+}
+.blog-theme-wall .blog-post-footer::before { content: ""; }
+.blog-theme-wall .blog-page h1,
+.blog-theme-wall .blog-page h2,
+.blog-theme-wall .blog-page h3,
+.blog-theme-wall .blog-page h4 { font-family: "Blog Playfair", Georgia, serif; letter-spacing: 0; font-weight: 700; }
+.blog-theme-wall .blog-page h1,
+.blog-theme-wall .blog-list-item h2 { font-family: "Blog Lora", Georgia, serif; font-style: italic; font-weight: 600; }
+.blog-theme-wall .blog-content,
+.blog-theme-wall .blog-view-description,
+.blog-theme-wall .blog-list-description { font-family: Georgia, serif; }
+.blog-theme-wall .blog-content { font-size: 1.1em; line-height: 1.8; }
+.blog-theme-wall .blog-page a:not(.blog-preview-tag):not(.blog-tag):not(.blog-tags a) { color: var(--accent); }
+.blog-theme-wall .blog-page p,
+.blog-theme-wall .blog-view-breadcrumbs,
+.blog-theme-wall .blog-view-reading-controls,
+.blog-theme-wall .blog-page time { color: var(--ink); }
+.blog-theme-wall .blog-content blockquote::before,
+.blog-theme-wall .blog-content blockquote::after { color: var(--accent); }
+.blog-theme-wall .blog-view-reading-controls button,
+.blog-theme-wall .blog-load-more { color: var(--ink); background: #eee8db; border-radius: 999px; }
+.blog-theme-wall .blog-page img { border-radius: 1rem; }
+.blog-theme-wall .blog-post-tags { border: 0; padding-top: 0; }
+.blog-theme-wall .blog-post-footer { border-top: 0 !important; }
+.blog-theme-wall .blog-list-item {
+  border-bottom: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 30%, transparent), transparent) bottom / 100% 1px no-repeat;
+}
+.blog-theme-wall .blog-list-item:last-child { background: none; }
+.blog-theme-wall .blog-list-image {
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 1.3rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  box-shadow: 0 4px 14px #21152118;
+}
+.blog-theme-wall .blog-list-image-main { border-radius: .95rem; }
+.blog-theme-wall .blog-list-image-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(12px);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  .blog-theme-wall { --paper: #352b36; --ink: #f0e6ee; --accent: #e3c4d8; }
+  .blog-theme-wall .blog-view-reading-controls button,
+  .blog-theme-wall .blog-load-more { background: #ffffff20; color: var(--ink); }
+}
+@media (max-width: 480px) {
+  .blog-theme-wall {
+    padding: 0 .5rem;
+    background: linear-gradient(to bottom right, color-mix(in srgb, #d89480 18%, var(--paper)), color-mix(in srgb, var(--accent) 8%, var(--paper)) 55%, var(--paper));
+  }
+  .blog-theme-wall .blog-page { padding: 2rem 1rem; }
+}
+
+@media (prefers-color-scheme: light) {
+  .blog-theme-wall .blog-preview-tag {
+    color: var(--tag-text-color);
+    background: var(--tag-background-color);
+  }
+}
+
+/* A small note about the influences sits alongside the introduction. */
+.blog-theme-wall .blog-inspiration {
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  font-style: italic;
+  font-size: .95em;
+}
+
+.blog-theme-wall .blog-list-item .blog-list-description {
+  font-family: "Blog Playfair", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  .blog-theme-wall .blog-preview-tag {
+    color: var(--tag-text-color-dark);
+    background: var(--tag-background-color-dark);
+  }
+}
+
+/* A single painted flower gives the header a botanical focal point. */
+.blog-theme-wall .blog-botanical { margin: 1.5rem 0 2.5rem; }
+.blog-theme-wall .blog-botanical-image {
+  height: 7rem;
+  background: var(--blog-botanical, url('/design/blog-botanical-5.webp')) center / contain no-repeat;
+}
+.blog-theme-wall .blog-botanical figcaption { margin-top: .5rem; font: .75rem/1.4 var(--font-body); color: var(--ink); }
+@media (max-width: 480px) {
+  .blog-theme-wall .blog-botanical { margin: 1rem 0 2rem; }
+  .blog-theme-wall .blog-botanical-image { height: 5.5rem; }
+}
+
+.blog-theme-wall[data-botanical="1"] { --blog-botanical: url('/design/blog-botanical-5.webp'); }
+.blog-theme-wall[data-botanical="2"] { --blog-botanical: url('/design/blog-botanical-8.webp'); }
+
+.blog-theme-wall[data-botanical="home"] { --blog-botanical: url('/design/blog-botanical.webp'); }
+
+.blog-theme-wall[data-botanical="3"] { --blog-botanical: url('/design/blog-botanical-hibiscus.webp'); }
+.blog-theme-wall[data-botanical="4"] { --blog-botanical: url('/design/blog-botanical-trumpets.webp'); }
+
+/* Keep tag labels legible against their opaque pastel backgrounds. */
+.blog-theme-wall .blog-page .blog-tag { color: var(--tag-text-color); }
+@media (prefers-color-scheme: dark) {
+  .blog-theme-wall .blog-page .blog-tag { color: var(--tag-text-color-dark); }
+}
