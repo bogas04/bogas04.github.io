@@ -213,7 +213,17 @@ relates to the possible `/work` page later.
 
 Give travel room to grow beyond photos and a record of visits: what makes a
 place special, how it felt, and journal-like accounts of life there as seen
-through Divjot’s eyes.
+through Divjot’s eyes. Move the travel highlights from the home page into this
+dedicated page.
+
+### More slash page ideas
+
+- `/listens`: music you listen to; consider how this relates to the `/sounds`
+  listening diary idea below.
+- `/watches`: movies and shows you watch.
+- `/podcasts`: podcasts you listen to.
+- `/reads`: books and other things you read.
+- `/cafes`: cafes you visit or like.
 
 ### Talks: memories of the experience
 
