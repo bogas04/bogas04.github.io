@@ -96,7 +96,8 @@ fade in unless reduced motion is requested.
 Changing the source resets that count. Friends remain unpaginated and may include undated entries.
 When a feed supplies a summary or description, the refresh stores a short
 plain-text excerpt and the page displays it below the linked title. Feed HTML
-and remote images are not rendered.
+and remote images are not rendered. Feed text character references are decoded
+into plain text, including in retained snapshots when a source is unavailable.
 These are public snapshots, not a private reader
 or an archive; they do not track read state. The site's own `/now` feeds remain
 limited to its own published updates. If a source cannot be fetched, has no discoverable feed, or returns a non-feed

@@ -30,7 +30,7 @@ const requestHeaders = {
   accept: "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.1",
 };
 
-function decode(value: string) {
+function decodeUrl(value: string) {
   return value
     .replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")
     .replace(/<[^>]*>/g, "")
@@ -41,6 +41,17 @@ function decode(value: string) {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function decodeEntities(value: string) {
+  // Parse as text so entity-encoded angle brackets cannot become markup.
+  const fragment = parse5.parseFragment(value.replace(/</g, "&lt;"));
+  return fragment.childNodes.map((node: { value?: string }) => node.value || "").join("");
+}
+
+function feedText(value: string) {
+  const raw = value.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1").replace(/<[^>]*>/g, "");
+  return decodeEntities(decodeEntities(raw)).replace(/\s+/g, " ").trim();
 }
 
 function element(xml: string, name: string) {
@@ -66,7 +77,7 @@ function summaryText(value: string) {
 function absoluteUrl(value: string | undefined, source: string) {
   if (!value) return undefined;
   try {
-    const url = new URL(decode(value), source);
+    const url = new URL(decodeUrl(value), source);
     return ["http:", "https:"].includes(url.protocol) ? url.href : undefined;
   } catch {
     return undefined;
@@ -107,18 +118,18 @@ function parseFeed(feed: string, feedUrl: string, source: Friend): FeedItem[] {
   const entries = feed.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || [];
 
   return entries.flatMap((entry) => {
-    const title = decode(element(entry, "title") || "");
+    const title = feedText(element(entry, "title") || "");
     const linkElement = entry.match(/<link\b[^>]*>/i)?.[0];
     const url = absoluteUrl(
       element(entry, "link") || attribute(linkElement || "", "href"),
       feedUrl,
     );
-    const date = decode(element(entry, "pubDate") || element(entry, "published") || element(entry, "updated") || "");
+    const date = feedText(element(entry, "pubDate") || element(entry, "published") || element(entry, "updated") || "");
     const publishedAt = date && !Number.isNaN(Date.parse(date)) ? new Date(date).toISOString() : null;
 
     const authorElement = element(entry, "author");
     const postAuthor = source.type === "group"
-      ? decode(element(entry, "dc:creator") || (authorElement && (element(authorElement, "name") || authorElement)) || "")
+      ? feedText(element(entry, "dc:creator") || (authorElement && (element(authorElement, "name") || authorElement)) || "")
       : "";
     const summary = summaryText(element(entry, "summary") || element(entry, "description") || element(entry, "content:encoded") || element(entry, "content") || "");
     return title && url ? [{ author: source.name, title, url, publishedAt, ...(postAuthor && postAuthor !== source.name ? { postAuthor } : {}), ...(summary ? { summary } : {}) }] : [];
@@ -145,7 +156,12 @@ async function refreshSource(friend: Friend): Promise<FeedItem[] | undefined> {
 function previousItems(file: string): FeedItem[] {
   try {
     const snapshot = JSON.parse(fs.readFileSync(file, "utf8"));
-    return Array.isArray(snapshot.items) ? snapshot.items : [];
+    return Array.isArray(snapshot.items) ? snapshot.items.map((item: FeedItem) => ({
+      ...item,
+      title: decodeEntities(item.title),
+      ...(item.postAuthor ? { postAuthor: decodeEntities(item.postAuthor) } : {}),
+      ...(item.summary ? { summary: decodeEntities(item.summary) } : {}),
+    })) : [];
   } catch {
     return [];
   }
