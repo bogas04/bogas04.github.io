@@ -49,3 +49,21 @@ schedule. The preview job stops before pushing if the full site would reach
 950 MiB. Remove labels from older previews to free space. The first PR adding
 these workflows can lose its preview on the next production build until the
 preservation step reaches main. Reapply the label to rebuild it.
+
+## PR checks
+
+Every PR targeting main runs unit, exported-output and desktop/mobile Playwright
+tests without a preview label. The Actions summary compares production builds of
+the PR base commit and proposed merge on the same runner. The top-level table
+shows the initial HTML and local JavaScript and CSS compressed separately with
+gzip. Shared chunks count once per page. The performance-reports artifact keeps
+all exported HTML routes in pages.json and the Lighthouse JSON for 14 days.
+
+Lighthouse runs one mobile audit per build on Home, Blog, Pictures, Now, Plays,
+Slashes and Feeds. Transfer includes media and other requests on a local server
+without production compression. Compare scores, largest contentful paint and
+layout shift as signals. Network and runner variance make single runs noisy.
+Tests and broken audits fail the check. Score and size changes are informational.
+
+To compare two existing exports without Lighthouse, run
+`node scripts/pr-performance.mjs /path/to/main/out out /tmp/site-reports`.

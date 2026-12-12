@@ -1,0 +1,78 @@
+name: PR checks
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Desktop and mobile tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e --retries=1
+
+  compare:
+    name: Build, unit tests and performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Build proposed merge
+        working-directory: candidate
+        run: bun install --frozen-lockfile && bun run build
+      - name: Unit and published output tests
+        working-directory: candidate
+        run: bun test tests/unit
+      - name: Build main at the PR base
+        working-directory: baseline
+        run: bun install --frozen-lockfile && bun run build
+      - name: Compare all pages and audit the seven main sections
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts lighthouse@13.0.1
+          export CHROME_PATH="$(command -v google-chrome)"
+          python3 -m http.server 4190 --bind 127.0.0.1 --directory baseline/out >/dev/null 2>&1 &
+          base_pid=$!
+          python3 -m http.server 4191 --bind 127.0.0.1 --directory candidate/out >/dev/null 2>&1 &
+          pr_pid=$!
+          trap 'kill "$base_pid" "$pr_pid"' EXIT
+          node candidate/scripts/pr-performance.mjs baseline/out candidate/out reports \
+            "$RUNNER_TEMP/audit/node_modules/lighthouse/cli/index.js" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-reports
+          path: reports/
+          retention-days: 14
