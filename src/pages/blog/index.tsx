@@ -108,12 +108,12 @@ export function BlogListing({
       )}
       isBlogIndex={!heading && !breadcrumbs}
       breadcrumbs={
-        breadcrumbs || [{ href: "/", label: "divjot" }, { label: "blog" }]
+        breadcrumbs || [{ href: "/", label: "bogas04" }, { label: "blog" }]
       }
-      title="divjot's blog"
+      title="bogas04's blog"
     >
       <SeoTags
-        title="blog | divjot"
+        title="blog | bogas04"
         description="My thoughts on work, life and world."
         imageUrl=""
         pageUrl={BLOG_URL}

@@ -4,6 +4,10 @@ The site is intentionally not one visual system applied everywhere. Each public
 surface can evoke a different remembered web experience while remaining usable
 and accessible.
 
+Use bogas04 for the public site identity, including breadcrumbs, page titles
+and feed attribution. The homepage hero introduces divjot (dj) and bogas04
+together. Preserve names in authored content and external account URLs.
+
 Current directions:
 
 - The 404 page centres the map illustration, heading and way home as one group. Blend the illustration into the page in dark mode.

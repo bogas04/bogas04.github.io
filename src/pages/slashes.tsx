@@ -204,7 +204,7 @@ export default function SlashesPage() {
   };
 
   return <main className={`min-h-screen bg-[#cbd4e0] font-[Lucida_Grande,Lucida_Sans_Unicode,Arial,sans-serif] text-[#222] relative isolate sm:bg-[radial-gradient(ellipse_at_68%_40%,#fff,#ffb8e8_5%,#ee68bc99_17%,transparent_45%),linear-gradient(145deg,#080b28,#312079_34%,#89379a_52%,#261963_68%,#060e2a)] sm:transition-[padding] sm:duration-500 motion-reduce:transition-none ${maximized && !minimized ? "sm:p-2" : "sm:px-6 sm:pt-[10vh] sm:pb-36"}`}>
-    <SeoTags title="Slashes | divjot" description="A directory of the pages on divjot’s little corner of the web." pageUrl="https://bogas04.fyi/slashes/" />
+    <SeoTags title="Slashes | bogas04" description="A directory of the pages on bogas04’s little corner of the web." pageUrl="https://bogas04.fyi/slashes/" />
     <MobileDirectory />
     <svg aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden size-full sm:block">
       <defs><pattern id="stars" width="391" height="307" patternUnits="userSpaceOnUse">

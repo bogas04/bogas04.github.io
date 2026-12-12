@@ -81,7 +81,7 @@ interface IBlogRouteProps {
 }
 
 function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
-  const postTitle = `${post.title} | blog | divjot`;
+  const postTitle = `${post.title} | blog | bogas04`;
   const postUrl = `${WEBSITE_URL}${getBlogPostPath(post)}`;
   const postImage = `${WEBSITE_URL}${post.image || BLOG_PLACEHOLDER_IMAGE}`;
   const keywords = ((post.keywords || []) as string[]).join(", ");
@@ -166,7 +166,7 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
       transitionSlug={post.slug}
       showComments
       breadcrumbs={[
-        { href: "/", label: "divjot" },
+        { href: "/", label: "bogas04" },
         { href: "/blog", label: "blog" },
         ...(dateParts
           ? [
@@ -333,7 +333,7 @@ function BlogRoute({ post, posts, year, legacyDestination, tagCounts, botanicalI
       heading={`Posts from ${year}`}
       posts={posts || []}
       breadcrumbs={[
-        { href: "/", label: "divjot" },
+        { href: "/", label: "bogas04" },
         { href: "/blog", label: "blog" },
         { label: year || "" },
       ]}

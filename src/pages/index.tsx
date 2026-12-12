@@ -54,7 +54,7 @@ function HomePage({tiles}: StartTiles) {
   return (
     <>
       <SeoTags
-        title={settings.name}
+        title="bogas04"
         description={settings.seoDescription}
         imageUrl={settings.profileImage}
         pageUrl="https://bogas04.fyi/"
@@ -814,10 +814,7 @@ function Social({tiles}:StartTiles) {
     <Section className={`${sectionEdge} lowercase before:bg-[#2e7d32] before:[clip-path:polygon(0_0,100%_0,100%_80%,0_10%)]`} color="blue" style={{ zIndex: 13 }} id="social">
       <h2>{settings.socialHeading}</h2>
       <div className="mx-auto grid max-w-[1160px] items-center gap-12 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24 lg:py-24">
-        <div className="lg:order-2">
-          <h3 className="mb-2 font-display text-[clamp(3rem,5vw,5.5rem)] leading-tight tracking-[-.05em]">divjot singh</h3>
-          <p className="text-xl font-light text-white/80">@bogas04</p>
-        </div>
+        <h3 className="m-0 font-display text-[clamp(3rem,5vw,5.5rem)] leading-tight tracking-[-.05em] lg:order-2">@bogas04</h3>
         <nav aria-label="Social links" className="grid grid-cols-2 gap-2 font-body text-lg leading-tight sm:text-2xl">
           <Link href="/now/" className="col-span-2 flex min-h-28 items-center gap-5 bg-[#24358b] p-4 no-underline hover:bg-[#182970]">
             <img src={settings.profileImage} loading="lazy" alt="" className="size-20 object-cover sm:size-24"/>

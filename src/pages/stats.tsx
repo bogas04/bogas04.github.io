@@ -6,7 +6,7 @@ export default function StatsRedirect() {
   return (
     <>
       <Head>
-        <title>Stats | divjot</title>
+        <title>Stats | bogas04</title>
         <meta name="robots" content="noindex" />
         <meta httpEquiv="refresh" content={`0;url=${STATS_URL}`} />
       </Head>

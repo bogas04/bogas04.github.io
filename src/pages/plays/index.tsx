@@ -128,19 +128,19 @@ export default function Plays() {
 
   return (
     <>
-      <SeoTags title="plays | divjot" description="Games, adventures, and what divjot is playing." pageUrl="https://bogas04.fyi/plays/" />
+      <SeoTags title="plays | bogas04" description="Games, adventures, and what bogas04 is playing." pageUrl="https://bogas04.fyi/plays/" />
       {showSplash && <div aria-hidden="true" className="plays-splash pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#107c10] text-white">
         <img src="/profile.png" alt="" style={{ viewTransitionName: "plays-profile" }} className="h-24 w-24 rounded-full border-4 border-white object-cover" />
-        <span style={{ viewTransitionName: "plays-profile-label" }} className="mt-5 font-[Arial,Helvetica,sans-serif] text-xl font-bold">divjot</span>
+        <span style={{ viewTransitionName: "plays-profile-label" }} className="mt-5 font-[Arial,Helvetica,sans-serif] text-xl font-bold">bogas04</span>
         <span style={{ viewTransitionName: "plays-route-label" }} className="mt-2 font-[Arial,Helvetica,sans-serif] text-sm font-bold uppercase tracking-[0.3em]">plays</span>
       </div>}
       <main className="relative min-h-screen overflow-hidden bg-[#111b1e] font-[Arial,Helvetica,sans-serif] text-white">
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(0deg,#060b0f 1%,#060b0fb0 32%,transparent 73%,#0006),linear-gradient(90deg,#0005,transparent 70%),url("/img/screenshots/${tiles[activeTile].art}.jpg")` }} />
         <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 pb-10 pt-6 sm:px-10 lg:px-16">
           <header className="flex items-center justify-between gap-4 text-sm sm:text-base">
-            <Link data-gamepad href="/" aria-label="divjot, home" className="flex items-center gap-3 text-white no-underline outline-offset-4 focus:outline-2 focus:outline-[#85d8ff]">
+            <Link data-gamepad href="/" aria-label="bogas04, home" className="flex items-center gap-3 text-white no-underline outline-offset-4 focus:outline-2 focus:outline-[#85d8ff]">
               <img src="/profile.png" alt="" style={{ viewTransitionName: showSplash ? "none" : "plays-profile" }} className="h-14 w-14 rounded-full object-cover" />
-              <span><span style={{ viewTransitionName: showSplash ? "none" : "plays-profile-label" }} className="block font-bold">divjot</span><span style={{ viewTransitionName: showSplash ? "none" : "plays-route-label" }} className="block text-xs font-normal text-white/80">/plays</span></span>
+              <span><span style={{ viewTransitionName: showSplash ? "none" : "plays-profile-label" }} className="block font-bold">bogas04</span><span style={{ viewTransitionName: showSplash ? "none" : "plays-route-label" }} className="block text-xs font-normal text-white/80">/plays</span></span>
             </Link>
             <nav aria-label="Dashboard shortcuts" className="hidden gap-7 rounded-full bg-black/65 px-7 py-3 sm:flex">
               {tiles.map((tile,i)=><button key={tile.href} aria-label={`Focus ${tile.title}`} className={i===activeTile?"text-lime-300":""} onClick={()=>document.querySelectorAll<HTMLElement>("[data-tile]")[i]?.focus()}><TileIcon path={tile.icon}/></button>)}

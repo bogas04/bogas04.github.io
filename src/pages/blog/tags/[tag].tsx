@@ -107,7 +107,7 @@ function TagArchive({ tag, tagName, posts, redirectTo }: TagArchiveProps) {
       }
       posts={posts || []}
       breadcrumbs={[
-        { href: "/", label: "divjot" },
+        { href: "/", label: "bogas04" },
         { href: "/blog", label: "blog" },
         { href: "/blog/tags", label: "tags" },
         { label: displayName },

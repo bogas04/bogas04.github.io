@@ -32,7 +32,7 @@ test("homepage presents the essential profile content and navigation", async ({
 }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle(/divjot/i);
+  await expect(page).toHaveTitle("bogas04");
   await expect(
     page.getByRole("img", { name: "Portrait of divjot" }),
   ).toBeVisible();
@@ -257,7 +257,7 @@ test("home shows both notebooks and every talk without switching views", async (
   await expect(page.locator("#talks article:visible")).toHaveCount(7);
   await expect(page.locator("#social a[href='/now/']")).toBeVisible();
   const social = page.locator("#social");
-  await expect(social.getByText("@bogas04")).toBeVisible();
+  await expect(social.getByRole("heading", { name: "@bogas04" })).toBeVisible();
   await expect(social).not.toContainText("https://bogas04.fyi/");
   await expect(social.getByRole("button")).toHaveCount(0);
   expect(await social.innerText()).not.toMatch(/[A-Z]/);

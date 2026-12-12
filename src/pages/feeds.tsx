@@ -100,12 +100,12 @@ export default function FeedsPage({ previews }: { previews: FeedPreviews }) {
     <Gadget title="Game screenshots" actions={<><FeedButton href="/screenshots.xml" label="Game screenshots" format="RSS" /><FeedButton href="/screenshots.atom" label="Game screenshots" format="Atom" /></>}><RecentImages items={previews.screenshots} showAlbum /></Gadget>
   ];
   return <main className="min-h-screen bg-[#e8f0f8] font-[Arial,Helvetica,sans-serif] text-[#222]">
-    <SeoTags title="Feeds | divjot" description="Follow Divjot's blog, scrapbook, and images in your feed reader." pageUrl="https://bogas04.fyi/feeds/" />
+    <SeoTags title="Feeds | bogas04" description="Follow bogas04's blog, scrapbook, and images in your feed reader." pageUrl="https://bogas04.fyi/feeds/" />
     <header className="relative bg-[#d4e8f7] bg-cover bg-center" style={{ backgroundImage: `url("/img/travel/${album==="south-korea"?"sk":album}/${image}.jpg")` }}>
       <div className="mx-auto max-w-[1380px] px-4 pb-5 pt-4 sm:px-8 sm:pb-8">
         <nav aria-label="Site navigation" className="ml-auto flex w-fit flex-wrap justify-end gap-4 rounded-sm bg-white/90 px-3 py-2 text-xs font-bold text-[#174e95] shadow-sm"><Link href="/">home</Link><Link href="/blog/">blog</Link><Link href="/now/">now</Link><button onClick={()=>save(order,(theme+1)%themes.length)}>Change theme ▾</button></nav>
         <div className="mx-auto my-6 max-w-2xl pb-5">
-          <h1 className="mb-5 text-center font-[Trebuchet_MS,Arial,sans-serif] text-6xl font-bold tracking-[-.065em] text-[#164686] [text-shadow:0_1px_0_white,0_0_18px_white,0_0_30px_white] sm:text-8xl"><span className="font-[Georgia,serif] font-normal italic text-[#27689a]">i</span>Divjot</h1>
+          <h1 className="mb-5 text-center font-[Trebuchet_MS,Arial,sans-serif] text-6xl font-bold tracking-[-.065em] text-[#164686] [text-shadow:0_1px_0_white,0_0_18px_white,0_0_30px_white] sm:text-8xl"><span className="font-[Georgia,serif] font-normal italic text-[#27689a]">i</span>bogas04</h1>
           <form action="https://cse.google.com/cse" method="get" role="search" className="flex gap-2">
             <label htmlFor="site-search" className="sr-only">Search bogas04.fyi</label>
             <input type="hidden" name="cx" value="37d681496c04744d9" />

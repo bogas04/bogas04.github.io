@@ -84,7 +84,7 @@ test("splash appears once per local day and does not replay on return", async ({
   const splash = page.locator(".plays-splash");
   await expect(splash).toBeVisible();
   await expect(splash).toHaveCount(0);
-  await page.getByRole("link", { name: "divjot, home" }).click();
+  await page.getByRole("link", { name: "bogas04, home" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: "divjot", level: 1 })).toBeVisible();
   await page.goBack();

@@ -21,4 +21,4 @@ addresses and item links stable and update this page when adding another feed.
 
 ## Gadget controls
 
-Drag a gadget onto another or use Alt and an up or down arrow on its heading. Click the heading to fold it. Order and gallery wallpaper are saved in local storage when available. Reset layout restores the defaults. Keep the iDivjot wordmark in blue with an italic initial.
+Drag a gadget onto another or use Alt and an up or down arrow on its heading. Click the heading to fold it. Order and gallery wallpaper are saved in local storage when available. Reset layout restores the defaults. Keep the ibogas04 wordmark in blue with an italic initial.
