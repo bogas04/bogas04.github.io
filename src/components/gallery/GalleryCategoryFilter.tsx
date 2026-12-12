@@ -307,7 +307,7 @@ function MobileGallerySidebar({
     <nav
       ref={navRef}
       aria-label="Gallery views and albums"
-      className="sticky top-0 z-30 -mx-4 mb-4 flex gap-6 overflow-x-auto bg-[#080808] px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="sticky top-0 z-30 -mx-4 mb-4 flex gap-6 overflow-x-auto bg-(--gallery-bg) px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <button
         type="button"

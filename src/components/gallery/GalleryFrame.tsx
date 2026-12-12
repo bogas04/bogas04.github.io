@@ -28,7 +28,7 @@ export default function GalleryFrame({
   }, []);
 
   return (
-    <div data-gallery-frame className="min-h-screen bg-[#080808] font-[Segoe_UI,Helvetica_Neue,Arial,sans-serif] text-white selection:bg-[#1ba1e2] selection:text-white [@media(pointer:coarse)]:[touch-action:pan-x_pan-y]">
+    <div data-gallery-frame className="min-h-screen [--gallery-bg:#080808] bg-(--gallery-bg) font-[Segoe_UI,Helvetica_Neue,Arial,sans-serif] text-white selection:bg-[#1ba1e2] selection:text-white [@media(pointer:coarse)]:[touch-action:pan-x_pan-y]">
       <header className="mx-auto max-w-[1600px] px-4 py-5 sm:px-8 sm:py-7">
         <div className="flex items-center gap-3 text-xl font-light lowercase tracking-[-0.025em] sm:text-2xl">
           <Link href="/" className="text-white/55 no-underline transition hover:text-white">bogas04</Link>
