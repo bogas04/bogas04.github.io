@@ -76,21 +76,21 @@ function Hero({tiles}: StartTiles) {
   const links = heroLinks;
 
   return (
-    <section className="relative bg-[#6934c6] px-[5%] pb-20 pt-10 text-white lg:flex lg:min-h-[94svh] lg:items-center lg:py-20">
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-8 lg:grid-cols-[.79fr_1fr] lg:gap-[5%]">
+    <section className="relative bg-[#6934c6] px-[5%] pb-20 pt-16 text-white sm:pt-10 lg:flex lg:min-h-[94svh] lg:items-center lg:py-20">
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-11 sm:gap-8 lg:grid-cols-[.79fr_1fr] lg:gap-[5%]">
         <div>
           <div className="flex items-center gap-5 lg:block">
             <img src={settings.profileImage} alt={`Portrait of ${settings.name}`} className="ml-2 size-20 -rotate-6 object-cover shadow-[7px_7px_#d8baff] lg:size-36" />
             <h1 className="m-0 font-display text-[clamp(4rem,15vw,8rem)] leading-tight tracking-[-.07em] lg:text-[clamp(7rem,12vw,12rem)]">{settings.name}</h1>
           </div>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed lg:mt-1 lg:text-[clamp(1.15rem,1.65vw,1.55rem)]">{settings.intro}</p>
+          <p className="mt-8 max-w-2xl text-base leading-[1.75] sm:mt-6 sm:text-lg sm:leading-relaxed lg:mt-1 lg:text-[clamp(1.15rem,1.65vw,1.55rem)]">{settings.intro}</p>
         </div>
-      <nav aria-label="Find me online" className="grid w-full grid-cols-2 gap-2.5">
+      <nav aria-label="Find me online" className="grid w-full grid-cols-2 gap-3.5 sm:gap-2.5">
         {(() => {
           const renderLink = ({ label, subtitle, href, icon }: (typeof links)[number], compact = false) => {
           const external = /^(?:https?:)?\/\//.test(href);
           const glyph = (
-            <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${compact ? "h-8 w-8 sm:h-12 sm:w-12" : "h-10 w-10 sm:h-12 sm:w-12"}`}>
+            <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${compact ? "size-6 sm:size-12" : "size-8 sm:size-12"}`}>
               {icon === "images" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><rect x="3" y="3" width="18" height="18" rx="1" /><circle cx="16.5" cy="8" r="1.5" fill="currentColor" stroke="none" /><path d="m4 18 5-5 4 4 2-2 5 5" /></svg>}
               {icon === "plays" && <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="M13 9h22c4.5 0 7.2 2.7 8.4 7.3l2.5 9.5c1.1 4.3-3.1 6.8-6.2 4.3l-5.8-4.6H14.1l-5.8 4.6c-3.1 2.5-7.3 0-6.2-4.3l2.5-9.5C5.8 11.7 8.5 9 13 9Z" /><path d="M13 14v7M9.5 17.5h7" /><g fill="currentColor" stroke="none"><circle cx="34" cy="13.5" r="1.35" /><circle cx="30" cy="17.5" r="1.35" /><circle cx="38" cy="17.5" r="1.35" /><circle cx="34" cy="21.5" r="1.35" /></g></svg>}
               {icon === "now" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 3" strokeLinecap="square" /></svg>}
@@ -106,8 +106,10 @@ function Hero({tiles}: StartTiles) {
           const common = "group min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
           const social = icon === "github" || icon === "linkedin";
           const photo = tiles[icon]?.photo;
-          const style = photo ? {backgroundImage: `linear-gradient(#210c4836,#260a5177 40%,#1f0946ed),url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`} : undefined;
-          const className = `${common} flex justify-between gap-2 overflow-hidden bg-cover bg-center text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#381875] p-4 [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
+          const style = photo ? {
+            "--tile-photo": `linear-gradient(#210c4836,#260a5177 40%,#1f0946ed),url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`,
+          } as React.CSSProperties : undefined;
+          const className = `${common} flex justify-between gap-2 overflow-hidden bg-cover bg-center text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#49228f] p-4 sm:bg-[#381875] sm:[background-image:var(--tile-photo)] [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
           const content = <>{words}<span className="opacity-80 transition-transform group-hover:rotate-[-8deg] motion-reduce:transform-none">{glyph}</span></>;
           return external ? (
             <a key={href} href={href} style={style} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
@@ -120,7 +122,7 @@ function Hero({tiles}: StartTiles) {
           const extraLinks = links.filter((link) => extraIcons.has(link.icon));
           return <>
             {links.filter((link) => link.icon !== "linkedin" && link.icon !== "github" && !extraIcons.has(link.icon)).map((link) => renderLink(link))}
-            {extraLinks.length > 0 && <span style={{ gridColumn: "1 / -1" }} className="grid grid-cols-3 gap-2.5">{extraLinks.map((link) => renderLink(link, true))}</span>}
+            {extraLinks.length > 0 && <span style={{ gridColumn: "1 / -1" }} className="grid grid-cols-3 gap-3.5 sm:gap-2.5">{extraLinks.map((link) => renderLink(link, true))}</span>}
             <span className="contents">
               {socialLinks.map((link) => renderLink(link))}
             </span>

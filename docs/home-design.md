@@ -41,7 +41,8 @@ and Blog share a row, Images and Plays share the next row, Random, Feeds and
 Slashes share a compact three-tile row, and LinkedIn and GitHub stay paired.
 The layout should also work when the number of links changes. Keep the
 navigation tiles in a consistent colour family rather than assigning each a
-new colour.
+new colour. On phones keep the portrait, give the intro more room and use solid
+purple tile backgrounds. Show tile photos from 640px upwards.
 
 ## Work
 
