@@ -1,0 +1,13 @@
+Task - App Startup Timeline (Before),Time Since Start,Duration
+Start,0,0
+Native Package Registration,0,330
+JS Bundle*,330,500
+CodePush Wrapper + Redux,830,391
+<AppBuilder />,1221,8
+<App />,1229,42
+<CodePush />,1271,7
+<LoadingBanner />,1278,225
+Configuration.init(),1278,428
+<ImagePerfTracker />,1706,3
+<NavigationContainer />,1709,181
+<InitialRoute /> state.loaded,1890,445

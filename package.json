@@ -37,6 +37,7 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "hast-util-sanitize": "3.0.2",
     "husky": "^9.1.7",
     "postcss": "^8.5.6",
     "prism-themes": "^1.6.0",

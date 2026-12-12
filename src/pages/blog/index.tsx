@@ -121,8 +121,7 @@ export function BlogListing({
           <Link href="/feeds/">all feeds</Link> for more ways to follow along.
         </p>
         <p className="blog-inspiration blog-list-description max-w-2xl leading-relaxed">
-          <Link href="/slashes">Each page</Link> on my website is inspired by something. My blog pages are
-          inspired by the Victorian era, Jane Austen and Marianne North.
+          My blog page design is inspired by Mariane North and Victorian era.
         </p>
         </div>
       )}

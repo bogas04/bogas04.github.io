@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { toMarkdown, linkBlogImages } from "../../src/utils/index.ts";
 import { formatBlogPhotoCarousels } from "../../src/utils/blogPhotoCarousel.ts";
+import { parseFragment } from "parse5";
 
 const render = (markdown) => formatBlogPhotoCarousels(linkBlogImages(toMarkdown(markdown)));
 
@@ -24,4 +25,24 @@ test("consecutive lines group, but images separated by text do not", () => {
   assert.match(render("![one](/one.jpg)\n![two](/two.jpg)"), /blog-photo-carousel/);
   assert.doesNotMatch(render("![one](/one.jpg)\n\nSome text\n\n![two](/two.jpg)"), /blog-photo-carousel/);
   assert.doesNotMatch(render("![one](/one.jpg)\nSome text\n![two](/two.jpg)"), /blog-photo-carousel/);
+});
+
+test("keeps captions outside image links when alt text contains angle brackets", () => {
+  const html = render("![Context -> Redux <UI />](/one.jpg)\n\n*Caption -> details*");
+  const fragment = parseFragment(html);
+  const [imageParagraph, captionParagraph] = fragment.childNodes.filter((node) => node.tagName);
+  const link = imageParagraph.childNodes[0];
+  assert.equal(link.tagName, "a");
+  assert.equal(link.childNodes[0].tagName, "img");
+  assert.equal(link.childNodes[0].attrs.find((attr) => attr.name === "alt").value, "Context -> Redux <UI />");
+  assert.equal(captionParagraph.tagName, "p");
+  assert.equal(captionParagraph.childNodes[0].tagName, "em");
+});
+
+test("groups images whose alt text contains angle brackets", () => {
+  const html = render("![Context -> Redux](/one.jpg)\n\n![<UI />](/two.jpg)");
+  assert.match(html, /class="blog-photo-carousel"/);
+  assert.match(html, /<figcaption>Context -&gt; Redux<\/figcaption>|<figcaption>Context -> Redux<\/figcaption>/);
+  assert.match(html, /<figcaption>&lt;UI \/&gt;<\/figcaption>/);
+  assert.equal((html.match(/class="blog-photo-carousel-slide"/g) || []).length, 2);
 });

@@ -64,6 +64,65 @@ test("blog listing, tag archive, post, and in-post image render", async ({ page 
   await expect(articleImage.locator("xpath=.."), "Blog images should link to their source file.").toHaveClass(/blog-image-link/);
 });
 
+test("syntax highlighting follows the system color scheme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/blog/2025/07/how-we-fixed-a-2-second-react-native-stutter-at-udaan");
+  const block = page.locator(".blog-content pre[class*='language-']").first();
+  const keyword = block.locator(".token.keyword").first();
+  const inlineCode = page.locator(".blog-content p code").first();
+  await expect(block).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(block).toHaveCSS("border-radius", "12px");
+  await expect(keyword).toHaveCSS("color", "rgb(207, 34, 46)");
+  await expect(inlineCode).toHaveCSS("background-color", "rgb(240, 240, 240)");
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(block).toHaveCSS("background-color", "rgb(22, 27, 34)");
+  await expect(block).toHaveCSS("border-radius", "12px");
+  await expect(keyword).toHaveCSS("color", "rgb(255, 123, 114)");
+  await expect(inlineCode).toHaveCSS("background-color", "rgb(53, 48, 61)");
+  await expect(inlineCode).toHaveCSS("color", "rgb(230, 237, 243)");
+});
+
+test("links in prose after a quotation remain inline", async ({ page }) => {
+  await page.goto("/blog/2023/08/what-startup-performance-at-udaan-taught-me");
+  const paragraph = page.locator(".blog-content blockquote + p").filter({ hasText: "fine-grain reactivity" });
+  const links = paragraph.locator("a");
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    await expect(link).toHaveCSS("display", "inline");
+    expect(await link.evaluate((element) => getComputedStyle(element, "::before").content)).not.toContain("—");
+  }
+});
+
+test("section rail is available on desktop and hidden on mobile", async ({ page }) => {
+  await page.goto("/blog/2023/08/what-startup-performance-at-udaan-taught-me");
+  const rail = page.getByRole("navigation", { name: "Jump to article sections", includeHidden: true });
+  if (page.viewportSize()!.width >= 1024) {
+    await expect(rail).toBeVisible();
+    const backgroundLink = rail.getByRole("link", { name: "Background" });
+    const marker = backgroundLink.locator('span[aria-hidden="true"]').first();
+    await expect(marker).toHaveCSS("opacity", "0.6");
+    await backgroundLink.hover();
+    await expect(marker).toHaveCSS("opacity", "1");
+    await backgroundLink.click();
+    await expect(page).toHaveURL(/#background$/);
+    await expect(page.locator("#background")).toBeInViewport();
+    await expect(page.locator("#background")).toHaveCSS("scroll-margin-block-start", "64px");
+  } else {
+    await expect(rail).toBeHidden();
+  }
+});
+
+test("section rail covers posts without a contents list or headings", async ({ page }) => {
+  await page.goto("/blog/2025/07/how-we-fixed-a-2-second-react-native-stutter-at-udaan");
+  const rail = page.getByRole("navigation", { name: "Jump to article sections", includeHidden: true });
+  await expect(rail.locator('a[href="#tldr"]')).toHaveCount(1);
+  await page.goto("/blog/2026/12/layoffs-and-last-working-days");
+  await expect(rail.locator("a")).toHaveCount(2);
+  await expect(rail.locator('a[href="#blog-article-start"]')).toHaveCount(1);
+  await expect(rail.locator('a[href="#comments"]')).toHaveCount(1);
+});
+
 test("adjacent blog photos form a viewport-wide, scrollable carousel", async ({ page }) => {
   await page.goto("/blog/2016/11/living-in-suwon-korea");
   const carousel = page.getByRole("region", { name: "Post photos, scroll horizontally" }).first();

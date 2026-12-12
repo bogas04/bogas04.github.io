@@ -1,4 +1,6 @@
 import fs from "fs";
+// @ts-ignore parse5 6 does not include TypeScript declarations.
+import parse5 from "parse5";
 
 import {
   toMarkdown,
@@ -9,6 +11,7 @@ import type { IBlogPostMeta } from "./index.ts";
 
 import path from "path";
 import { getBlogTagSlug } from "./blogTag.ts";
+import { getReadingTimeMinutes } from "./blogReadingTime.ts";
 
 export const NOW_TAG = "now";
 
@@ -18,6 +21,7 @@ export interface IBlogPost extends IBlogPostMeta {
   isDraft?: boolean;
   fileName: string;
   readingTimeMinutes: number;
+  tableOfContents: { href: string; label: string; depth: number }[];
 }
 
 export interface IBlogPostSummary extends IBlogPostMeta {
@@ -118,9 +122,43 @@ export function getBlogPost(fileName: string): IBlogPost | undefined {
 
   const { body, ...summary } = source;
   const html = linkBlogImages(toMarkdown(body));
-  const post = { ...summary, html };
+  const post = { ...summary, html, tableOfContents: getTableOfContents(html) };
   renderedPosts.set(fileName, post);
   return post;
+}
+
+function getTableOfContents(html: string): IBlogPost["tableOfContents"] {
+  const fragment = parse5.parseFragment(html) as any;
+  const blocks = fragment.childNodes as any[];
+  const contentsIndex = blocks.findIndex((node) =>
+    /^h[1-6]$/.test(node.tagName || "") &&
+    node.attrs?.some((attr: any) => attr.name === "id" && attr.value === "contents")
+  );
+  const list = blocks.slice(contentsIndex + 1).find((node) => node.tagName);
+  const entries: IBlogPost["tableOfContents"] = [];
+  const text = (node: any): string => {
+    if (node.attrs?.some((attr: any) => attr.name === "class" && /\bheading-permalink-(icon|standalone)\b/.test(attr.value))) return "";
+    return node.value ?? (node.childNodes ?? []).map(text).join("");
+  };
+  const visit = (node: any, depth: number) => {
+    if (node.tagName === "a") {
+      const href = node.attrs?.find((attr: any) => attr.name === "href")?.value;
+      if (href?.startsWith("#")) entries.push({ href, label: text(node), depth });
+    }
+    for (const child of node.childNodes ?? []) visit(child, depth + (child.tagName === "ul" ? 1 : 0));
+  };
+  if (contentsIndex >= 0 && list?.tagName === "ul") {
+    visit(list, 0);
+  } else {
+    const headings = blocks.filter((node) => /^h[1-6]$/.test(node.tagName || "") && node.attrs?.some((attr: any) => attr.name === "id"));
+    const topLevel = Math.min(...headings.map((node) => Number(node.tagName[1])));
+    for (const node of headings) {
+      const id = node.attrs.find((attr: any) => attr.name === "id").value;
+      const label = text(node).trim();
+      if (label) entries.push({ href: `#${id}`, label, depth: Number(node.tagName[1]) - topLevel });
+    }
+  }
+  return entries;
 }
 
 export function getBlogPosts(includeDrafts = false): IBlogPost[] {
@@ -130,15 +168,6 @@ export function getBlogPosts(includeDrafts = false): IBlogPost[] {
 }
 
 const isDraft = (fileName: string) => /^draft /.test(fileName);
-
-function getReadingTimeMinutes(markdown: string): number {
-  const prose = markdown
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/`[^`]*`/g, "");
-  const wordCount = prose.match(/\b[\w'-]+\b/g)?.length || 0;
-
-  return Math.max(1, Math.ceil(wordCount / 200));
-}
 
 function getHeroImageFromMarkdown(markdown: string): string | null {
   const markdownImage = markdown.match(/!\[[^\]]*\]\(<?([^\s)>]+)[^)]*\)/);
