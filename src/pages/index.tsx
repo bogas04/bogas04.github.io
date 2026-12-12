@@ -23,21 +23,19 @@ import Section from "../layout/section";
 
 import { getNowPostSummaries, getBlogPostSummaries } from "../utils/blog";
 import { getGalleryManifest } from "../utils/gallery-server";
-import { getGalleryFeedImages } from "../utils/gallery";
+import { getHomeTileImages, getHomeTileUrl } from "../utils/gallery";
 
 type StartTiles = { tiles: Record<string, { photo?: string; caption?: string }> };
 
 export function getStaticProps(): { props: StartTiles } {
   const manifest = getGalleryManifest();
-  const latest = getGalleryFeedImages(manifest, false).find(({image}) => image.album === "now");
-  const travel = manifest.images.find(image => image.id === "sri-lanka-16");
-  const game = getGalleryFeedImages(manifest, true)[0]?.image;
+  const { now, images, plays } = getHomeTileImages(manifest);
   const latestTitle = getBlogPostSummaries()[0]?.title;
   return { props: { tiles: {
-    now: { photo: latest?.image.thumbUrl || "", caption: getNowPostSummaries()[0]?.title || "" },
+    now: { photo: getHomeTileUrl(now), caption: getNowPostSummaries()[0]?.title || "" },
     blog: { photo: "/design/blog-botanical.webp", caption: latestTitle ? `“${latestTitle}”` : "" },
-    images: { photo: travel?.thumbUrl || "", caption: travel?.albumTitle || "" },
-    plays: { photo: game?.thumbUrl || "" },
+    images: { photo: getHomeTileUrl(images), caption: images?.albumTitle || "" },
+    plays: { photo: getHomeTileUrl(plays) },
   } } };
 }
 
@@ -108,7 +106,7 @@ function Hero({tiles}: StartTiles) {
           const common = "group min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
           const social = icon === "github" || icon === "linkedin";
           const photo = tiles[icon]?.photo;
-          const style = photo ? {backgroundImage: `linear-gradient(#210c4836,#260a5177 40%,#1f0946ed),url("${photo}")`} : undefined;
+          const style = photo ? {backgroundImage: `linear-gradient(#210c4836,#260a5177 40%,#1f0946ed),url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`} : undefined;
           const className = `${common} flex justify-between gap-2 overflow-hidden bg-cover bg-center text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#381875] p-4 [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
           const content = <>{words}<span className="opacity-80 transition-transform group-hover:rotate-[-8deg] motion-reduce:transform-none">{glyph}</span></>;
           return external ? (

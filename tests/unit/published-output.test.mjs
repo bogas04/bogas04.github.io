@@ -51,3 +51,18 @@ test("published feed previews stay small and resolve to 240px WebP files", async
   }
   assert.ok(total <= 256 * 1024, `feed previews exceed the 256 KiB combined budget: ${total} bytes`);
 });
+
+test("home gallery tiles use small local WebP copies", async () => {
+  const html = await readFile(path.join(output, "index.html"), "utf8");
+  const urls = new Set(html.match(/\/feed-previews\/[^"<>]+?\.tile\.webp/g));
+  assert.equal(urls.size, 3);
+  let total = 0;
+  for (const url of urls) {
+    const file = path.join(output, decodeURIComponent(url));
+    const { format, width, height } = await sharp(file).metadata();
+    assert.equal(format, "webp");
+    assert.ok(Math.max(width, height) <= 720);
+    total += (await stat(file)).size;
+  }
+  assert.ok(total <= 256 * 1024, "home tile images exceed 256 KiB combined");
+});
