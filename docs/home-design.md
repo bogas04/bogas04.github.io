@@ -43,8 +43,9 @@ The layout should also work when the number of links changes. Keep the
 navigation tiles in a consistent colour family rather than assigning each a
 new colour. On phones keep the portrait, give the intro more room and use solid
 purple tile backgrounds. On hover-capable devices, fade photos in on hover or
-keyboard focus. On touchscreens, slide one photo at a time up behind the fixed
-label and icon. Reduced motion disables the automatic cycle and transitions.
+keyboard focus. On touchscreens, start after two seconds and repeat five beats
+at 2.5-second intervals. Reveal Now and Plays, Images alone, Plays and Blog,
+Now and Blog, then Blog alone. Keep labels and icons still. Reduced motion disables the automatic cycle and transitions.
 
 ## Work
 

@@ -26,18 +26,36 @@
   }
 }
 
-/* Four six-second slots. Only the photo moves, so titles stay readable. */
+/* Five 2.5s beats. Reset below the tile while invisible between reveals. */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .tile::before {
-    animation: reveal 24s cubic-bezier(.22, .75, .25, 1) 3s infinite;
+    animation: now 12.5s cubic-bezier(.22, .75, .25, 1) 2s infinite;
   }
-  .tile:nth-child(2)::before { animation-delay: 9s; }
-  .tile:nth-child(3)::before { animation-delay: 15s; }
-  .tile:nth-child(4)::before { animation-delay: 21s; }
+  .tile[data-tile="plays"]::before { animation-name: plays; }
+  .tile[data-tile="images"]::before { animation-name: images; }
+  .tile[data-tile="blog"]::before { animation-name: blog; }
 }
 
-@keyframes reveal {
-  0% { transform: translateY(100%); opacity: 1; }
-  2%, 12% { transform: translateY(0); opacity: 1; }
-  14%, 100% { transform: translateY(-100%); opacity: 0; }
+@keyframes now {
+  0%, 60%, 100% { transform: translateY(100%); opacity: 0; }
+  3%, 14%, 63%, 74% { transform: translateY(0); opacity: 1; }
+  17%, 77% { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes plays {
+  0%, 40%, 100% { transform: translateY(100%); opacity: 0; }
+  3%, 14%, 43%, 54% { transform: translateY(0); opacity: 1; }
+  17%, 57% { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes images {
+  0%, 20%, 100% { transform: translateY(100%); opacity: 0; }
+  23%, 34% { transform: translateY(0); opacity: 1; }
+  37% { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes blog {
+  0%, 40%, 60%, 80%, 100% { transform: translateY(100%); opacity: 0; }
+  43%, 54%, 63%, 74%, 83%, 94% { transform: translateY(0); opacity: 1; }
+  57%, 77%, 97% { transform: translateY(-100%); opacity: 0; }
 }

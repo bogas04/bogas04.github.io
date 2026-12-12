@@ -115,7 +115,7 @@ function Hero({tiles}: StartTiles) {
           return external ? (
             <a key={href} href={href} style={style} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
           ) : (
-            <Link key={href} href={href} aria-label={`${label} ${subtitle}`} style={style} className={className}>{content}</Link>
+            <Link key={href} href={href} data-tile={photo ? icon : undefined} aria-label={`${label} ${subtitle}`} style={style} className={className}>{content}</Link>
           );
           };
           const socialLinks = links.filter((link) => link.icon === "linkedin" || link.icon === "github");
