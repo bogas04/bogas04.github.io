@@ -32,6 +32,9 @@ not assume any of them apply.
 Record the selected inspiration, interaction constraints, and accessibility
 choices in a narrow route or feature document when the route is added.
 
-## Pictures hub
+## Pictures library
 
-The Pictures hub shows a horizontal roll of album previews, camera roll and screenshots. The latter two include their full published selections. Preserve mobile album query links. The hub replaces the old mobile library. On desktop keep the date and album browser underneath.
+Open directly on the year grid. Keep the desktop album sidebar and the mobile
+swipe navigation, including album query links and Back history. Use light,
+lowercase sans-serif type, clear active states and plain clickable year headings.
+Keep one library on each screen without a separate slideshow or preview strip.

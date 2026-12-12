@@ -79,8 +79,7 @@ test("now navigation returns from friends to scrapbook updates without scrolling
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("desktop photo library uses year-only date sections", async ({ page }, testInfo) => {
-  test.skip(isMobile(testInfo.project.name), "Mobile uses the Pictures hub.");
+test("photo library uses year-only date sections", async ({ page }) => {
   await page.goto("/images");
 
   const dateLabels = await page
