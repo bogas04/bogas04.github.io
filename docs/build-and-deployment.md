@@ -53,7 +53,9 @@ preservation step reaches main. Reapply the label to rebuild it.
 ## PR checks
 
 Every PR targeting main runs unit, exported-output and desktop/mobile Playwright
-tests without a preview label. The Actions summary compares production builds of
+tests without a preview label. Public tests use the static export. Admin, write
+and upload tests use the local Node development server.
+The Actions summary compares production builds of
 the PR base commit and proposed merge on the same runner. The top-level table
 shows the initial HTML and local JavaScript and CSS compressed separately with
 gzip. Shared chunks count once per page. The performance-reports artifact keeps

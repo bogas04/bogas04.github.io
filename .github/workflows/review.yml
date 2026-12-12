@@ -27,7 +27,11 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
-      - run: bun run test:e2e --retries=1
+      - run: bun run build
+      - name: Public site on the static export
+        run: TEST_EXPORT=1 bun run test:e2e --workers=2 --retries=1 --timeout=60000
+      - name: Local authoring tools on the development server
+        run: TEST_AUTHORING=1 bun run test:e2e --retries=1
 
   compare:
     name: Build, unit tests and performance
