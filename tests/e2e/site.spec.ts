@@ -259,11 +259,19 @@ test("home shows both notebooks and every talk without switching views", async (
   await expect(page.getByRole("button",{name:"Copy website URL"})).toBeVisible();
 });
 
+test("Finder opens the blue selection without first tabbing into the grid", async ({ page }, testInfo) => {
+  test.skip(isMobile(testInfo.project.name), "Desktop Finder only");
+  await page.goto("/slashes/");
+  await expect(page.getByRole("list", { name: "Folders" })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/now\/?$/);
+});
+
 test("Finder arrow keys select folders in the visible layout", async ({page}, testInfo) => {
   test.skip(isMobile(testInfo.project.name), "Desktop Finder only");
   await page.goto("/slashes/");
   const folders = page.getByRole("list",{name:"Folders"}).locator("a");
-  await folders.first().focus();
+  await expect(folders.first()).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(folders.nth(1)).toBeFocused();
   await page.keyboard.press("ArrowDown");
@@ -272,7 +280,7 @@ test("Finder arrow keys select folders in the visible layout", async ({page}, te
   await expect(page.getByRole("dialog",{name:"Quick Look"})).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button",{name:"List view"}).click();
-  await folders.nth(5).focus();
+
   await page.keyboard.press("ArrowUp");
   await expect(folders.nth(4)).toBeFocused();
 });

@@ -96,31 +96,52 @@ export default function SlashesPage() {
   const [preview,setPreview] = useState(false);
   const quick = useRef<HTMLDialogElement>(null);
   const current = pages[selected];
-  useEffect(()=>{
-    const toggle = (event: KeyboardEvent) => {
-      if(event.code!=="Space" || event.repeat || event.target instanceof HTMLButtonElement || event.target instanceof HTMLInputElement || !matchMedia("(min-width:640px)").matches) return;
-      if (document.querySelector("dialog[open]") && !quick.current?.open) return;
-      event.preventDefault();
-      if(quick.current?.open) quick.current.close();
-      else setPreview(true);
-    };
-    window.addEventListener("keydown",toggle);
-    return ()=>window.removeEventListener("keydown",toggle);
-  },[]);
   useEffect(()=>{if(preview) quick.current?.showModal()},[preview]);
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
   const [view, setView] = useState<"grid" | "list">("grid");
-  function navigateFolders(event: React.KeyboardEvent<HTMLUListElement>) {
-    if(event.altKey || event.ctrlKey || event.metaKey) return;
-    const list = event.currentTarget;
-    const columns = view==="list" ? 1 : getComputedStyle(list).gridTemplateColumns.split(" ").length;
-    const steps: Record<string,number> = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns,Home:-selected,End:pages.length-1-selected};
-    if(!(event.key in steps)) return;
-    event.preventDefault();
-    list.querySelectorAll<HTMLAnchorElement>("li a")[selected+steps[event.key]]?.focus();
-  }
+  const foldersRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (minimized || preview || confirmExit) return;
+
+    function navigateFolders(event: KeyboardEvent) {
+      const list = foldersRef.current;
+      if (!list || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!window.matchMedia("(min-width: 640px)").matches) return;
+
+      // The blue selection owns shortcuts until another control takes focus.
+      const target = event.target;
+      const inFolders = target instanceof Node && list.contains(target);
+      const fromViewSwitch = target instanceof Element && target.closest('[aria-label="Finder view"]');
+      if (target !== document.body && !inFolders && !(fromViewSwitch && event.key.startsWith("Arrow"))) return;
+
+      if (event.key === "Enter") {
+        if (inFolders) return; // Let the focused link handle Enter natively.
+        event.preventDefault();
+        if (!event.repeat) list.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.click();
+        return;
+      }
+      if (event.key === " ") {
+        event.preventDefault();
+        if (!event.repeat) setPreview(true);
+        return;
+      }
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const columns = view === "list" ? 1 : getComputedStyle(list).gridTemplateColumns.split(" ").length;
+      const steps: Record<string, number> = {
+        ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns,
+        Home: -selected, End: pages.length - 1 - selected,
+      };
+      list.querySelectorAll<HTMLAnchorElement>("li a")[selected + steps[event.key]]?.focus();
+    }
+
+    window.addEventListener("keydown", navigateFolders);
+    return () => window.removeEventListener("keydown", navigateFolders);
+  }, [selected, view, minimized, preview, confirmExit]);
+
   const restoreRef = useRef<HTMLButtonElement>(null);
   const minimizeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -231,12 +252,12 @@ export default function SlashesPage() {
         <section aria-labelledby="directory-heading" className="min-w-0 flex-1 bg-white px-3 py-4 sm:px-5 sm:py-5">
           <h2 id="directory-heading" className="sr-only">Pages on this site</h2>
           <p className="sr-only">This site is a little time capsule of software I remember. Each page keeps a piece of an interface that stayed with me. Here you can explore them all in one place.</p>
-          <ul aria-label="Folders" onKeyDown={navigateFolders} className={view === "grid" ? "m-0 grid list-none grid-cols-2 gap-x-2 gap-y-4 p-0 min-[480px]:grid-cols-3 lg:grid-cols-4" : "m-0 list-none border-y border-[#d8e0e7] p-0"}>{pages.map((page, index) => <li key={page.path} className={view === "list" && selected===index ? "min-w-0 bg-[#b7dbff]" : view === "list" && index % 2 ? "min-w-0 bg-[#f0f5fa]" : "min-w-0"}><Link href={page.path} aria-current={page.name === "slashes" ? "page" : undefined} tabIndex={selected===index?0:-1} onFocus={()=>setSelected(index)}
+          <ul aria-label="Folders" ref={foldersRef} className={view === "grid" ? "m-0 grid list-none grid-cols-2 gap-x-2 gap-y-4 p-0 min-[480px]:grid-cols-3 lg:grid-cols-4" : "m-0 list-none border-y border-[#d8e0e7] p-0"}>{pages.map((page, index) => <li key={page.path} className={view === "list" && selected===index ? "min-w-0 bg-[#b7dbff]" : view === "list" && index % 2 ? "min-w-0 bg-[#f0f5fa]" : "min-w-0"}><Link href={page.path} aria-current={page.name === "slashes" ? "page" : undefined} tabIndex={selected===index?0:-1} onFocus={()=>setSelected(index)}
           onDoubleClick={()=>{if(page.name!=="slashes") void router.push(page.path)}}
           onClick={page.name !== "slashes" ? event=>{
             if(event.detail && window.matchMedia("(pointer:fine)").matches && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
               event.preventDefault();
-              setSelected(index);
+              event.currentTarget.focus({ preventScroll: true });
             }
           } : (event) => {
             if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
