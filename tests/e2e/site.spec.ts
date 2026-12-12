@@ -256,7 +256,11 @@ test("home shows both notebooks and every talk without switching views", async (
   await expect(memories.last()).toContainText("Shalini");
   await expect(page.locator("#talks article:visible")).toHaveCount(7);
   await expect(page.locator("#social a[href='/now/']")).toBeVisible();
-  await expect(page.getByRole("button",{name:"Copy website URL"})).toBeVisible();
+  const social = page.locator("#social");
+  await expect(social.getByText("@bogas04")).toBeVisible();
+  await expect(social).not.toContainText("https://bogas04.fyi/");
+  await expect(social.getByRole("button")).toHaveCount(0);
+  expect(await social.innerText()).not.toMatch(/[A-Z]/);
 });
 
 test("Finder opens the blue selection without first tabbing into the grid", async ({ page }, testInfo) => {

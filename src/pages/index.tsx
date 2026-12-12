@@ -808,33 +808,15 @@ function TalkArtwork({talk}: {talk:(typeof talks)[number]}) {
 }
 
 function Social({tiles}:StartTiles) {
-  const [copied,setCopied] = useState(false);
-  const [failed,setFailed] = useState(false);
-  async function copySite() {
-    try {
-      await navigator.clipboard.writeText("https://bogas04.fyi/");
-      setFailed(false);
-      setCopied(true);
-      setTimeout(()=>setCopied(false),2000);
-    } catch {setFailed(true)}
-  }
   const profiles = heroLinks.filter(link=>["linkedin","github"].includes(link.icon));
   const links = [...socialLinks, ...profiles.map(link=>({url:link.href,title:link.label}))];
   return (
-    <Section className={`${sectionEdge} before:bg-[#2e7d32] before:[clip-path:polygon(0_0,100%_0,100%_80%,0_10%)]`} color="blue" style={{ zIndex: 13 }} id="social">
+    <Section className={`${sectionEdge} lowercase before:bg-[#2e7d32] before:[clip-path:polygon(0_0,100%_0,100%_80%,0_10%)]`} color="blue" style={{ zIndex: 13 }} id="social">
       <h2>{settings.socialHeading}</h2>
       <div className="mx-auto grid max-w-[1160px] items-center gap-12 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24 lg:py-24">
         <div className="lg:order-2">
           <h3 className="mb-2 font-display text-[clamp(3rem,5vw,5.5rem)] leading-tight tracking-[-.05em]">divjot singh</h3>
           <p className="text-xl font-light text-white/80">@bogas04</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="https://bogas04.fyi/" className="text-lg no-underline hover:underline">https://bogas04.fyi/</a>
-            <button onClick={copySite} aria-label="Copy website URL" title="Copy website URL" className="flex items-center gap-2 border border-white/70 px-3 py-2 text-sm font-bold hover:bg-white hover:text-[#283880]">
-              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
-              <span aria-live="polite">{copied?"Copied!":"Copy"}</span>
-            </button>
-          </div>
-          {failed && <p role="status" className="mt-2 text-sm">Select the URL above to copy it manually.</p>}
         </div>
         <nav aria-label="Social links" className="grid grid-cols-2 gap-2 font-body text-lg leading-tight sm:text-2xl">
           <Link href="/now/" className="col-span-2 flex min-h-28 items-center gap-5 bg-[#24358b] p-4 no-underline hover:bg-[#182970]">
