@@ -704,7 +704,7 @@ function Travel() {
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="m-0 font-display text-4xl tracking-tight">{destination.name}</h3>
-              <span className="-rotate-3 border-y border-dashed border-[#b11a4c] py-1 font-utility text-xs uppercase text-[#b11a4c]">{destination.description.split("\n")[0]}</span>
+              <span className="-rotate-3 border-y border-dashed border-[#b11a4c] py-1 font-utility text-xs uppercase text-[#b11a4c]">{travelYear(destination)}</span>
             </div>
             <ImageGallery
               destination={destination.name}
