@@ -1,0 +1,43 @@
+.tile {
+  position: relative;
+  isolation: isolate;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#210c4844, #260a5188 40%, #1f0946ed), var(--tile-photo) center / cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tile:hover::before,
+  .tile:focus-visible::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile::before {
+      transition: opacity 280ms ease-out;
+    }
+  }
+}
+
+/* Four six-second slots. Only the photo moves, so titles stay readable. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .tile::before {
+    animation: reveal 24s cubic-bezier(.22, .75, .25, 1) 3s infinite;
+  }
+  .tile:nth-child(2)::before { animation-delay: 9s; }
+  .tile:nth-child(3)::before { animation-delay: 15s; }
+  .tile:nth-child(4)::before { animation-delay: 21s; }
+}
+
+@keyframes reveal {
+  0% { transform: translateY(100%); opacity: 1; }
+  2%, 12% { transform: translateY(0); opacity: 1; }
+  14%, 100% { transform: translateY(-100%); opacity: 0; }
+}

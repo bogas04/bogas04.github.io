@@ -42,7 +42,9 @@ Slashes share a compact three-tile row, and LinkedIn and GitHub stay paired.
 The layout should also work when the number of links changes. Keep the
 navigation tiles in a consistent colour family rather than assigning each a
 new colour. On phones keep the portrait, give the intro more room and use solid
-purple tile backgrounds. Show tile photos from 640px upwards.
+purple tile backgrounds. On hover-capable devices, fade photos in on hover or
+keyboard focus. On touchscreens, slide one photo at a time up behind the fixed
+label and icon. Reduced motion disables the automatic cycle and transitions.
 
 ## Work
 

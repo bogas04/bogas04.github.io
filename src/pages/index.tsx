@@ -13,6 +13,7 @@ import React, {
 
 import SeoTags from "../components/SeoTags";
 import RichText from "../components/home/RichText";
+import styles from "../components/home/StartTile.module.css";
 import homeContent from "../data/home.json";
 import type { HomeContent } from "../utils/homeContent";
 
@@ -107,10 +108,10 @@ function Hero({tiles}: StartTiles) {
           const social = icon === "github" || icon === "linkedin";
           const photo = tiles[icon]?.photo;
           const style = photo ? {
-            "--tile-photo": `linear-gradient(#210c4836,#260a5177 40%,#1f0946ed),url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`,
+            "--tile-photo": `url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`,
           } as React.CSSProperties : undefined;
-          const className = `${common} flex justify-between gap-2 overflow-hidden bg-cover bg-center text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#49228f] p-4 sm:bg-[#381875] sm:[background-image:var(--tile-photo)] [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
-          const content = <>{words}<span className="opacity-80 transition-transform group-hover:rotate-[-8deg] motion-reduce:transform-none">{glyph}</span></>;
+          const className = `${common} ${photo ? styles.tile : ""} flex justify-between gap-2 overflow-hidden text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#49228f] p-4 sm:bg-[#381875] [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
+          const content = <>{words}<span className="opacity-80">{glyph}</span></>;
           return external ? (
             <a key={href} href={href} style={style} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
           ) : (
