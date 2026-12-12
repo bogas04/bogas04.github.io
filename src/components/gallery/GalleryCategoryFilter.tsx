@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import GalleryGrid from "./GalleryGrid";
@@ -280,13 +279,7 @@ function AllPhotosView({ manifest }: { manifest: GalleryBrowseManifest }) {
   );
 }
 
-function AlbumGrid({
-  manifest,
-  onAlbumSelect,
-}: {
-  manifest: GalleryBrowseManifest;
-  onAlbumSelect?: (album: GalleryAlbum) => void;
-}) {
+function AlbumGrid({manifest}: {manifest: GalleryBrowseManifest}) {
   return (
     <section aria-label="Albums">
       <div className="grid grid-cols-2 gap-x-3 gap-y-8">
@@ -312,10 +305,6 @@ function AlbumGrid({
             <Link
               key={album.id}
               href={getGalleryAlbumUrl(album.id)}
-              onClick={onAlbumSelect ? (event) => {
-                event.preventDefault();
-                onAlbumSelect(album);
-              } : undefined}
               className="group block min-w-0 text-white no-underline"
             >
               <img
@@ -336,187 +325,15 @@ function AlbumGrid({
   );
 }
 
-function MobileAlbumsView({ manifest, onAlbumSelect }: { manifest: GalleryBrowseManifest; onAlbumSelect: (album: GalleryAlbum) => void }) {
-  return <AlbumGrid manifest={manifest} onAlbumSelect={onAlbumSelect} />;
-}
-
-function DesktopAlbumsView({ manifest }: { manifest: GalleryBrowseManifest }) {
-  return <AlbumGrid manifest={manifest} />;
-}
-
-function MobileGallerySidebar({
-  albums,
-  activePaneIndex,
-  onPaneChange,
-}: {
-  albums: GalleryAlbum[];
-  activePaneIndex: number;
-  onPaneChange: (paneIndex: number) => void;
-}) {
-  const navRef = useRef<HTMLElement>(null);
-  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
-  const itemClass = (isActive: boolean) => `shrink-0 scroll-ml-8 text-5xl font-light lowercase leading-none tracking-[-0.06em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1ba1e2] ${isActive ? "text-white" : "text-white/45 hover:text-white"}`;
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const item = itemRefs.current[String(activePaneIndex)];
-    if (!nav || !item) return;
-
-    const navBounds = nav.getBoundingClientRect();
-    const itemBounds = item.getBoundingClientRect();
-    const leftScroll = nav.scrollLeft + itemBounds.left - navBounds.left - 32;
-    nav.scrollTo({ left: Math.max(0, leftScroll), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [activePaneIndex]);
-
-  return (
-    <nav
-      ref={navRef}
-      aria-label="Gallery views and albums"
-      className="sticky top-0 z-30 -mx-4 mb-8 flex gap-7 overflow-x-auto bg-[#1a1a1a] px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      <button
-        type="button"
-        ref={(element) => {
-          itemRefs.current["0"] = element;
-        }}
-        aria-current={activePaneIndex === 0 ? "page" : undefined}
-        onClick={() => onPaneChange(0)}
-        className={itemClass(activePaneIndex === 0)}
-      >
-        all
-      </button>
-      <button
-        type="button"
-        ref={(element) => {
-          itemRefs.current["1"] = element;
-        }}
-        aria-current={activePaneIndex === 1 ? "page" : undefined}
-        onClick={() => onPaneChange(1)}
-        className={itemClass(activePaneIndex === 1)}
-      >
-        albums
-      </button>
-      {albums.map((album, albumIndex) => (
-        <Link
-          key={album.id}
-          ref={(element) => {
-            itemRefs.current[String(albumIndex + 2)] = element;
-          }}
-          href={`/images/${album.id}/`}
-          onClick={(event) => {
-            event.preventDefault();
-            onPaneChange(albumIndex + 2);
-          }}
-          aria-current={activePaneIndex === albumIndex + 2 ? "page" : undefined}
-          className={`${itemClass(activePaneIndex === albumIndex + 2)} no-underline`}
-        >
-          {album.title}
-        </Link>
-      ))}
-      <span aria-hidden="true" className="block w-[100vw] shrink-0" />
-    </nav>
-  );
-}
-
-function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
-  const mobileManifest = useMemo(() => ({
-    ...manifest,
-    albums: manifest.albums.filter((album) => album.category !== "screenshots"),
-    images: manifest.images.filter((image) => !manifest.albums.some((album) => album.id === image.album && album.category === "screenshots")),
-  }), [manifest]);
-  // Folder covers are needed in the albums view, but screenshots stay out of the timeline.
-  const albumManifest = useMemo(() => ({ ...mobileManifest, images: manifest.images }), [mobileManifest, manifest.images]);
-  const router = useRouter();
-  const [activePaneIndex, setActivePaneIndex] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const leavingGalleryRef = useRef(false);
-  const paneCount = mobileManifest.albums.length + 2;
-
-  const pathForPane = (paneIndex: number) => {
-    const album = mobileManifest.albums[paneIndex - 2];
-    if (album) return `/images/?album=${encodeURIComponent(album.id)}`;
-    return paneIndex === 1 ? "/images/?view=albums" : "/images/";
-  };
-
-  const paneIndexForPath = () => {
-    const parameters = new URLSearchParams(router.asPath.split("?")[1] || "");
-    const albumIndex = mobileManifest.albums.findIndex((album) => album.id === parameters.get("album"));
-    if (albumIndex !== -1) return albumIndex + 2;
-    return parameters.get("view") === "albums" ? 1 : 0;
-  };
-
-  const scrollToPane = (paneIndex: number, behavior: ScrollBehavior) => {
-    trackRef.current?.scrollTo({
-      left: paneIndex * (trackRef.current.clientWidth || 0),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : behavior,
-    });
-  };
-
-  const selectPane = (paneIndex: number, behavior: ScrollBehavior = "smooth") => {
-    const nextPaneIndex = Math.max(0, Math.min(paneIndex, paneCount - 1));
-    setActivePaneIndex(nextPaneIndex);
-    const nextPath = pathForPane(nextPaneIndex);
-    if (router.asPath !== nextPath) void router.push(nextPath, undefined, { scroll: false });
-    scrollToPane(nextPaneIndex, behavior);
-  };
-
-  useEffect(() => {
-    const nextPaneIndex = paneIndexForPath();
-    setActivePaneIndex(nextPaneIndex);
-    const frame = requestAnimationFrame(() => scrollToPane(nextPaneIndex, "auto"));
-    return () => cancelAnimationFrame(frame);
-  }, [router.asPath]);
-
-  useEffect(() => {
-    const start = (url: string) => {
-      if (!/^\/images\/?(?:\?|#|$)/.test(url)) leavingGalleryRef.current = true;
-    };
-    const reset = () => { leavingGalleryRef.current = false; };
-    router.events.on("routeChangeStart", start);
-    router.events.on("routeChangeError", reset);
-    return () => {
-      router.events.off("routeChangeStart", start);
-      router.events.off("routeChangeError", reset);
-    };
-  }, [router.events]);
-
-  const handleTrackScroll = () => {
-    const track = trackRef.current;
-    if (leavingGalleryRef.current || !track || !track.clientWidth) return;
-    const nextPaneIndex = Math.max(0, Math.min(paneCount - 1, Math.round(track.scrollLeft / track.clientWidth)));
-    if (nextPaneIndex !== activePaneIndex) {
-      selectPane(nextPaneIndex);
-    }
-  };
-
-  return (
-    <div>
-      <MobileGallerySidebar albums={mobileManifest.albums} activePaneIndex={activePaneIndex} onPaneChange={selectPane} />
-      <div
-        ref={trackRef}
-        onScroll={handleTrackScroll}
-        className="-mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
-          <AllPhotosView manifest={mobileManifest} />
-        </div>
-        <div className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
-          <MobileAlbumsView manifest={albumManifest} onAlbumSelect={(album) => selectPane(mobileManifest.albums.indexOf(album) + 2)} />
-        </div>
-        {mobileManifest.albums.map((album) => (
-          <div key={album.id} className="min-w-0 flex-none basis-full snap-start [scroll-snap-stop:always] px-4">
-            <section aria-label={`${album.title} photos`}>
-              {album.summary ? <p className="mb-8 max-w-2xl text-lg font-light text-white/65">{album.summary}</p> : null}
-              <GalleryGrid images={mobileManifest.images.filter((image) => image.album === album.id)} />
-            </section>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function GalleryCategoryFilter({ manifest }: { manifest: GalleryBrowseManifest }) {
+  const [desktop,setDesktop] = useState(true);
+  useEffect(()=>{
+    const query = window.matchMedia("(min-width:1024px)");
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener("change",update);
+    return ()=>query.removeEventListener("change",update);
+  },[]);
   const [desktopView, setDesktopView] = useState<DesktopView>("all");
 
   useEffect(() => {
@@ -531,12 +348,13 @@ export default function GalleryCategoryFilter({ manifest }: { manifest: GalleryB
 
   const selectDesktopView = (nextView: DesktopView) => {
     setDesktopView(nextView);
-    const nextPath = nextView === "albums" ? "/images/?view=albums" : "/images/";
+    const nextPath = (process.env.NEXT_PUBLIC_PREVIEW_PATH || "") + (nextView === "albums" ? "/images/?view=albums" : "/images/");
     if (`${window.location.pathname}${window.location.search}` !== nextPath) {
       window.history.pushState({ galleryView: nextView }, "", nextPath);
     }
   };
 
+  if(!desktop) return null;
   return (
     <section aria-label="Photo library">
       <div className="hidden lg:block">
@@ -548,12 +366,10 @@ export default function GalleryCategoryFilter({ manifest }: { manifest: GalleryB
             onAllSelect={() => selectDesktopView("all")}
             onAlbumsSelect={() => selectDesktopView("albums")}
           />
-          {desktopView === "albums" ? <DesktopAlbumsView manifest={manifest} /> : <AllPhotosView manifest={manifest} />}
+          {desktopView === "albums" ? <AlbumGrid manifest={manifest} /> : <AllPhotosView manifest={manifest} />}
         </div>
       </div>
-      <div className="lg:hidden">
-        <MobileGallery manifest={manifest} />
-      </div>
+
     </section>
   );
 }

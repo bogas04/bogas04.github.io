@@ -1,0 +1,108 @@
+name: Pages preview
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled, unlabeled, closed]
+
+permissions:
+  contents: read
+
+env:
+  PR: ${{ github.event.number }}
+
+jobs:
+  label:
+    if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Make the opt-in label available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label list --repo "$GITHUB_REPOSITORY" --limit 1000 --json name --jq '.[].name' | grep -Fx preview ||
+            gh label create preview --repo "$GITHUB_REPOSITORY" --color 43786B --description "Publish a temporary GitHub Pages preview"
+
+  build:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.action != 'closed' &&
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+        env:
+          NEXT_PUBLIC_PREVIEW_PATH: /pr/${{ github.event.number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          retention-days: 1
+          path: |
+            out/
+            !out/CNAME
+            !out/_be-more-vulnerable.json
+            !out/sitemap.xml
+
+  publish:
+    needs: build
+    if: >-
+      always() && !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      (needs.build.result == 'success' ||
+       (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')) ||
+       (github.event.action == 'unlabeled' && github.event.label.name == 'preview'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v4
+        if: needs.build.result == 'success'
+        with:
+          name: preview
+          path: preview
+      - name: Update only this PR's folder
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          if jq -e '.state == "open" and .base.ref == "main" and any(.labels[]; .name == "preview")' <<<"$state" >/dev/null; then
+            [[ "$(jq -r .head.sha <<<"$state")" == "$HEAD_SHA" && -f ../preview/index.html ]] || exit 0
+            git rm -rq --ignore-unmatch "pr/$PR"
+            mkdir -p pr
+            mv ../preview "pr/$PR"
+            git add --force "pr/$PR"
+            echo "[Review preview](https://bogas04.fyi/pr/$PR/)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            git rm -rq --ignore-unmatch "pr/$PR"
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(du -sm --exclude=.git . | cut -f1)" -lt 950
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update preview for PR #$PR"
+          git push origin HEAD:gh-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

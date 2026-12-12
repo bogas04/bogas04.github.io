@@ -22,3 +22,7 @@ ordinary keyboard-accessible links.
 
 Update the directory as public destinations are added. Do not list local-only
 authoring tools, individual posts or photos, or draft and preview routes.
+
+## Finder keyboard and pointer controls
+
+Desktop folders use one Tab stop and arrow keys based on the visible column count. Enter opens a destination and Space opens Quick Look. A single click selects, double click opens and modified clicks retain link behaviour. Show descriptions for redirects and the directory to avoid recursive previews. Label the dock and group direct shortcuts in the sidebar. Preserve the mobile Settings view.

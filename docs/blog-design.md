@@ -69,3 +69,7 @@ and all five captions name and link to their original painting.
   those records identify the works as public domain, while noting that reuse of
   photographic reproductions can vary by jurisdiction. The exact provenance
   and reuse rights of the supplied reproductions remain unverified.
+
+## Journal layout
+
+All journal pages use the same centred masthead and reading controls. System appearance chooses the palette. The index lotus cycles through the credited plates. Keep the introduction short in visual height and pair each rounded 5:3 thumbnail with its title, including at larger reading sizes.

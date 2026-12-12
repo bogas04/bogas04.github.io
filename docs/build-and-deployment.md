@@ -28,3 +28,24 @@ preview budget is 64 KiB per image and 256 KiB combined; this applies to the
 Deployment runs these checks before publishing. The site build also fetches the
 GitHub profile image into `public/profile.png`, preserves the legacy favicon,
 and regenerates the 32-pixel favicon and 180-pixel Apple touch icon from it.
+
+## Reviewing a pull request
+
+Add the `preview` label to an owner-authored branch in this repository targeting
+`main`. The Pages preview workflow builds the proposed merge on a read-only
+runner. A separate job publishes the export at
+`https://bogas04.fyi/pr/<number>/` and links it in the job summary. New commits
+refresh the same URL. The preview shares the public site's origin, so only use
+it for trusted changes. Forks do not publish.
+
+Next uses `NEXT_PUBLIC_PREVIEW_PATH=/pr/<number>` at build time. Native links
+and media in article HTML and dialogs are scoped after hydration. Canonical
+URLs, absolute links and feeds keep their public identity. Preview pages opt
+out of indexing and analytics. The draft summary, sitemap and CNAME are excluded.
+
+Closing the PR or removing the label deletes its folder. Every production build
+also carries forward only open, labeled previews, including on the six-hour
+schedule. The preview job stops before pushing if the full site would reach
+950 MiB. Remove labels from older previews to free space. The first PR adding
+these workflows can lose its preview on the next production build until the
+preservation step reaches main. Reapply the label to rebuild it.

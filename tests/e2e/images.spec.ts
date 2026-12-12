@@ -23,8 +23,9 @@ test("mobile gallery keeps game captures in the screenshots folder", async ({ pa
   await expect(navigation.getByRole("link", { name: /a plague tale innocence/i })).toHaveCount(0);
   const track = page.locator('[aria-label="Gallery views and albums"] + div');
   await expect(track.locator(':scope > div').first().locator('a[href^="/images/screenshots/"]')).toHaveCount(0);
-  await navigation.getByRole("button", { name: "albums" }).click();
-  await track.getByRole("link", { name: "screenshots" }).click();
+  await expect(page.getByRole("region",{name:"Photo library"})).toHaveCount(0);
+  await navigation.getByRole("button", {name:"screenshots"}).click();
+  await track.getByRole("link", {name:/game captures/}).first().click();
   await expect(page).toHaveURL(/\/images\/screenshots\/?$/);
   await expect(page.getByRole("link", { name: /a plague tale innocence/i })).toBeVisible();
 });
@@ -101,15 +102,15 @@ test("mobile gallery album navigation keeps history and provides a back link", a
   await page.goto("/images/ireland/");
   await expect(page.getByRole("link", { name: "Go back" })).toHaveAttribute("href", "/images/");
   await page.goto("/images/?album=bali");
-  const galleryNavigation = page.getByRole("navigation", { name: "Gallery views and albums" });
-  await expect(galleryNavigation.getByRole("link", { name: "bali" })).toHaveAttribute("aria-current", "page");
-  const galleryTrack = page.locator('[aria-label="Gallery views and albums"] + div');
-  await expect.poll(() => galleryTrack.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-  await galleryTrack.locator(":scope > div").nth(2).locator('figure a[href^="/images/bali/"]').first().click();
+  const strip = page.locator('[aria-label="Gallery views and albums"] + div');
+  const bali = strip.locator('[data-album="bali"]');
+  await expect(bali).toBeInViewport({ratio:.9});
+  await bali.getByRole("button").first().click();
+  await page.getByRole("link",{name:"open photo"}).click();
   await expect(page).toHaveURL(/\/images\/bali\/bali-\d+\/?$/);
   await page.getByRole("link", { name: "Go back" }).click();
   await expect(page).toHaveURL("/images/?album=bali");
-  await expect(galleryNavigation.getByRole("link", { name: "bali" })).toHaveAttribute("aria-current", "page");
+  await expect(bali).toBeInViewport({ratio:.9});
 });
 
 test("desktop image-gallery date picker opens beside the selected date and navigates to another date", async ({ page }, testInfo) => {
@@ -176,7 +177,7 @@ test("gallery back restores the screenshots folder scroll position", async ({ pa
 });
 
 test("opening a photo snapshots only the selected grid image", async ({ page }) => {
-  await page.goto("/images/");
+  await page.goto("/images/ireland/");
   const firstPhoto = page.locator('figure a[data-gallery-image-transition]:visible').first();
   await expect(firstPhoto).toBeVisible();
   const before = await page.locator('figure img').evaluateAll((images) => images.filter((image) => getComputedStyle(image).viewTransitionName !== "none").length);

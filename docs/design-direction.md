@@ -30,3 +30,7 @@ not assume any of them apply.
 
 Record the selected inspiration, interaction constraints, and accessibility
 choices in a narrow route or feature document when the route is added.
+
+## Pictures hub
+
+The Pictures hub shows a horizontal roll of album previews, camera roll and screenshots. The latter two include their full published selections. Preserve mobile album query links. The hub replaces the old mobile library. On desktop keep the date and album browser underneath.

@@ -1,3 +1,4 @@
+import PicturesHub from "../../components/gallery/PicturesHub";
 import { GetStaticProps } from "next";
 import Head from "next/head";
 import { useMemo } from "react";
@@ -23,7 +24,8 @@ export default function GalleryIndex({ manifest }: { manifest: PackedGallery }) 
         pageUrl="https://bogas04.fyi/images/"
       />
       <main>
-        <GalleryCategoryFilter manifest={gallery} />
+        <PicturesHub gallery={gallery} />
+        <div id="library"><GalleryCategoryFilter manifest={gallery} /></div>
       </main>
     </GalleryFrame>
   );

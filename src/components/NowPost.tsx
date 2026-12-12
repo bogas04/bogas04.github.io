@@ -192,6 +192,7 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
   const [showAllCommunities, setShowAllCommunities] = useState(false);
   const postUrl = post ? `${WEBSITE_URL}/now/${post.slug}` : `${WEBSITE_URL}/now`;
   const updatedAt = formatNowPageUpdate(post?.date);
+  const [scrap,setScrap] = useState(0);
   const myUpdates = nowPosts || (post ? [post] : []);
   const streamUpdates = activeUpdates === "friends" ? updates : following.filter((update) => update.publishedAt && (followingSource ? update.author === followingSource : update.publishedAt >= feedCutoff));
   const recentFollowingCount = streamUpdates.filter((update) => update.publishedAt && update.publishedAt >= feedCutoff).length;
@@ -247,11 +248,12 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
   };
 
   const openNowHome = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (window.location.pathname !== "/now") return;
+    const home = (process.env.NEXT_PUBLIC_PREVIEW_PATH || "") + "/now";
+    if (window.location.pathname.replace(/\/$/, "") !== home) return;
     event.preventDefault();
     setCenterView("updates");
     setActiveUpdates("mine");
-    window.history.pushState(null, "", "/now");
+    window.history.pushState(null, "", home);
   };
 
   return (
@@ -279,11 +281,11 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-252 gap-2 px-2 py-2 lg:grid-cols-[140px_minmax(0,1fr)_282px] lg:items-start">
+      <div className="mx-auto grid max-w-252 gap-3 px-2 py-3 lg:grid-cols-[166px_minmax(0,1fr)_252px] lg:items-start">
         <aside className="order-2 space-y-2 lg:order-1" aria-label="Profile">
           <Panel className="p-2">
-            <Link href="/" className="float-left mb-2 mr-3 block w-24 lg:float-none lg:mb-0 lg:mr-0 lg:w-full"><img className="aspect-[1/1.08] w-full object-cover" src="/profile.png" alt="Divjot in a tea garden" /></Link>
-            <Link href="/" className="block pt-1 text-[11px] text-[#075a9f] no-underline hover:underline lg:mt-1 lg:border-t lg:border-[#c9d9ea]">Divjot Singh</Link>
+            <Link href="/" className="float-left mb-2 mr-3 block w-24 lg:float-none lg:mb-0 lg:mr-0 lg:w-full"><img className="aspect-square w-full object-cover" src="/profile.png" alt="Divjot in a tea garden" /></Link>
+            <Link href="/" className="block pt-1 text-[15px] font-bold text-[#075a9f] no-underline hover:underline lg:mt-1 lg:border-t lg:border-[#c9d9ea]">Divjot Singh</Link>
             <p className="mb-3 mt-2 text-[11px] leading-[13px] text-[#666]">This is a now page. Read more about the idea <a href="https://nownownow.com/" className="text-[#075a9f]">here</a>. I designed mine like the Orkut I remember from childhood; I wanted to keep a piece of that internet around, even though it shut down.</p>
             <nav className="clear-both text-[12px]" aria-label="Profile navigation">
               <Link href="/" className="flex items-center gap-1 border border-[#c5d7e9] bg-[#edf5fc] px-1 py-1 text-[#075a9f] no-underline"><TinyIcon tone="blue">profile</TinyIcon>profile</Link>
@@ -296,7 +298,7 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
         </aside>
 
         <div id="scrapbook" className="order-1 space-y-2 lg:order-2">
-          <Panel className="p-3">
+          <Panel className="p-3 !rounded-tr-[45px]">
             <h1 className="mb-3 font-[Arial,Helvetica,sans-serif] text-[26px] font-normal tracking-[-1px] text-black">Hello, world!</h1>
             <div className="mb-1 border border-[#d3dce6] bg-[#f8fbff] px-2 py-2 text-[12px]"><b>status:</b> {post?.title || "Nothing here yet. Check back soon."}</div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]"><Link href="/now" className="flex flex-col text-[#555] no-underline hover:text-[#075a9f] hover:underline"><b className="text-black">scraps</b><span className="flex items-center gap-1 leading-none"><TinyIcon tone="pink">scrapbook</TinyIcon><span>{nowPostCount}</span></span></Link><Link href="/images" className="flex flex-col text-[#555] no-underline hover:text-[#075a9f] hover:underline"><b className="text-black">photos</b><span className="flex items-center gap-1 leading-none"><TinyIcon tone="blue">albums</TinyIcon><span>{photoCount}</span></span></Link><Link href="/blog" className="flex flex-col text-[#555] no-underline hover:text-[#075a9f] hover:underline"><b className="text-black">posts</b><span className="flex items-center gap-1 leading-none"><TinyIcon tone="teal">words</TinyIcon><span>{blogPostCount}</span></span></Link><a href={FRIENDS_HASH} onClick={(event) => { event.preventDefault(); selectCenterView("friends"); }} className="flex flex-col text-[#555] no-underline hover:text-[#075a9f] hover:underline"><b className="text-black">friends</b><span className="flex items-center gap-1 leading-none"><TinyIcon tone="yellow">friends</TinyIcon><span>{friends.length}</span></span></a><a href={COMMUNITIES_HASH} onClick={(event) => { event.preventDefault(); selectCenterView("communities"); }} className="flex flex-col text-[#555] no-underline hover:text-[#075a9f] hover:underline"><b className="text-black">communities</b><span className="flex items-center gap-1 leading-none"><TinyIcon tone="pink">communities</TinyIcon><span>{communities.length}</span></span></a></div>
@@ -312,7 +314,14 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
 
           {activeUpdates === "mine" ? <>
             {isLocalAuthoring && <NowComposer />}
-            <Panel className="overflow-visible p-0 [overflow-anchor:none] lg:overflow-hidden"><div className="rounded-t-[6px] border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> me</div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.slice(0, mineCount).map((update, index) => <li key={update.fileName} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setMineFadeStart(null); }} className={`border-b border-[#e5ebf1] last:border-0 ${mineFadeStart !== null && index >= mineFadeStart ? "motion-safe:animate-[now-update-enter_400ms_ease-out]" : ""}`}><article className="flex gap-2 px-3 py-2"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: formatNowPhotoCarousels(update.html) }} /><time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}{myUpdates.length > mineCount && <button type="button" onClick={() => loadNextUpdates("mine")} className="m-3 text-[11px]"><SmallButton>next updates</SmallButton></button>}</Panel>
+            <Panel className="overflow-visible p-0 [overflow-anchor:none] lg:overflow-hidden"><div className="rounded-t-[6px] border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><div className="flex items-center justify-between">
+                  <b>my scrapbook</b>
+                  {myUpdates.length>1 && <div className="flex items-center gap-2">
+                    <button aria-label="Previous scrap" onClick={()=>setScrap((scrap+myUpdates.length-1)%myUpdates.length)}><SmallButton>‹</SmallButton></button>
+                    {scrap+1} of {myUpdates.length}
+                    <button aria-label="Next scrap" onClick={()=>setScrap((scrap+1)%myUpdates.length)}><SmallButton>›</SmallButton></button>
+                  </div>}
+                </div></div>{myUpdates.length > 0 ? <ol className="m-0 list-none p-0" aria-label="My scrapbook entries">{myUpdates.slice(scrap, scrap + mineCount).map((update, index) => <li key={update.fileName} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setMineFadeStart(null); }} className={`border-b border-[#e5ebf1] last:border-0 ${mineFadeStart !== null && index >= mineFadeStart ? "motion-safe:animate-[now-update-enter_400ms_ease-out]" : ""}`}><article className="flex gap-2 px-3 py-2 lg:m-2 lg:bg-[#eff5fc]"><img src="/profile.png" alt="" className="h-6 w-6 object-cover" /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]"><time className="float-right font-normal text-[9px] text-[#777]" dateTime={update.date}>{formatNowPageUpdate(update.date)}</time>divjot</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-bold leading-[1.2] text-black">{update.title}</h2><div className="blog-content text-[12px] leading-[1.45] text-[#333] [&_a]:text-[#075a9f] [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:border [&_img]:border-[#c8d8e8] [&_img]:object-cover" dangerouslySetInnerHTML={{ __html: formatNowPhotoCarousels(update.html) }} /><Link className="mt-2 block text-right text-[12px] text-[#215589]" href={`/now/${encodeURIComponent(update.slug || "")}/`}>permalink</Link></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">No scrapbook entry yet.</p>}{myUpdates.length > mineCount + scrap && <button type="button" onClick={() => loadNextUpdates("mine")} className="m-3 text-[11px]"><SmallButton>next updates</SmallButton></button>}</Panel>
           </> : <Panel className="overflow-hidden p-0 [overflow-anchor:none]">
             <div className="border-b border-[#d8e2ec] bg-[#f8fbff] px-3 py-1.5 text-[11px]"><b>Updates from:</b> {activeUpdates === "friends" ? <span className="ml-1 inline-block border border-[#c7d3df] bg-white px-1 py-px text-[10px]">my friends</span> : <select aria-label="Filter following by source" value={followingSource} onChange={(event) => { setFollowingSource(event.target.value); setFollowingCount(10); setFollowingFadeStart(null); }} className="ml-1 max-w-full border border-[#c7d3df] bg-white px-1 py-px text-[10px] text-black"><option value="">all following</option>{followingSources.map((source) => <option key={source.url} value={source.name}>{source.name}</option>)}</select>}</div>
             {(activeUpdates === "friends" ? streamUpdates.length : visibleFollowingCount) > 0 ? <ol className="m-0 list-none p-0">{(activeUpdates === "following" ? streamUpdates.slice(0, visibleFollowingCount) : streamUpdates).map((update, index) => <li key={update.url} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setFollowingFadeStart(null); }} className={`border-b border-[#e5ebf1] last:border-0 ${activeUpdates === "following" && followingFadeStart !== null && index >= followingFadeStart ? "motion-safe:animate-[now-update-enter_400ms_ease-out]" : ""}`}><article className="flex gap-2 px-3 py-2"><StreamAvatar author={update.author} isFriend={activeUpdates === "friends"} /><div className="min-w-0 flex-1"><div className="mb-0.5 text-[11px] font-bold text-[#075a9f]">{update.postAuthor ? <>{update.postAuthor} <span className="font-normal text-[#555]">in {update.author}</span></> : update.author}</div><h2 className="mb-1 font-[Arial,Helvetica,sans-serif] text-[14px] font-normal leading-[1.2]"><a href={update.url} className="text-[#075a9f] underline decoration-[#7ca8cd] underline-offset-1 hover:text-[#003f75]">{update.title}</a></h2>{update.summary && <p className="mb-1 text-[12px] leading-[1.45] text-[#333]">{update.summary}</p>}<time className="mt-1.5 block text-[9px] text-[#777]" dateTime={update.publishedAt || undefined}>{formatFriendUpdate(update.publishedAt)}</time></div></article></li>)}</ol> : <p className="m-0 p-3 text-[12px] text-[#555]">{activeUpdates === "following" ? "No updates from the last 30 days." : "No recent updates yet. The next GitHub Actions refresh will look for feeds."}</p>}
@@ -329,17 +338,17 @@ export default function NowPost({ post, nowPosts, nowPostCount = 0, photoCount =
           </Panel>}
         </div>
 
-        <aside className="order-3 space-y-2" aria-label="Friends and communities">
-          <Panel id="friends-rail" className="p-2">
+        <aside className="order-3 space-y-3" aria-label="Friends and communities">
+          <Panel id="friends-rail" className="p-3">
             <h2 className="mb-2 font-[Arial,Helvetica,sans-serif] text-[18px] font-bold text-black">my friends ({friends.length})</h2>
-            {friends.length > 0 ? <div className="grid grid-cols-3 gap-1">{friends.slice(0, 9).map((friend) => <a key={friend.url} href={friend.url} className="flex min-w-0 flex-col items-center text-center text-[11px] leading-[12px] text-[#075a9f] no-underline hover:underline"><FriendAvatar friend={friend} />{friend.name}</a>)}</div> : <p className="mb-2 border-y border-[#d6e3f0] bg-[#f1f7fd] px-1 py-2 text-[12px] text-[#555]">Data currently not available.</p>}
-            <div className="mt-4"><button type="button" onClick={() => selectCenterView("friends")} className="mr-2 text-[11px] no-underline"><SmallButton>view all</SmallButton></button><a href={SOCIAL_EDITOR_URL} className="mr-2 text-[11px] no-underline"><SmallButton>add me as a friend</SmallButton></a><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>manage</SmallButton></a></div>
+            {friends.length > 0 ? <div className="grid grid-cols-3 gap-x-2 gap-y-3">{friends.slice(0, 9).map((friend) => <a key={friend.url} href={friend.url} className="flex min-w-0 flex-col items-center text-center text-[11px] leading-[12px] text-[#075a9f] no-underline hover:underline"><FriendAvatar friend={friend} />{friend.name}</a>)}</div> : <p className="mb-2 border-y border-[#d6e3f0] bg-[#f1f7fd] px-1 py-2 text-[12px] text-[#555]">Data currently not available.</p>}
+            <div className="mt-4 grid grid-cols-2 gap-2 [&>*:nth-child(2)]:col-span-2 [&>*:nth-child(2)]:row-start-2 [&>*>span]:block [&>*>span]:py-1 [&>*>span]:text-center"><button type="button" onClick={() => selectCenterView("friends")} className="text-[11px] no-underline"><SmallButton>view all</SmallButton></button><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>add me as a friend</SmallButton></a><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>manage</SmallButton></a></div>
           </Panel>
 
-          <Panel id="communities-rail" className="p-2">
+          <Panel id="communities-rail" className="p-3">
             <h2 className="mb-2 font-[Arial,Helvetica,sans-serif] text-[18px] font-bold text-black">my communities ({communities.length})</h2>
-            {communities.length > 0 ? <div className="grid grid-cols-3 gap-1">{communities.slice(0, 9).map((community) => <CommunityTile key={community.url} community={community} />)}</div> : <p className="mb-2 border-y border-[#d6e3f0] bg-[#f1f7fd] px-1 py-2 text-[12px] text-[#555]">No communities yet. Invite one to join this corner of the web.</p>}
-            <div className="mt-4"><button type="button" onClick={() => selectCenterView("communities")} className="mr-2 text-[11px] no-underline"><SmallButton>view all</SmallButton></button><a href={SOCIAL_EDITOR_URL} className="mr-2 text-[11px] no-underline"><SmallButton>invite to community</SmallButton></a><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>manage</SmallButton></a></div>
+            {communities.length > 0 ? <div className="grid grid-cols-3 gap-x-2 gap-y-3">{communities.slice(0, 9).map((community) => <CommunityTile key={community.url} community={community} />)}</div> : <p className="mb-2 border-y border-[#d6e3f0] bg-[#f1f7fd] px-1 py-2 text-[12px] text-[#555]">No communities yet. Invite one to join this corner of the web.</p>}
+            <div className="mt-4 grid grid-cols-2 gap-2 [&>*:nth-child(2)]:col-span-2 [&>*:nth-child(2)]:row-start-2 [&>*>span]:block [&>*>span]:py-1 [&>*>span]:text-center"><button type="button" onClick={() => selectCenterView("communities")} className="text-[11px] no-underline"><SmallButton>view all</SmallButton></button><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>invite to community</SmallButton></a><a href={SOCIAL_EDITOR_URL} className="text-[11px] no-underline"><SmallButton>manage</SmallButton></a></div>
           </Panel>
           <Panel className="p-2 text-[11px] text-[#075a9f]">Subscribe: <a href="/now.xml" className="underline">RSS</a><span aria-hidden="true"> · </span><a href="/now.atom" className="underline">Atom</a><span aria-hidden="true"> · </span><Link href="/feeds/" className="underline">all feeds</Link></Panel>
         </aside>

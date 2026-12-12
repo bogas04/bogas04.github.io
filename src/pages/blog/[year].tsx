@@ -236,6 +236,13 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
       <div
         id="blog-article-start"
         className="blog-content"
+        onKeyDown={(event) => {
+          const row = event.target;
+          if (!(row instanceof HTMLElement) || !row.matches(".blog-photo-carousel")) return;
+          if (event.key !== "Home" && event.key !== "End") return;
+          event.preventDefault();
+          row.scrollTo({ left: event.key === "Home" ? 0 : row.scrollWidth, behavior: "instant" });
+        }}
         dangerouslySetInnerHTML={{ __html: formatBlogPhotoCarousels(post.html) }}
       />
 
