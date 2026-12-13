@@ -99,6 +99,11 @@ test("gallery navigation avoids smooth scrolling with reduced motion", async ({ 
   await page.addInitScript(() => {
     const originalWindowScroll = window.scrollTo;
     const originalElementScroll = Element.prototype.scrollTo;
+    const originalIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (typeof options === "object") (window as any).__scrollBehaviors.push(options.behavior);
+      return originalIntoView.call(this, options);
+    };
     (window as any).__scrollBehaviors = [];
     window.scrollTo = function (...args: any[]) {
       if (typeof args[0] === "object") (window as any).__scrollBehaviors.push(args[0].behavior);

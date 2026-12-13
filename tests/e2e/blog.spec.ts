@@ -48,7 +48,7 @@ test("blog listing hints the browser to prefetch post artwork", async ({ page })
 
 test("blog listing, tag archive, post, and in-post image render", async ({ page }) => {
   await page.goto("/blog");
-  await expect(page.getByRole("heading", { name: "divjot's blog" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "bogas04's blog" })).toBeVisible();
 
   const firstTag = page.locator('[aria-label="Tags"] a').first();
   const tagUrl = await firstTag.getAttribute("href");

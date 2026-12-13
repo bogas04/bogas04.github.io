@@ -5,16 +5,16 @@ import SeoTags from "../../components/SeoTags";
 
 const boardUrl = "https://trello.com/b/Ctw7Er15/games";
 const splashStorageKey = "plays-splash-date";
-const gameCollage = [
-  "/img/screenshots/mafia-the-old-country/01.jpg",
-  "/img/screenshots/horizon-forbidden-west/06.jpg",
-  "/img/screenshots/god-of-war-ragnarok/11.jpg",
+const tiles = [
+  { title: "My games", href: boardUrl, art: "horizon-forbidden-west/06", icon: "M6 7h12q3 0 4 10 0 5-6-1H8q-6 6-6 1Q3 7 6 7M6 11h4m-2-2v4m8-1h.2m2-2h.2" },
+  { title: "My captures", href: "/images/screenshots/", art: "stray/01", icon: "M2 4h20v16H2zM2 17l6-6 5 5 3-3 6 6M16 8h1" },
+  { title: "My reviews", href: "/blog/tags/video-game-industry/", art: "mafia-the-old-country/01", icon: "M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4" },
+  { title: "My achievements", href: "https://www.trueachievements.com/gamer/bogas04", art: "god-of-war-ragnarok/11", icon: "M7 3h10v6q0 6-5 6T7 9zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-5 1h10" },
 ];
-const captureCollage = [
-  "/img/screenshots/stray/01.jpg",
-  "/img/screenshots/deliver-us-mars/03.jpg",
-  "/img/screenshots/far-cry-6/01.jpg",
-];
+
+function TileIcon({path}: {path: string}) {
+  return <svg aria-hidden="true" className="w-7 sm:w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={path}/></svg>;
+}
 
 function useGamepadNavigation() {
   useEffect(() => {
@@ -75,6 +75,20 @@ export default function Plays() {
     onMouseEnter: () => setActiveTile(index),
   });
   useGamepadNavigation();
+  const [time,setTime] = useState("");
+  useEffect(() => {
+    const tick = () => setTime(new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}));
+    tick();
+    const timer = setInterval(tick, 1000);
+    const navigate = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !["ArrowLeft","ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      document.querySelectorAll<HTMLElement>("[data-tile]")[(activeTile+step+tiles.length)%tiles.length]?.focus();
+    };
+    window.addEventListener("keydown",navigate);
+    return () => {clearInterval(timer); window.removeEventListener("keydown",navigate)};
+  },[activeTile]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -114,49 +128,40 @@ export default function Plays() {
 
   return (
     <>
-      <SeoTags title="plays | divjot" description="Games, adventures, and what divjot is playing." pageUrl="https://bogas04.fyi/plays/" />
+      <SeoTags title="plays | bogas04" description="Games, adventures, and what bogas04 is playing." pageUrl="https://bogas04.fyi/plays/" />
       {showSplash && <div aria-hidden="true" className="plays-splash pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#107c10] text-white">
         <img src="/profile.png" alt="" style={{ viewTransitionName: "plays-profile" }} className="h-24 w-24 rounded-full border-4 border-white object-cover" />
-        <span style={{ viewTransitionName: "plays-profile-label" }} className="mt-5 font-[Arial,Helvetica,sans-serif] text-xl font-bold">divjot</span>
+        <span style={{ viewTransitionName: "plays-profile-label" }} className="mt-5 font-[Arial,Helvetica,sans-serif] text-xl font-bold">bogas04</span>
         <span style={{ viewTransitionName: "plays-route-label" }} className="mt-2 font-[Arial,Helvetica,sans-serif] text-sm font-bold uppercase tracking-[0.3em]">plays</span>
       </div>}
       <main className="relative min-h-screen overflow-hidden bg-[#111b1e] font-[Arial,Helvetica,sans-serif] text-white">
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(180deg, rgba(8,20,29,.65) 0%, rgba(9,17,20,.36) 42%, rgba(7,15,15,.94) 100%), url("/img/screenshots/a-plague-tale-innocence/A%20Plague%20Tale_%20Innocence-2021_06_04-08_48_42.jpg")' }} />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(0deg,#060b0f 1%,#060b0fb0 32%,transparent 73%,#0006),linear-gradient(90deg,#0005,transparent 70%),url("/img/screenshots/${tiles[activeTile].art}.jpg")` }} />
         <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 pb-10 pt-6 sm:px-10 lg:px-16">
           <header className="flex items-center justify-between gap-4 text-sm sm:text-base">
-            <Link data-gamepad href="/" aria-label="divjot, home" className="flex items-center gap-3 text-white no-underline outline-offset-4 focus:outline-2 focus:outline-[#85d8ff]">
-              <img src="/profile.png" alt="" style={{ viewTransitionName: showSplash ? "none" : "plays-profile" }} className="h-10 w-10 rounded-full object-cover" />
-              <span><span style={{ viewTransitionName: showSplash ? "none" : "plays-profile-label" }} className="block font-bold">divjot</span><span style={{ viewTransitionName: showSplash ? "none" : "plays-route-label" }} className="block text-xs font-normal text-white/80">/plays</span></span>
+            <Link data-gamepad href="/" aria-label="bogas04, home" className="flex items-center gap-3 text-white no-underline outline-offset-4 focus:outline-2 focus:outline-[#85d8ff]">
+              <img src="/profile.png" alt="" style={{ viewTransitionName: showSplash ? "none" : "plays-profile" }} className="h-14 w-14 rounded-full object-cover" />
+              <span><span style={{ viewTransitionName: showSplash ? "none" : "plays-profile-label" }} className="block font-bold">bogas04</span><span style={{ viewTransitionName: showSplash ? "none" : "plays-route-label" }} className="block text-xs font-normal text-white/80">/plays</span></span>
             </Link>
+            <nav aria-label="Dashboard shortcuts" className="hidden gap-7 rounded-full bg-black/65 px-7 py-3 sm:flex">
+              {tiles.map((tile,i)=><button key={tile.href} aria-label={`Focus ${tile.title}`} className={i===activeTile?"text-lime-300":""} onClick={()=>document.querySelectorAll<HTMLElement>("[data-tile]")[i]?.focus()}><TileIcon path={tile.icon}/></button>)}
+            </nav>
+            <time className="text-xl tabular-nums">{time}</time>
           </header>
 
           <div className="mt-10 sm:mt-auto sm:pt-24 lg:pt-32">
-            <h1 className="mb-2 font-[Arial,Helvetica,sans-serif] text-3xl font-bold tracking-tight sm:text-4xl">My games</h1>
-            <p className="mb-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">I love getting lost in single-player games. Here’s a little corner for the games I play and the worlds I’ve visited.</p>
-            <div className="pb-5 pt-2 sm:-mx-2 sm:overflow-x-auto sm:px-2 sm:[scrollbar-width:thin]">
-              <section aria-label="Games and screenshots" className="grid grid-cols-3 gap-3 sm:flex sm:h-[calc(2*var(--tile-size)+0.75rem)] sm:w-max sm:items-end [--tile-size:clamp(100px,15vw,160px)]">
-                <a data-gamepad {...tileInteraction(0)} href={boardUrl} target="_blank" rel="noopener noreferrer" className={`relative flex shrink-0 items-end overflow-hidden bg-[#176c38] text-white no-underline outline-offset-2 transition-[width,height] duration-300 focus:z-10 focus:outline-4 focus:outline-[#8cdcff] focus:shadow-[0_0_22px_4px_#35a9ff] motion-reduce:transition-none max-sm:rounded-xl ${tileSize(0)}`}>
-                  <span aria-hidden="true" className="absolute inset-0 grid grid-cols-3 gap-0.5">
-                    {gameCollage.map((image) => (
-                      <img key={image} src={image} alt="" className="h-full w-full object-cover" />
-                    ))}
-                  </span>
-                  <span className="relative w-full bg-gradient-to-t from-black/95 via-black/70 to-transparent px-4 pb-4 pt-12"><strong className="text-xl font-bold sm:text-2xl">My games</strong></span>
-                </a>
-                <Link data-gamepad {...tileInteraction(1)} href="/images/screenshots/" className={`relative flex shrink-0 items-end overflow-hidden bg-[#34483b] text-white no-underline outline-offset-2 transition-[width,height] duration-300 focus:z-10 focus:outline-4 focus:outline-[#8cdcff] focus:shadow-[0_0_22px_4px_#35a9ff] motion-reduce:transition-none max-sm:rounded-lg ${tileSize(1)}`}>
-                  <span aria-hidden="true" className="absolute inset-0 grid grid-cols-3 gap-0.5">
-                    {captureCollage.map((image) => (
-                      <img key={image} src={image} alt="" className="h-full w-full object-cover" />
-                    ))}
-                  </span>
-                  <span className="relative w-full bg-gradient-to-t from-black/95 via-black/70 to-transparent px-3 pb-3 pt-8 sm:px-4 sm:pb-4 sm:pt-12"><strong className="block text-sm leading-tight sm:text-lg">My captures</strong><span className="hidden text-sm sm:inline">Screenshots</span></span>
-                </Link>
-                <Link data-gamepad {...tileInteraction(2)} href="/blog/tags/video-game-industry/" className={`flex shrink-0 flex-col justify-end overflow-hidden bg-[#48536d] p-3 text-white no-underline outline-offset-2 transition-[width,height] duration-300 focus:z-10 focus:outline-4 focus:outline-[#8cdcff] focus:shadow-[0_0_22px_4px_#35a9ff] motion-reduce:transition-none max-sm:rounded-lg ${tileSize(2)}`}>
-                  <span aria-hidden="true" className="mb-auto text-3xl">✎</span><strong className="text-sm leading-tight sm:text-lg">My reviews</strong>
-                </Link>
-                <a data-gamepad {...tileInteraction(3)} href="https://www.trueachievements.com/gamer/bogas04" target="_blank" rel="noopener noreferrer" className={`flex shrink-0 flex-col justify-end overflow-hidden bg-[#365c43] p-3 text-white no-underline outline-offset-2 transition-[width,height] duration-300 focus:z-10 focus:outline-4 focus:outline-[#8cdcff] focus:shadow-[0_0_22px_4px_#35a9ff] motion-reduce:transition-none max-sm:rounded-lg ${tileSize(3)}`}>
-                  <span aria-hidden="true" className="mb-auto text-3xl font-bold">G</span><strong className="text-sm leading-tight sm:text-base">My achievements</strong>
-                </a>
+            <h1 className="mb-2 font-[Arial,Helvetica,sans-serif] text-3xl font-bold tracking-tight sm:text-5xl">{tiles[activeTile].title}</h1>
+            <p className="sr-only mb-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">I love getting lost in single-player games. Here’s a little corner for the games I play and the worlds I’ve visited.</p>
+            <div className="pb-5 pt-4 sm:[scrollbar-width:thin]">
+              <section aria-label="Games and screenshots" className="grid grid-cols-3 gap-3 sm:flex sm:h-[calc(2*var(--tile-size)+0.75rem)] sm:w-max sm:items-end [--tile-size:clamp(100px,15vw,144px)]">
+                {tiles.map((tile,i) => (
+                  <Link key={tile.href} data-tile data-gamepad {...tileInteraction(i)} href={tile.href}
+                    target={tile.href.startsWith("https") ? "_blank" : undefined} rel="noopener noreferrer"
+                    style={{backgroundImage: `linear-gradient(#0004,transparent 35%,#000e),url("/img/screenshots/${tile.art}.jpg")`}}
+                    className={`flex min-w-0 shrink-0 flex-col items-start justify-between rounded-lg bg-cover bg-center p-2 text-white no-underline transition-[width,height] duration-300 motion-reduce:transition-none sm:p-2 lg:p-3 ${tileSize(i)} ${activeTile===i ? "outline-4 outline-offset-4 outline-lime-300 shadow-[0_0_35px_#89ff4680]" : ""}`}>
+                    <TileIcon path={tile.icon}/>
+                    <strong className="text-[clamp(.625rem,2.65vw,.875rem)] leading-tight tracking-tight sm:text-[clamp(.65rem,1.25vw,1rem)]">{tile.title}</strong>
+                  </Link>
+                ))}
               </section>
             </div>
             <section aria-labelledby="gamer-ids" className="mt-5 border-t border-white/25 pt-5">

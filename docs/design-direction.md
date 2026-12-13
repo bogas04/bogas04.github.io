@@ -4,8 +4,13 @@ The site is intentionally not one visual system applied everywhere. Each public
 surface can evoke a different remembered web experience while remaining usable
 and accessible.
 
+Use bogas04 for the public site identity, including breadcrumbs, page titles
+and feed attribution. The homepage hero introduces divjot (dj) and bogas04
+together. Preserve names in authored content and external account URLs.
+
 Current directions:
 
+- The 404 page centres the map illustration, heading and way home as one group. Blend the illustration into the page in dark mode.
 - Home page: bold colour and personal presence. See [Home page design](home-design.md).
 - Blog: easy reading takes priority, with a restrained floral design. See [Blog design](blog-design.md).
 - `/plays`: a modern Xbox-inspired games dashboard. See [Plays design](plays-design.md).
@@ -30,3 +35,10 @@ not assume any of them apply.
 
 Record the selected inspiration, interaction constraints, and accessibility
 choices in a narrow route or feature document when the route is added.
+
+## Pictures library
+
+Open directly on the year grid. Keep the desktop album sidebar and the mobile
+swipe navigation, including album query links and Back history. Use light,
+lowercase sans-serif type, clear active states and plain clickable year headings.
+Keep one library on each screen without a separate slideshow or preview strip.

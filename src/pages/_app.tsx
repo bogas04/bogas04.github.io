@@ -1,3 +1,4 @@
+import { scopePreviewLinks } from "../utils/previewLinks";
 import Head from "next/head";
 import { AppProps } from "next/app";
 import Router from "next/router";
@@ -12,6 +13,9 @@ type NativeViewTransition = {
 };
 
 export default function MyApp({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_PREVIEW_PATH) return scopePreviewLinks(process.env.NEXT_PUBLIC_PREVIEW_PATH);
+  }, []);
   useEffect(() => {
     // Track only entries created within this running site, so a direct link
     // does not send the gallery's back control to an unrelated external page.
@@ -46,13 +50,20 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       restore = () => {
         Router.events.off("routeChangeComplete", restore!);
         restore = undefined;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          const root = document.documentElement;
-          const previous = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-          window.scrollTo(position[0], position[1]);
-          root.style.scrollBehavior = previous;
-        }));
+        // Next may signal completion while the shorter album is still mounted.
+        // Wait for the destination to have room for the saved position.
+        const href = location.href;
+        const deadline = performance.now() + 600;
+        const scrollWhenReady = () => {
+          if (location.href !== href) return;
+          if (document.documentElement.scrollHeight - innerHeight < position[1] &&
+              performance.now() < deadline) {
+            requestAnimationFrame(scrollWhenReady);
+            return;
+          }
+          window.scrollTo({ left: position[0], top: position[1], behavior: "instant" });
+        };
+        requestAnimationFrame(() => requestAnimationFrame(scrollWhenReady));
       };
       Router.events.on("routeChangeComplete", restore);
     };
@@ -87,7 +98,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         link.target
       ) return;
 
-      const href = link.getAttribute("href");
+      const href = link.getAttribute("href")?.slice((process.env.NEXT_PUBLIC_PREVIEW_PATH || "").length);
       if (!href?.startsWith("/blog")) return;
       event.preventDefault();
 
@@ -162,12 +173,13 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         link.target
       ) return;
 
-      const href = link.getAttribute("href");
+      const href = link.getAttribute("href")?.slice((process.env.NEXT_PUBLIC_PREVIEW_PATH || "").length);
       if (!href?.startsWith("/images/")) return;
       event.preventDefault();
 
       const pushToGallery = async () => {
         const navigated = await Router.push(href, undefined, { scroll: false });
+        if (!navigated || !Router.pathname.startsWith("/images")) return navigated;
         const root = document.documentElement;
         const previousScrollBehavior = root.style.scrollBehavior;
         root.style.scrollBehavior = "auto";

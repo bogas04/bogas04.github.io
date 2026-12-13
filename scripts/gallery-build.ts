@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { getGalleryFeedImages, getFeedPreviewUrl } from "../src/utils/gallery.ts";
+import { getGalleryFeedImages, getFeedPreviewUrl, getHomeTileImages, getHomeTileUrl } from "../src/utils/gallery.ts";
 
 import {
   GENERATED_DIRECTORY,
@@ -140,12 +140,22 @@ async function main(): Promise<void> {
     albums: folder.albums.sort(),
   })).sort((a, b) => a.id.localeCompare(b.id));
 
-  // Only the six feed gadget images need small, square derivatives. Keep the
-  // original gallery assets untouched and avoid re-encoding unchanged files.
+  // Feed gadgets are square. Home tiles retain the photo's original proportions.
   const previewDirectory = path.join(process.cwd(), "public", "feed-previews");
   fs.mkdirSync(previewDirectory, { recursive: true });
   const previewImages = [false, true].flatMap((screenshots) => getGalleryFeedImages(manifest, screenshots).slice(0, 3));
   const keep = new Set(previewImages.map(({ image }) => decodeURIComponent(path.basename(getFeedPreviewUrl(image)))));
+  for (const image of Object.values(getHomeTileImages(manifest))) {
+    if (!image) continue;
+    const name = decodeURIComponent(path.basename(getHomeTileUrl(image)));
+    keep.add(name);
+    const source = path.join(process.cwd(), "public", decodeURIComponent(image.displayUrl));
+    const destination = path.join(previewDirectory, name);
+    if (!fs.existsSync(destination) || fs.statSync(source).mtimeMs > fs.statSync(destination).mtimeMs) {
+      await sharp(source).resize(720, 720, { fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 76 }).toFile(destination);
+    }
+  }
   for (const name of fs.readdirSync(previewDirectory)) {
     if (!keep.has(name)) fs.unlinkSync(path.join(previewDirectory, name));
   }
