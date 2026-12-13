@@ -39,6 +39,9 @@ choices in a narrow route or feature document when the route is added.
 ## Pictures library
 
 Open directly on the year grid. Keep the desktop album sidebar and the mobile
-swipe navigation, including album query links and Back history. Use light,
-lowercase sans-serif type, clear active states and plain clickable year headings.
+swipe navigation, including album query links and Back history. Scroll the title
+bar with the photos and switch the highlight at the swipe midpoint. With reduced
+motion, jump directly to the highlighted title. Update history only when the
+swipe settles. Use light, lowercase sans-serif type, clear active states and
+plain clickable year headings.
 Keep one library on each screen without a separate slideshow or preview strip.

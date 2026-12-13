@@ -112,6 +112,30 @@ test("mobile gallery album navigation keeps history and provides a back link", a
   await expect(galleryNavigation.getByRole("link", { name: "bali" })).toHaveAttribute("aria-current", "page");
 });
 
+test("mobile gallery highlights the visible title before a swipe settles", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), "Mobile album track");
+  await page.goto("/images/");
+  const nav = page.getByRole("navigation", { name: "Gallery views and albums" });
+  const track = page.locator('[aria-label="Gallery views and albums"] + div');
+  const titleProgress = () => nav.evaluate((el) => {
+    const [all, albums] = el.querySelectorAll("button");
+    return el.scrollLeft / (albums.offsetLeft - all.offsetLeft);
+  });
+  await track.evaluate((el) => {
+    // Hold the swipe between snap points without committing navigation.
+    el.style.scrollSnapType = "none";
+    el.addEventListener("scrollend", (event) => event.stopImmediatePropagation(), true);
+    el.scrollLeft = el.clientWidth * 0.6;
+  });
+  await expect(nav.getByRole("button", { name: "albums" })).toHaveAttribute("aria-current", "page");
+  await expect.poll(titleProgress).toBeCloseTo(0.6, 1);
+  await expect(page).toHaveURL("/images/");
+  await track.evaluate((el) => { el.scrollLeft = el.clientWidth * 0.4; });
+  await expect(nav.getByRole("button", { name: "all" })).toHaveAttribute("aria-current", "page");
+  await expect.poll(titleProgress).toBeCloseTo(0.4, 1);
+  await expect(page).toHaveURL("/images/");
+});
+
 test("jumping across mobile albums adds one history entry", async ({ page }, testInfo) => {
   test.skip(!isMobile(testInfo.project.name), "Mobile album track");
   await page.goto("/images/");
