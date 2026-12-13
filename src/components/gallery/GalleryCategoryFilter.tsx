@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 
 import GalleryGrid from "./GalleryGrid";
 import {
@@ -279,29 +279,51 @@ function AlbumGrid({
   );
 }
 
+function panePosition(track: HTMLDivElement) {
+  const index = track.scrollLeft / track.clientWidth;
+  return Math.max(0, Math.min(index, track.childElementCount - 1));
+}
+
 function MobileGallerySidebar({
   albums,
-  activePaneIndex,
+  trackRef,
   onPaneChange,
 }: {
   albums: GalleryAlbum[];
-  activePaneIndex: number;
+  trackRef: RefObject<HTMLDivElement | null>;
   onPaneChange: (paneIndex: number) => void;
 }) {
+  const [activePaneIndex, setActivePaneIndex] = useState(0);
+
   const navRef = useRef<HTMLElement>(null);
-  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
-  const itemClass = (isActive: boolean) => `shrink-0 scroll-ml-4 py-1 text-[clamp(2rem,8vw,2.75rem)] font-light lowercase leading-tight tracking-[-0.035em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1ba1e2] ${isActive ? "text-white underline decoration-[#54c5ff] decoration-2 underline-offset-8" : "no-underline text-white/60 hover:text-white"}`;
 
   useEffect(() => {
+    const track = trackRef.current;
     const nav = navRef.current;
-    const item = itemRefs.current[String(activePaneIndex)];
-    if (!nav || !item) return;
+    if (!track || !nav) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const navBounds = nav.getBoundingClientRect();
-    const itemBounds = item.getBoundingClientRect();
-    const leftScroll = nav.scrollLeft + itemBounds.left - navBounds.left - 16;
-    nav.scrollTo({ left: Math.max(0, leftScroll), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [activePaneIndex]);
+    const update = () => {
+      if (!track.clientWidth) return;
+      const position = panePosition(track);
+      const active = Math.round(position);
+      setActivePaneIndex(active);
+
+      // Match the photos' progress between titles of different widths.
+      const progress = reducedMotion.matches ? active : position;
+      const index = Math.floor(progress);
+      const items = nav.children as HTMLCollectionOf<HTMLElement>;
+      const start = items[index].offsetLeft;
+      const end = items[Math.ceil(progress)].offsetLeft;
+      nav.scrollLeft = start - items[0].offsetLeft + (end - start) * (progress - index);
+    };
+
+    update();
+    track.addEventListener("scroll", update);
+    return () => track.removeEventListener("scroll", update);
+  }, [trackRef]);
+
+  const itemClass = (isActive: boolean) => `shrink-0 scroll-ml-4 py-1 text-[clamp(2rem,8vw,2.75rem)] font-light lowercase leading-tight tracking-[-0.035em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1ba1e2] ${isActive ? "text-white underline decoration-[#54c5ff] decoration-2 underline-offset-8" : "no-underline text-white/60 hover:text-white"}`;
 
   return (
     <nav
@@ -311,9 +333,6 @@ function MobileGallerySidebar({
     >
       <button
         type="button"
-        ref={(element) => {
-          itemRefs.current["0"] = element;
-        }}
         aria-current={activePaneIndex === 0 ? "page" : undefined}
         onClick={() => onPaneChange(0)}
         className={itemClass(activePaneIndex === 0)}
@@ -322,9 +341,6 @@ function MobileGallerySidebar({
       </button>
       <button
         type="button"
-        ref={(element) => {
-          itemRefs.current["1"] = element;
-        }}
         aria-current={activePaneIndex === 1 ? "page" : undefined}
         onClick={() => onPaneChange(1)}
         className={itemClass(activePaneIndex === 1)}
@@ -335,9 +351,6 @@ function MobileGallerySidebar({
         <Link
           key={album.id}
           prefetch={false}
-          ref={(element) => {
-            itemRefs.current[String(albumIndex + 2)] = element;
-          }}
           href={`/images/${album.id}/`}
           onClick={(event) => {
             event.preventDefault();
@@ -382,11 +395,11 @@ function MobileGallery({ manifest }: { manifest: GalleryBrowseManifest }) {
 
   return (
     <div>
-      <MobileGallerySidebar albums={mobileManifest.albums} activePaneIndex={activePaneIndex} onPaneChange={selectPane} />
+      <MobileGallerySidebar albums={mobileManifest.albums} trackRef={trackRef} onPaneChange={selectPane} />
       <div
         ref={trackRef}
         onScrollEnd={({ currentTarget: track }) => {
-          if (track.clientWidth) selectPane(Math.round(track.scrollLeft / track.clientWidth));
+          if (track.clientWidth) selectPane(Math.round(panePosition(track)));
         }}
         className="-mx-4 flex w-[calc(100%+2rem)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
