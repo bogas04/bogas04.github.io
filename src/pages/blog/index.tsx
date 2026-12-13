@@ -98,33 +98,26 @@ export function BlogListing({
 
   return (
     <BlogLayout
+      introduction={!heading && (
+        <div className="journal-intro">
+        <p className="blog-list-description mb-5 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-200">
+          If you&apos;re interested in sporadic writing about React, React
+          Native, and emotions, then you&apos;ve come to the right place.
+        </p>
+        </div>
+      )}
       isBlogIndex={!heading && !breadcrumbs}
       breadcrumbs={
-        breadcrumbs || [{ href: "/", label: "divjot" }, { label: "blog" }]
+        breadcrumbs || [{ href: "/", label: "bogas04" }, { label: "blog" }]
       }
-      title="divjot's blog"
+      title="bogas04's blog"
     >
       <SeoTags
-        title="blog | divjot"
+        title="blog | bogas04"
         description="My thoughts on work, life and world."
         imageUrl=""
         pageUrl={BLOG_URL}
       />
-
-      {!heading && (
-        <div className="mb-10">
-        <p className="blog-list-description mb-5 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-200">
-          If you&apos;re interested in sporadic writing about React, React
-          Native, and emotions, then you&apos;ve come to the right place.
-          There&apos;s <a href="/blog.xml">/blog.xml</a> and{" "}
-          <a href="/blog.atom">/blog.atom</a> support as well! See{" "}
-          <Link href="/feeds/">all feeds</Link> for more ways to follow along.
-        </p>
-        <p className="blog-inspiration blog-list-description max-w-2xl leading-relaxed">
-          My blog page design is inspired by Mariane North and Victorian era.
-        </p>
-        </div>
-      )}
 
       {heading && (
         <p className="mb-8 text-sm text-slate-500 lowercase dark:text-slate-300">
@@ -220,7 +213,7 @@ export function BlogListing({
                     <p className="blog-list-description mb-3 leading-relaxed text-slate-600 dark:text-slate-200">
                       {post.description}
                     </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-200">
+                    <div className="journal-date mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-200">
                       <time dateTime={post.date}>
                         {formatBlogPreviewDate(post.date)}
                       </time>
@@ -311,6 +304,16 @@ export function BlogListing({
           </section>
         </div>
       )}
+      {!heading && <footer className="blog-post-footer mt-10 text-center font-display text-base">
+        <p>
+          There&apos;s <a href="/blog.xml">/blog.xml</a> and{" "}
+          <a href="/blog.atom">/blog.atom</a> support as well! See{" "}
+          <Link href="/feeds/">all feeds</Link> for more ways to follow along.
+        </p>
+        <p className="blog-inspiration blog-list-description max-w-2xl leading-relaxed">
+          My blog page design is inspired by Mariane North and Victorian era.
+        </p>
+      </footer>}
     </BlogLayout>
   );
 }

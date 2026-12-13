@@ -112,6 +112,21 @@ test("mobile gallery album navigation keeps history and provides a back link", a
   await expect(galleryNavigation.getByRole("link", { name: "bali" })).toHaveAttribute("aria-current", "page");
 });
 
+test("jumping across mobile albums adds one history entry", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), "Mobile album track");
+  await page.goto("/images/");
+  const nav = page.getByRole("navigation", { name: "Gallery views and albums" });
+  const album = nav.getByRole("link").last();
+  await album.click();
+  await expect(album).toHaveAttribute("aria-current", "page");
+  const track = page.locator('[aria-label="Gallery views and albums"] + div');
+  await expect(track.locator(":scope > div").last()).toBeInViewport();
+  await page.goBack();
+  await expect(nav.getByRole("button", { name: "all" })).toHaveAttribute("aria-current", "page");
+  await track.evaluate(el => el.scrollTo({ left: el.clientWidth, behavior: "instant" }));
+  await expect(page).toHaveURL(/images\/\?view=albums$/);
+});
+
 test("desktop image-gallery date picker opens beside the selected date and navigates to another date", async ({ page }, testInfo) => {
   test.skip(!isDesktop(testInfo.project.name), "This assertion covers the desktop date picker.");
   await page.emulateMedia({ reducedMotion: "reduce" });

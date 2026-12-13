@@ -18,3 +18,7 @@ date, falling back to the album start date, then undated entries. RSS omits
 dates for undated images; Atom requires an updated date and uses the Unix epoch
 for those entries. Neither date is a record of publication time. Keep feed
 addresses and item links stable and update this page when adding another feed.
+
+## Gadget controls
+
+Drag a gadget onto another or use Alt and an up or down arrow on its heading. Click the heading to fold it. Order and gallery wallpaper are saved in local storage when available. Reset layout restores the defaults. Keep the ibogas04 wordmark in blue with an italic initial.

@@ -17,12 +17,11 @@ export default class MyDocument extends Document {
           />
           <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
           <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-          {/* GoatCounter analytics */}
-          <script
+          {process.env.NEXT_PUBLIC_PREVIEW_PATH ? <meta name="robots" content="noindex,nofollow" /> : <script
             data-goatcounter="https://bogas04.goatcounter.com/count"
             async
             src="//gc.zgo.at/count.js"
-          ></script>
+          />}
           {/* RSS feed link */}
           <link rel="alternate" type="application/rss+xml" href="/blog.xml" />
         </Head>

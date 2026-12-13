@@ -23,8 +23,8 @@ export default function BlogArchiveIndex({ years }: { years: { year: number; cou
     ? Array.from({ length: last - first + 1 }, (_, index) => first + index)
     : [];
   return (
-    <BlogLayout title="archive" breadcrumbs={[{ href: "/", label: "divjot" }, { href: "/blog", label: "blog" }, { label: "archive" }]}>
-      <SeoTags title="archive | divjot's blog" description="Browse blog posts by year." pageUrl={`${WEBSITE_URL}/blog/archive`} />
+    <BlogLayout title="archive" breadcrumbs={[{ href: "/", label: "bogas04" }, { href: "/blog", label: "blog" }, { label: "archive" }]}>
+      <SeoTags title="archive | bogas04's blog" description="Browse blog posts by year." pageUrl={`${WEBSITE_URL}/blog/archive`} />
       <p className="mb-8 leading-relaxed text-slate-600 dark:text-slate-200">
         Dear reader, it seems you want to read more of my writings, perhaps understand me a bit better and hear my story evolve. I hope this archive allows you to peruse them at your own pace.
       </p>

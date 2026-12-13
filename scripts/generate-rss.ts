@@ -97,7 +97,7 @@ function buildAtom(items: RssItem[], feed: FeedInfo): string {
     `<id>${feed.url}</id>\n` +
     `<link href="${feed.url}" />\n` +
     `<link href="${feed.atom}" rel="self" type="application/atom+xml" />\n` +
-    `<author><name>Divjot Singh</name></author>\n` +
+    `<author><name>bogas04</name></author>\n` +
     `<updated>${updatedAt}</updated>\n` +
     `<subtitle>${feed.description}</subtitle>\n`;
   const body = items.map((item) => {
@@ -130,7 +130,7 @@ function main(): void {
     "out",
     "_be-more-vulnerable.json"
   );
-  const blogFeed = { title: "divjot — blog", description: "My thoughts on work, life and world.", url: BLOG_URL, rss: RSS_SELF_URL, atom: ATOM_SELF_URL };
+  const blogFeed = { title: "bogas04 — blog", description: "My thoughts on work, life and world.", url: BLOG_URL, rss: RSS_SELF_URL, atom: ATOM_SELF_URL };
   fs.writeFileSync(rssOutputPath, buildRss(recentPosts, { ...blogFeed, url: WEBSITE_URL }), "utf8");
   const nowItems: RssItem[] = getNowPostSummaries().slice(0, 20).map((summary) => getBlogPost(summary.fileName)!).map((post) => ({
     title: post.title || post.slug || "Untitled update",
@@ -140,7 +140,7 @@ function main(): void {
     link: `${WEBSITE_URL}/now/${encodeURIComponent(post.slug)}`,
   }));
   const nowFeed = {
-    title: "divjot — now", description: "What I am up to right now.",
+    title: "bogas04 — now", description: "What I am up to right now.",
     url: `${WEBSITE_URL}/now`, rss: `${WEBSITE_URL}/now.xml`, atom: `${WEBSITE_URL}/now.atom`,
   };
   if (!fs.existsSync(path.join(process.cwd(), "gallery", "generated", "manifest.json"))) {
@@ -156,8 +156,8 @@ function main(): void {
       link: `${WEBSITE_URL}${image.photoUrl}`,
     };
   });
-  const imageFeed = { title: "divjot — images", description: "Photos from my image gallery.", url: `${WEBSITE_URL}/images/`, rss: `${WEBSITE_URL}/images.xml`, atom: `${WEBSITE_URL}/images.atom` };
-  const screenshotFeed = { title: "divjot — game screenshots", description: "Game screenshots from my image gallery.", url: `${WEBSITE_URL}/images/screenshots/`, rss: `${WEBSITE_URL}/screenshots.xml`, atom: `${WEBSITE_URL}/screenshots.atom` };
+  const imageFeed = { title: "bogas04 — images", description: "Photos from my image gallery.", url: `${WEBSITE_URL}/images/`, rss: `${WEBSITE_URL}/images.xml`, atom: `${WEBSITE_URL}/images.atom` };
+  const screenshotFeed = { title: "bogas04 — game screenshots", description: "Game screenshots from my image gallery.", url: `${WEBSITE_URL}/images/screenshots/`, rss: `${WEBSITE_URL}/screenshots.xml`, atom: `${WEBSITE_URL}/screenshots.atom` };
   fs.writeFileSync(atomOutputPath, buildAtom(recentPosts, blogFeed), "utf8");
   for (const [name, items, feed] of [["now", nowItems.slice(0, 20), nowFeed], ["images", galleryItems(false), imageFeed], ["screenshots", galleryItems(true), screenshotFeed]] as const) {
     fs.writeFileSync(path.join(process.cwd(), "out", `${name}.xml`), buildRss(items, feed), "utf8");

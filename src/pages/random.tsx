@@ -36,7 +36,7 @@ export default function RandomPage({ randomPages }: { randomPages: string[] }) {
     void router.replace(randomPages[Math.floor(Math.random() * randomPages.length)]);
   }, [router, randomPages]);
   return <>
-    <Head><title>Random | divjot</title><meta name="robots" content="noindex" /></Head>
+    <Head><title>Random | bogas04</title><meta name="robots" content="noindex" /></Head>
     <main className="p-6"><p>Finding a random page…</p><p><Link href="/slashes/">Browse all pages</Link> if you aren’t redirected.</p></main>
   </>;
 }
