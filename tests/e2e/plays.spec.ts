@@ -17,7 +17,7 @@ test("home links to the games dashboard and its destinations", async ({ page }) 
   await expect(page.getByRole("link", { name: /My captures/ })).toHaveAttribute("href", "/images/screenshots/");
   await expect(page.getByRole("link", { name: "My reviews" })).toHaveAttribute("href", "/blog/tags/video-game-industry/");
   await expect(page.getByRole("link", { name: "My achievements" })).toHaveAttribute("href", "https://www.trueachievements.com/gamer/bogas04");
-  await expect(page.getByText("bogas04", { exact: true })).toHaveCount(2);
+  await expect(page.locator("dd").filter({ hasText: /^bogas04$/ })).toHaveCount(2);
   await expect(page.getByText("bogas_04", { exact: true })).toBeVisible();
   await expect(page.locator(".plays-splash")).toHaveCount(0);
 });
