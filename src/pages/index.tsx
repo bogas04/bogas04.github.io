@@ -13,7 +13,6 @@ import React, {
 
 import SeoTags from "../components/SeoTags";
 import RichText from "../components/home/RichText";
-import styles from "../components/home/StartTile.module.css";
 import homeContent from "../data/home.json";
 import type { HomeContent } from "../utils/homeContent";
 
@@ -22,29 +21,11 @@ const { workExperience, travelDestinations, talks, socialLinks, heroLinks, educa
 import GithubIcon from "../components/icons/github";
 import Section from "../layout/section";
 
-import { getNowPostSummaries, getBlogPostSummaries } from "../utils/blog";
-import { getGalleryManifest } from "../utils/gallery-server";
-import { getHomeTileImages, getHomeTileUrl } from "../utils/gallery";
-
-type StartTiles = { tiles: Record<string, { photo?: string; caption?: string }> };
-
-export function getStaticProps(): { props: StartTiles } {
-  const manifest = getGalleryManifest();
-  const { now, images, plays } = getHomeTileImages(manifest);
-  const latestTitle = getBlogPostSummaries()[0]?.title;
-  return { props: { tiles: {
-    now: { photo: getHomeTileUrl(now), caption: getNowPostSummaries()[0]?.title || "" },
-    blog: { photo: "/design/blog-botanical.webp", caption: latestTitle ? `“${latestTitle}”` : "" },
-    images: { photo: getHomeTileUrl(images), caption: images?.albumTitle || "" },
-    plays: { photo: getHomeTileUrl(plays) },
-  } } };
-}
-
-function HomePage({tiles}: StartTiles) {
+function HomePage() {
   useEffect(() => {
     const root = document.documentElement;
     const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    root.style.scrollBehavior = "smooth";
 
     return () => {
       root.style.scrollBehavior = previousScrollBehavior;
@@ -54,18 +35,18 @@ function HomePage({tiles}: StartTiles) {
   return (
     <>
       <SeoTags
-        title="bogas04"
+        title={settings.name}
         description={settings.seoDescription}
         imageUrl={settings.profileImage}
         pageUrl="https://bogas04.fyi/"
       />
-      <main id="top">
-        <Hero tiles={tiles} />
+      <main>
+        <Hero />
         <Work />
         <Travel />
         <Education />
         <Talks />
-        <Social tiles={tiles} />
+        <Social />
       </main>
     </>
   );
@@ -73,25 +54,30 @@ function HomePage({tiles}: StartTiles) {
 
 export default HomePage;
 
-function Hero({tiles}: StartTiles) {
+function Hero() {
   const links = heroLinks;
 
   return (
-    <section className="relative bg-[#6934c6] px-[5%] pb-20 pt-16 text-white sm:pt-10 lg:flex lg:min-h-[94svh] lg:items-center lg:py-20">
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-11 sm:gap-8 lg:grid-cols-[.79fr_1fr] lg:gap-[5%]">
-        <div>
-          <div className="flex items-center gap-5 lg:block">
-            <img src={settings.profileImage} alt={`Portrait of ${settings.name}`} className="ml-2 size-20 -rotate-6 object-cover shadow-[7px_7px_#d8baff] lg:size-36" />
-            <h1 className="m-0 font-display text-[clamp(4rem,15vw,8rem)] leading-tight tracking-[-.07em] lg:text-[clamp(7rem,12vw,12rem)]">{settings.name}</h1>
-          </div>
-          <p className="mt-8 max-w-2xl text-base leading-[1.75] sm:mt-6 sm:text-lg sm:leading-relaxed lg:mt-1 lg:text-[clamp(1.15rem,1.65vw,1.55rem)]">{settings.intro}</p>
-        </div>
-      <nav aria-label="Find me online" className="grid w-full grid-cols-2 gap-3.5 sm:gap-2.5">
+    <Section className="min-h-[91vh]" style={{ zIndex: 10 }}>
+      <h1 className="flex flex-col items-center text-center max-md:text-7xl md:max-lg:text-8xl">
+        <img
+          src={settings.profileImage}
+          alt={`Portrait of ${settings.name}`}
+          className="bg-white rounded-full border-4 border-white min-w-24 min-h-24 w-6 h-6 relative"
+        />
+        {settings.name}
+      </h1>
+
+      <p className="mx-auto mt-2 max-w-2xl text-center text-base leading-relaxed text-white/90 md:text-lg">
+        {settings.intro}
+      </p>
+
+      <nav aria-label="Find me online" className="mx-auto mt-10 mb-6 grid w-full max-w-4xl grid-cols-2 gap-3 sm:gap-4">
         {(() => {
           const renderLink = ({ label, subtitle, href, icon }: (typeof links)[number], compact = false) => {
           const external = /^(?:https?:)?\/\//.test(href);
           const glyph = (
-            <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${compact ? "size-6 sm:size-12" : "size-8 sm:size-12"}`}>
+            <span aria-hidden="true" className={`flex shrink-0 items-center justify-center ${compact ? "h-8 w-8 sm:h-12 sm:w-12" : "h-10 w-10 sm:h-20 sm:w-20"}`}>
               {icon === "images" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><rect x="3" y="3" width="18" height="18" rx="1" /><circle cx="16.5" cy="8" r="1.5" fill="currentColor" stroke="none" /><path d="m4 18 5-5 4 4 2-2 5 5" /></svg>}
               {icon === "plays" && <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="M13 9h22c4.5 0 7.2 2.7 8.4 7.3l2.5 9.5c1.1 4.3-3.1 6.8-6.2 4.3l-5.8-4.6H14.1l-5.8 4.6c-3.1 2.5-7.3 0-6.2-4.3l2.5-9.5C5.8 11.7 8.5 9 13 9Z" /><path d="M13 14v7M9.5 17.5h7" /><g fill="currentColor" stroke="none"><circle cx="34" cy="13.5" r="1.35" /><circle cx="30" cy="17.5" r="1.35" /><circle cx="38" cy="17.5" r="1.35" /><circle cx="34" cy="21.5" r="1.35" /></g></svg>}
               {icon === "now" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-full w-full"><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 3" strokeLinecap="square" /></svg>}
@@ -99,26 +85,18 @@ function Hero({tiles}: StartTiles) {
               {icon === "random" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="M3 6h3c5 0 5 12 10 12h5m-3-3 3 3-3 3M3 18h3c3 0 4-3 6-6m2-3c1-2 2-3 5-3h2m-3-3 3 3-3 3" /></svg>}
               {icon === "feeds" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" className="h-full w-full"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" /><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" /></svg>}
               {icon === "slashes" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-full w-full"><path d="M9 3 4 21M20 3l-5 18" /></svg>}
-              {icon === "linkedin" && <span className="font-sans text-4xl font-black leading-none tracking-tight sm:text-4xl">in</span>}
+              {icon === "linkedin" && <span className="font-sans text-4xl font-black leading-none tracking-tight sm:text-7xl">in</span>}
               {icon === "github" && <GithubIcon className="h-full w-full fill-current" />}
             </span>
           );
-          const words = <span className="flex min-w-0 flex-col"><span className={`font-bold lowercase leading-none ${compact ? "text-base sm:text-2xl" : "text-xl sm:text-3xl"}`}>{label}</span><span className={`${compact ? "mt-1 text-xs sm:text-sm" : "mt-2 text-sm"} leading-snug opacity-80`}>{tiles[icon]?.caption || subtitle}</span></span>;
+          const words = <span className="flex min-w-0 flex-col"><span className={`font-bold lowercase leading-none ${compact ? "text-base sm:text-2xl" : "text-xl sm:text-3xl"}`}>{label}</span><span className={`${compact ? "mt-1 text-xs sm:text-sm" : "mt-2 text-sm"} leading-snug opacity-80`}>{subtitle}</span></span>;
           const common = "group min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
-          const social = icon === "github" || icon === "linkedin";
-          const photo = tiles[icon]?.photo;
-          const style = photo ? {
-            "--tile-photo": `url("${process.env.NEXT_PUBLIC_PREVIEW_PATH || ""}${photo}")`,
-          } as React.CSSProperties : undefined;
-          const className = `${common} ${photo ? styles.tile : ""} flex justify-between gap-2 overflow-hidden text-white hover:outline-4 hover:outline-white/80 ${social ? "items-center bg-[#5626a8] p-3 sm:p-4" : compact ? "min-h-28 flex-col-reverse items-start bg-[#47218e] p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-end bg-[#49228f] p-4 sm:bg-[#381875] [&>span:first-child]:w-full sm:min-h-[clamp(165px,23vh,220px)] sm:p-5"}`;
-          const content = <>{words}<span className={photo
-            ? "opacity-80"
-            : "opacity-80 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-rotate-12 motion-safe:group-focus-visible:-rotate-12"
-          }>{glyph}</span></>;
+          const className = `${common} flex justify-between gap-3 overflow-hidden bg-[#30145e] text-white transition-colors sm:hover:bg-[#49217d] ${compact ? "min-h-28 flex-col-reverse items-start p-3 sm:min-h-36 sm:p-4" : "min-h-36 flex-col-reverse items-start p-4 sm:min-h-44 sm:flex-row sm:items-end sm:p-5"}`;
+          const content = <>{words}<span className="opacity-80 transition-transform group-hover:rotate-[-8deg] motion-reduce:transform-none">{glyph}</span></>;
           return external ? (
-            <a key={href} href={href} style={style} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
           ) : (
-            <Link key={href} href={href} data-tile={photo ? icon : undefined} aria-label={`${label} ${subtitle}`} style={style} className={className}>{content}</Link>
+            <Link key={href} href={href} className={className}>{content}</Link>
           );
           };
           const socialLinks = links.filter((link) => link.icon === "linkedin" || link.icon === "github");
@@ -126,15 +104,14 @@ function Hero({tiles}: StartTiles) {
           const extraLinks = links.filter((link) => extraIcons.has(link.icon));
           return <>
             {links.filter((link) => link.icon !== "linkedin" && link.icon !== "github" && !extraIcons.has(link.icon)).map((link) => renderLink(link))}
-            {extraLinks.length > 0 && <span style={{ gridColumn: "1 / -1" }} className="grid grid-cols-3 gap-3.5 sm:gap-2.5">{extraLinks.map((link) => renderLink(link, true))}</span>}
+            {extraLinks.length > 0 && <span style={{ gridColumn: "1 / -1" }} className="grid grid-cols-3 gap-3 sm:gap-4">{extraLinks.map((link) => renderLink(link, true))}</span>}
             <span className="contents">
               {socialLinks.map((link) => renderLink(link))}
             </span>
           </>;
         })()}
       </nav>
-      </div>
-    </section>
+    </Section>
   );
 }
 // Each boundary keeps its own angle, without skewing the section or its contents.
@@ -152,23 +129,24 @@ function Work() {
   const reading = readingId !== null;
   const [activeIndex, setActiveIndex] = useState(chronologicalJobs.length - 1);
   const [chosenYear, setChosenYear] = useState<number | null>(null);
-  // Equal-width slots and symmetric padding put the first snap point at zero.
-  // ResizeObserver updates the pitch outside the scroll handler.
-  const pitch = useRef(0);
-  const lastIndex = useRef(activeIndex);
-  const updateActive = (event: React.UIEvent<HTMLDivElement>) => {
-    if (!pitch.current || readingIdRef.current !== null) return;
-    const index = Math.max(0, Math.min(chronologicalJobs.length,
-      Math.round(event.currentTarget.scrollLeft / pitch.current)));
-    if (index === lastIndex.current) return;
-    lastIndex.current = index;
-    setActiveIndex(index);
+  const updateActive = () => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const center = carousel.scrollLeft + carousel.clientWidth / 2;
+    const cards = Array.from(carousel.querySelectorAll<HTMLElement>("[data-work-card]"));
+    const closest = cards.reduce((best, card, index) =>
+      Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
+      Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - center) ? index : best, 0);
+    setActiveIndex(closest);
   };
-  const moveTo = useCallback((index: number) => {
-    if (index < 0 || index > chronologicalJobs.length || !pitch.current) return;
-    carouselRef.current?.scrollTo({ top: 0, left: index * pitch.current, behavior: "instant" });
-  }, [chronologicalJobs]);
-  const updateWorkUrl = useCallback((id: string | null, replace = false) => {
+  const moveTo = (index: number) => {
+    const carousel = carouselRef.current;
+    const card = carousel?.querySelectorAll<HTMLElement>("[data-work-card]")[index];
+    if (!carousel || !card) return;
+    carousel.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - carousel.clientWidth / 2,
+      behavior: "instant" });
+  };
+  const updateWorkUrl = (id: string | null, replace = false) => {
     const url = new URL(window.location.href);
     if (id) {
       url.searchParams.set("work", id);
@@ -177,18 +155,18 @@ function Work() {
       url.searchParams.delete("work");
       if (url.hash === "#work") url.hash = "";
     }
-    const href = `${url.pathname.slice(router.basePath.length)}${url.search}${url.hash}`;
+    const href = `${url.pathname}${url.search}${url.hash}`;
     void (replace ? router.replace(href, undefined, { shallow: true, scroll: false }) : router.push(href, undefined, { shallow: true, scroll: false }));
-  }, [router]);
-  const changeReading = useCallback((next: boolean) => {
+  };
+  const changeReading = (next: boolean) => {
     if (!next) {
       document.getElementById("work")?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-    const id = next ? workId(chronologicalJobs[lastIndex.current]) : null;
+    const id = next ? workId(chronologicalJobs[activeIndex]) : null;
     readingIdRef.current = id;
     setReadingId(id);
     updateWorkUrl(id);
-  }, [chronologicalJobs,updateWorkUrl]);
+  };
   useEffect(() => {
     if (!router.isReady) return;
     const syncWorkFromUrl = () => {
@@ -217,19 +195,7 @@ function Work() {
   }, [router.isReady, router.events]);
   useLayoutEffect(() => {
     if (!reading) {
-      const slot = carouselRef.current?.firstElementChild;
-      if (!slot) return;
-      lastIndex.current = activeIndex;
-      pitch.current = slot.getBoundingClientRect().width;
       moveTo(activeIndex);
-      const observer = new ResizeObserver(([entry]) => {
-        const width = entry.contentRect.width;
-        if(width && width !== pitch.current) {
-          pitch.current = width;
-          moveTo(lastIndex.current);
-        }
-      });
-      observer.observe(slot);
       if (nextSectionTopRef.current !== null) {
         const nextSection = document.getElementById("travel");
         if (nextSection) {
@@ -237,7 +203,6 @@ function Work() {
         }
         nextSectionTopRef.current = null;
       }
-      return () => observer.disconnect();
     }
   }, [reading]);
   useEffect(() => {
@@ -270,39 +235,27 @@ function Work() {
   const lastYear = workLastYear;
   const isWildcard = activeIndex === chronologicalJobs.length;
   const selectedYear = isWildcard ? null : chosenYear !== null && chosenYear >= bounds[activeIndex].start && chosenYear <= bounds[activeIndex].end
-    ? chosenYear : activeIndex === 0 || bounds[activeIndex-1].endMonth > bounds[activeIndex].endMonth
-      ? bounds[activeIndex].start : bounds[activeIndex].end;
+    ? chosenYear : bounds[activeIndex].end;
   useEffect(() => {
     const ruler = rulerRef.current;
-    if (!ruler || ruler.scrollWidth <= ruler.clientWidth) return;
     const selected = ruler?.querySelector<HTMLElement>("[aria-pressed=true]");
     if (ruler && selected) ruler.scrollTo({ left: selected.offsetLeft + selected.offsetWidth / 2 - ruler.clientWidth / 2, behavior: "instant" });
   }, [selectedYear, reading]);
   const selectYear = (year: number) => {
     setChosenYear(year);
-    // Prefer the last new job that year. Among continuing jobs, prefer the longest remaining one.
-    const started = bounds.findLastIndex(period => period.start === year);
-    const matching = started >= 0 ? started : bounds.reduce((best, period, i) =>
-      period.start <= year && year <= period.end && (best < 0 || period.endMonth >= bounds[best].endMonth)
-        ? i : best, -1);
+    const matching = bounds.findLastIndex((period) => year >= period.start && year <= period.end);
     const closest = matching >= 0 ? matching : bounds.reduce((best, period, index) =>
       Math.abs(period.end - year) < Math.abs(bounds[best].end - year) ? index : best, 0);
     moveTo(closest);
   };
   return (
     <Section
-      className={`${sectionEdge} before:bg-[#6934c6] before:[clip-path:polygon(0_0,100%_0,100%_65%,0_0)] [&_h2]:!mx-[-5vw] [&_h2]:!px-[calc(5vw+10px)]`}
+      className={`${sectionEdge} before:bg-[#673ab7] before:[clip-path:polygon(0_0,100%_0,100%_65%,0_0)] [&_h2]:!mx-[-5vw] [&_h2]:!px-[calc(5vw+10px)]`}
       color="grey"
       style={{ zIndex: 12 }}
       id="work"
     >
-      <h2 className="flex items-center justify-between">
-        <span>{settings.workHeading}</span>
-        {!reading && <span className="flex gap-3 font-body text-2xl">
-          <button aria-label="Previous workplace" disabled={activeIndex===0} onClick={()=>moveTo(activeIndex-1)} className="grid size-11 place-items-center rounded-full border-2 hover:bg-white hover:text-black disabled:opacity-30">←</button>
-          <button aria-label="Next workplace" disabled={isWildcard} onClick={()=>moveTo(activeIndex+1)} className="grid size-11 place-items-center rounded-full border-2 hover:bg-white hover:text-black disabled:opacity-30">→</button>
-        </span>}
-      </h2>
+      <h2>{settings.workHeading}</h2>
 
       <div className="relative -mx-[5vw] pt-3">
         {reading ? (
@@ -313,46 +266,38 @@ function Work() {
                 else startTransition(() => changeReading(false));
               }} aria-label="Close highlights" className="flex h-11 w-11 items-center justify-center border-2 border-current bg-white text-3xl font-bold leading-none text-[#261a38] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none">×</button>
             </div>
-            <WorkExperience jobs={chronologicalJobs.find(jobs=>workId(jobs)===readingId)!} offset={0} index={activeIndex} onSelect={moveTo} reading onReadingChange={changeReading} />
+            <WorkExperience jobs={chronologicalJobs[activeIndex]} offset={0} onSelect={() => {}} reading onReadingChange={changeReading} />
             <div ref={endRef} className="h-1" aria-hidden="true" />
           </>
         ) : <>
-        <div className="relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-[101] after:h-20 after:bg-gradient-to-t after:from-[#343a40] after:to-transparent">
         <div ref={carouselRef} onScroll={updateActive} role="region" aria-roledescription="carousel" aria-label="Work experience" tabIndex={0}
-          onKeyDown={e=>{
-            if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
-              e.preventDefault();
-              moveTo(activeIndex+(e.key==="ArrowLeft"?-1:1));
-            }
-          }}
-          className="relative flex items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory px-[max(1rem,calc((100%-min(34vw,14rem))/2))] pt-8 pb-28 [perspective:1000px] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+          className="relative flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[max(1rem,calc((100%-min(34vw,14rem))/2))] pt-16 pb-24 [perspective:1000px] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
           {chronologicalJobs.map((jobs, index) => (
-            <div key={jobs[0].id} data-work-card style={{ zIndex: index===activeIndex ? 100 : index<activeIndex ? index+1 : chronologicalJobs.length-index+1 }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
-              <WorkExperience jobs={jobs} offset={Math.sign(index - activeIndex)} index={index} onSelect={moveTo} reading={false} onReadingChange={changeReading} />
+            <div key={jobs[0].id} data-work-card style={{ zIndex: 100 - Math.abs(index - activeIndex) }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
+              <WorkExperience jobs={jobs} offset={index - activeIndex} onSelect={() => moveTo(index)} reading={false} onReadingChange={changeReading} />
             </div>
           ))}
-          <div data-work-card style={{ zIndex: isWildcard ? 100 : 1 }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
+          <div data-work-card style={{ zIndex: 100 - Math.abs(chronologicalJobs.length - activeIndex) }} className="relative flex w-[min(34vw,14rem)] shrink-0 snap-center">
             <a href={settings.wildcardUrl} target="_blank" rel="noopener noreferrer"
               onClick={(event) => { if (!isWildcard) { event.preventDefault(); moveTo(chronologicalJobs.length); } }}
               style={{ transform: isWildcard ? "none" : "perspective(1000px) rotateY(-55deg) scale(0.9)" }}
-              className={`relative ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] flex w-[min(70vw,30rem)] shrink-0 flex-col justify-between bg-[#ffdf5d] p-5 text-[#261a38] no-underline shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-8 motion-reduce:transition-none ${isWildcard ? "" : "brightness-75 saturate-[.6]"} hover:brightness-100 hover:saturate-100 focus-visible:brightness-100 focus-visible:saturate-100`}>
-              <span aria-hidden="true" className="flex justify-between font-body text-[clamp(7rem,20vw,12rem)] font-extrabold leading-none">?<span className="text-[.55em]">↗</span></span>
+              className={`relative ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] flex w-[min(70vw,30rem)] shrink-0 flex-col justify-between bg-[#ffdf5d] p-5 text-[#261a38] no-underline shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-8 motion-reduce:transition-none ${isWildcard ? "" : "brightness-75 saturate-[.6]"} hover:brightness-100 hover:saturate-100 focus-visible:brightness-100 focus-visible:saturate-100`}>
+              <span aria-hidden="true" className="font-body text-[clamp(7rem,20vw,12rem)] font-extrabold leading-none">?</span>
               <span><span className="block font-body text-2xl font-extrabold">{settings.wildcardTitle}</span><span className="mt-2 block font-display text-lg sm:text-xl">{settings.wildcardText}</span></span>
             </a>
           </div>
         </div>
-        </div>
-        <div className="mx-auto max-w-6xl px-[5vw]">
+        <div className="mx-auto mt-4 max-w-5xl px-[5vw]">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-white/20 pb-3">
             <p className="m-0 font-display text-xl leading-tight sm:text-2xl">{isWildcard ? settings.wildcardTitle : chronologicalJobs[activeIndex][0].company} {selectedYear !== null && <span className="font-utility text-sm text-white/70">/ {selectedYear}</span>}</p>
             <p className="m-0 font-utility text-xs uppercase tracking-wide text-white/70">{settings.carouselHint}</p>
           </div>
-          <div ref={rulerRef} className="overflow-x-auto overflow-y-hidden pb-3 [scrollbar-width:thin]" aria-label="Work timeline">
+          <div ref={rulerRef} className="overflow-x-auto pb-3 [scrollbar-width:thin]" aria-label="Work timeline">
             <div className="relative flex min-w-[42rem] border-t-2 border-white/70 pt-0">
               {Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index).map((year) => (
                 <button key={year} type="button" onClick={() => selectYear(year)} aria-label={`Show work from ${year}`} aria-pressed={year === selectedYear}
-                  className={`group relative flex min-h-14 flex-1 flex-col items-center pt-4 text-xs tabular-nums focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white ${year === selectedYear ? "font-bold text-[#ffdf5d]" : "text-white/65 hover:text-white"}`}>
-                  <span aria-hidden="true" className={`absolute top-0 left-1/2 h-3 w-px -translate-x-1/2 ${year === selectedYear ? "h-4 w-1 bg-[#ffdf5d]" : "bg-white/70"}`} />
+                  className={`group relative flex min-h-14 flex-1 flex-col items-center pt-4 text-xs tabular-nums focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white ${year === selectedYear ? "font-bold text-white" : "text-white/65 hover:text-white"}`}>
+                  <span aria-hidden="true" className={`absolute top-0 left-1/2 h-3 w-px -translate-x-1/2 ${year === selectedYear ? "h-4 w-1 bg-white" : "bg-white/70"}`} />
                   <span aria-hidden="true" className="absolute top-0 left-1/4 h-1.5 w-px bg-white/40" />
                   <span aria-hidden="true" className="absolute top-0 left-3/4 h-1.5 w-px bg-white/40" />
                   {year}
@@ -362,7 +307,7 @@ function Work() {
           </div>
         </div>
         </>}
-        <div className="mt-6 px-[5vw] pb-10 text-center font-display text-xl italic text-white/80 sm:text-2xl">
+        <div className="mt-12 px-[5vw] pb-4 text-2xl font-bold uppercase">
           And much more, meet up for a &#9749; coffee if my work interests you
         </div>
       </div>
@@ -380,15 +325,14 @@ const workCardThemes: Record<string, string> = {
   refiral: "bg-teal-600",
 };
 const defaultWorkCardTheme = "bg-[#673ab7]";
-const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const parseMonth = (value: string) => {
-  const [month, year] = value.split(" ");
-  const monthIndex = monthNames.indexOf(month);
-  return monthIndex < 0 || !/^\d{4}$/.test(year ?? "") ? null : Number(year) * 12 + monthIndex;
-};
-
 const formatEmploymentLength = (duration: string) => {
   const [start, end] = duration.split(/\s[-–]\s/);
+  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const parseMonth = (value: string) => {
+    const [month, year] = value.split(" ");
+    const monthIndex = monthNames.indexOf(month);
+    return monthIndex < 0 || !/^\d{4}$/.test(year ?? "") ? null : Number(year) * 12 + monthIndex;
+  };
   const startMonth = parseMonth(start);
   const now = new Date();
   const endMonth = end === "Present" ? now.getFullYear() * 12 + now.getMonth() : parseMonth(end ?? "");
@@ -405,7 +349,7 @@ const formatEmploymentLength = (duration: string) => {
 
 const workHighlightClasses = "[&_mark]:[box-decoration-break:clone] [&_mark]:bg-transparent [&_mark]:[background-image:linear-gradient(177deg,transparent_0%,transparent_7%,#ffdf5d_8%,#ffdf5d_92%,transparent_93%)] [&_mark]:px-1 [&_mark]:font-bold [&_mark]:text-[#261a38]";
 
-const WorkExperience = React.memo(function WorkExperience({ jobs, offset, index, onSelect, reading, onReadingChange }: { jobs: (typeof workExperience)[number][]; offset: number; index:number; onSelect: (index:number) => void; reading: boolean; onReadingChange: (reading: boolean) => void }) {
+function WorkExperience({ jobs, offset, onSelect, reading, onReadingChange }: { jobs: (typeof workExperience)[number][]; offset: number; onSelect: () => void; reading: boolean; onReadingChange: (reading: boolean) => void }) {
   const job = jobs[0];
   const isGrouped = jobs.length > 1;
   const rolesInChronologicalOrder = isGrouped ? [...jobs].reverse() : jobs;
@@ -439,27 +383,22 @@ const WorkExperience = React.memo(function WorkExperience({ jobs, offset, index,
   const employmentLength = formatEmploymentLength(combinedDuration);
 
   const shared = (name: string, children: React.ReactNode) =>
-    <ViewTransition name={offset===0 ? `work-${name}` : undefined}
-      default={offset===0 ? "auto" : "none"}>{children}</ViewTransition>;
+    offset === 0 ? <ViewTransition name={`work-${name}`}>{children}</ViewTransition> : children;
   const card = (
     <article
       onClickCapture={(event) => {
         if (offset !== 0) {
           event.preventDefault();
           event.stopPropagation();
-          onSelect(index);
+          onSelect();
         }
       }}
       onClick={reading ? undefined : handleCardClick}
       style={{
         transform: offset === 0 ? "none" : `perspective(1000px) rotateY(${offset < 0 ? 55 : -55}deg) scale(0.9)`,
       }}
-      className={`relative p-5 ${reading ? "w-full cursor-auto" : "flex flex-col cursor-pointer"} ${reading ? "" : "ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] w-[min(70vw,30rem)] shrink-0"} shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-200 sm:p-8 motion-reduce:transition-none ${reading ? "!px-[calc(5vw+10px)] py-8 sm:py-12 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12" : ""} ${offset === 0 ? "" : "brightness-75 saturate-[.6]"} ${theme} ${reading ? "" : "hover:brightness-100 hover:saturate-100 focus-within:brightness-100 focus-within:saturate-100"}`}
+      className={`relative p-5 ${reading ? "w-full cursor-auto" : "flex flex-col cursor-pointer"} ${reading ? "" : "ml-[calc((min(34vw,14rem)-min(70vw,30rem))/2)] w-[min(70vw,30rem)] shrink-0"} shadow-[0_12px_35px_rgba(0,0,0,0.6)] origin-center transition-transform duration-300 sm:p-8 motion-reduce:transition-none ${reading ? "!px-[calc(5vw+10px)] py-8 sm:py-12 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12" : ""} ${offset === 0 ? "" : "brightness-75 saturate-[.6]"} ${theme} ${reading ? "" : "hover:brightness-100 hover:saturate-100 focus-within:brightness-100 focus-within:saturate-100"}`}
     >
-      {/* Reflect only the visible footer. Full-card box-reflect repaints on vertical scroll. */}
-      {!reading && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[calc(100%+4px)] flex h-28 scale-y-[-1] items-end bg-inherit p-5 opacity-25 sm:p-8">
-        <span className="flex min-h-11 items-center border-2 border-[#261a38] bg-[#ffdf5d] px-4 py-2 font-body text-base font-extrabold text-[#261a38] shadow-[4px_4px_0_#261a38]">Read highlights ↓</span>
-      </div>}
       <div className={reading ? `mx-auto w-full max-w-5xl ${hasLongAchievements ? "" : management.length ? "lg:[@media(min-height:1100px)]:sticky lg:[@media(min-height:1100px)]:top-[calc(clamp(2.7rem,6vw,4.2rem)+4vw+1rem)]" : "lg:sticky lg:top-[calc(clamp(2.7rem,6vw,4.2rem)+4vw+1rem)]"}` : "flex flex-1 flex-col"}>
         <h3 className={reading ? "m-0 pr-14" : "m-0"}>
           <button
@@ -467,7 +406,7 @@ const WorkExperience = React.memo(function WorkExperience({ jobs, offset, index,
             aria-expanded={isExpanded}
             aria-controls={contentId}
             onClick={toggleDetails}
-            className={`cursor-pointer font-body text-left font-extrabold leading-tight tracking-[-0.03em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${reading ? "text-[clamp(2.25rem,5vw,4rem)]" : "text-[clamp(1.45rem,3vw,2.4rem)]"}`}
+            className={`cursor-pointer font-body text-left font-extrabold leading-tight tracking-[-0.03em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${reading ? "text-[clamp(2.25rem,5vw,4rem)]" : "text-[clamp(1.2rem,3vw,2.1rem)]"}`}
           >
               {shared("company", <span className="block">{job.company}</span>)}
 
@@ -477,7 +416,7 @@ const WorkExperience = React.memo(function WorkExperience({ jobs, offset, index,
 
           </button>
         </h3>
-        {shared("meta", <div className="mt-4 flex flex-wrap items-start gap-2 font-body text-sm font-semibold">
+        {shared("meta", <div className="mt-6 flex flex-wrap items-start gap-3 font-body text-sm font-semibold">
           <span className="bg-black/15 px-3 py-1.5">
             {combinedDuration}{" "}
             {employmentLength && <span className="block sm:inline">({employmentLength})</span>}
@@ -552,7 +491,7 @@ const WorkExperience = React.memo(function WorkExperience({ jobs, offset, index,
     </article>
   );
   return <ViewTransition name={`work-tile-${job.id}`} default={offset === 0 ? "auto" : "none"} enter="none" exit="none">{card}</ViewTransition>;
-});
+}
 
 function WorkDetails({ job }: { job: (typeof workExperience)[number] }) {
   return (
@@ -587,14 +526,6 @@ function WorkDetails({ job }: { job: (typeof workExperience)[number] }) {
 }
 
 function Travel() {
-  const [stamp, setStamp] = useState(0);
-  const destination = travelDestinations[stamp];
-  const covers: Record<string,number> = {"sri-lanka":15,bali:1,"south-korea":7};
-  const focus: Record<string,string> = {ireland:"50% 3%",taiwan:"50% 39%"};
-  const cover = (index:number) => {
-    const photos = travelDestinations[index].images;
-    return photos[covers[travelDestinations[index].albumId] ?? 0] || photos[0];
-  };
   const [shownCard, setShownCard] = useState<(typeof travelDestinations)[number] | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -626,32 +557,28 @@ function Travel() {
     };
   }, []);
 
-  const travelYear = (trip: typeof destination) => trip.description.match(/\d{4}/g)?.at(-1) || "";
-  // Keep neighbouring year labels apart while the dots stay at the map coordinates.
-  const offsets: Record<string, [number,number]> = {
-    ireland: [-36,-13], uk:[31,12], "sri-lanka":[18,25], "maldives-2023":[-36,5],
-    taiwan:[31,2], thailand:[-25,-22], malaysia:[38,4], bali:[23,23], "south-korea":[17,-21],
-  };
+  // Travel destinations with coordinates and info
   const markers = travelDestinations.map((destination, index) => {
-    const position = mapPosition(destination);
-    const [dx,dy] = offsets[destination.albumId] || [0,0];
+    const position = coordsToPosition(destination.lat, destination.lng);
 
     return (
       <div
         key={destination.name}
-        className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black focus-within:z-10 hover:z-10"
-        style={{left:`${position.x}%`,top:`${position.y}%`}}>
-        <svg aria-hidden="true" width="8" height="8" className="absolute overflow-visible"><line x1="4" y1="4" x2={4+dx} y2={4+dy} stroke="black"/></svg>
-        <button style={{left:4+dx,top:4+dy}} title={`${destination.name} · ${destination.description.split("\n")[0]}`}
-          className={`absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 font-utility text-[11px] leading-4 font-bold hover:underline ${stamp===index?"bg-[#a4134c] text-white":"bg-black text-[#fff4bf]"}`}
-          onMouseEnter={()=>setStamp(index)} onFocus={()=>setStamp(index)}
+        className="absolute transform -translate-x-1/2 -translate-y-1/2 z-[0]"
+        style={{
+          left: `${position.x}%`,
+          top: `calc(${position.y}% + ${destination.markerOffsetY ?? 0}px)`,
+        }}
+      >
+        <button
+          className="appearance-none bg-transparent relative bg-white h-2.5 w-2.5 flex border border-black rounded-full text-4xl cursor-pointer transition-transform duration-200 ease-in-out hover:scale-150 active:scale-[1.4]"
           aria-label={`Show photos from ${destination.name}`}
           onClick={(e) => {
             e.stopPropagation();
             setShownCard(destination);
           }}
         >
-          {travelYear(destination)}
+          <span className="absolute -top-10">📌</span>
         </button>
       </div>
     );
@@ -666,31 +593,24 @@ function Travel() {
     >
       <h2>{settings.travelHeading}</h2>
 
-      <div className="mx-auto mb-8 grid max-w-[1340px] items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-        <div className="min-w-0">
-          <p className="max-w-2xl font-display text-xl leading-snug sm:text-2xl lg:text-[clamp(1.6rem,2.15vw,2.25rem)] [&_a]:decoration-2"><RichText>{settings.travelIntro}</RichText></p>
-          <div className="relative mt-6 hidden overflow-hidden sm:block lg:max-h-[max(370px,30vw)]">
-            <div className="relative ml-[-58%] w-[165%] lg:-mt-[4vw]">
-              <img src="/assets/map.png" alt="Map of travel destinations" className="w-full grayscale brightness-150"/>
-              {markers}
-            </div>
-          </div>
-        </div>
-        <div className="relative isolate hidden min-w-0 p-4 before:absolute before:inset-0 before:-z-10 before:rotate-[2deg] before:bg-[#fff9e6] sm:block lg:p-6">
-          <button className="block w-full" aria-label={`Browse ${destination.name} photos`} onClick={()=>setShownCard(destination)}>
-            <img src={cover(stamp)} style={{objectPosition:focus[destination.albumId]}} alt={destination.name} loading="lazy" className="aspect-[3/2] w-full object-cover"/>
-          </button>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="m-0 font-display text-4xl tracking-tight lg:text-6xl">{destination.name}</h3>
-            <span className="rotate-[-5deg] border-y-2 border-dashed border-[#b11a4c] py-1 font-utility text-sm uppercase text-[#b11a4c]">{destination.description.split("\n")[0]}</span>
-          </div>
-          <p className="mt-2 text-base">{destination.description.split("•").pop()}</p>
-          <div className="mt-4 flex items-center justify-between">
-            <Link className="text-base font-bold" href={`/images/${destination.albumId}/`}>Full album ↗</Link>
-            <div className="flex gap-3 text-2xl">
-              {[-1,1].map(step=><button key={step} className="size-10 bg-black text-white" aria-label={step<0?"Previous destination":"Next destination"} onClick={()=>setStamp((stamp+step+travelDestinations.length)%travelDestinations.length)}>{step<0?"←":"→"}</button>)}
-            </div>
-          </div>
+      <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed sm:hidden"><RichText>{settings.travelIntro}</RichText></p>
+
+      <div
+        className="flex justify-center p-8 relative max-sm:hidden "
+        onClick={(e) => {
+          e.stopPropagation();
+          setShownCard(null);
+        }}
+      >
+        <div className="relative inline-block">
+          <img
+            src="/assets/map.png"
+            alt="Grayscale world map used as the background for interactive pins marking Divjot Singh's travel destinations"
+            className="grayscale brightness-150 w-[80vw]"
+          />
+          {markers}
+
+
         </div>
       </div>
 
@@ -708,17 +628,18 @@ function Travel() {
             className="relative isolate text-left text-black p-3 before:absolute before:inset-0 before:-z-10 before:rotate-[-1deg] before:bg-[#fff2bd] before:content-['']"
             key={destination.name}
           >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="m-0 font-display text-4xl tracking-tight">{destination.name}</h3>
-              <span className="-rotate-3 border-y border-dashed border-[#b11a4c] py-1 font-utility text-xs uppercase text-[#b11a4c]">{travelYear(destination)}</span>
-            </div>
             <ImageGallery
               destination={destination.name}
               albumId={destination.albumId}
-              images={[cover(index), ...destination.images.filter(photo=>photo!==cover(index))]}
+              images={destination.images}
               priority={index === 0}
             />
-            <p className="text-base leading-snug">{destination.description.split("•").pop()}</p>
+            <h3 style={{ marginBottom: "0.5rem", fontSize: "1.6rem" }}>
+              {destination.name}
+            </h3>
+            <p style={{ margin: "0", fontSize: "1.2rem", opacity: 0.8 }}>
+              {destination.description}
+            </p>
             <Link href={`/images/${destination.albumId}/`} className="mt-3 inline-block bg-black px-3 py-2 text-base font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
               View all <span className="sr-only">photos from {destination.name}</span>
             </Link>
@@ -726,14 +647,21 @@ function Travel() {
         ))}
       </div>
 
-      <div className="travel-map mx-auto hidden max-w-[1340px] gap-4 px-1 pt-4 pb-14 sm:grid sm:grid-cols-3 lg:grid-cols-5">
-        {travelDestinations.map((trip,i)=>
-          <button key={trip.name} aria-label={`${trip.name} photos`} onFocus={()=>setStamp(i)} onMouseEnter={()=>setStamp(i)}
-            onClick={()=>{setStamp(i);setShownCard(trip)}} aria-pressed={i===stamp}
-            className="relative min-w-0 bg-[#fff2bd] p-2 text-left text-sm leading-tight font-bold transition-transform odd:rotate-[-1deg] even:rotate-[1deg] aria-pressed:-translate-y-2 aria-pressed:rotate-0 aria-pressed:bg-white motion-reduce:transition-none">
-            <img loading="lazy" src={cover(i)} style={{objectPosition:focus[trip.albumId]}} alt="" className="mb-3 aspect-[3/2] w-full object-cover"/>
-            <span className="flex flex-wrap justify-between gap-1 pb-1">{trip.name}<span className="font-utility text-xs">{travelYear(trip)}</span></span>
-          </button>)}
+      <div className="grid max-sm:hidden travel-map grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5 p-8 max-w-[1200px] mx-auto">
+        {travelDestinations.map((destination) => (
+          <button
+            className="relative isolate cursor-pointer text-left text-black p-4 before:absolute before:inset-0 before:-z-10 before:rotate-[-2deg] before:bg-[#fff2bd] before:transition-transform before:content-[''] hover:before:rotate-0 motion-reduce:before:transition-none flex flex-col align-top"
+            onClick={() => {
+              setShownCard(destination);
+            }}
+            key={destination.name}
+          >
+            <h3 className="text-3xl text-black">{destination.name}</h3>
+            <p style={{ margin: "0", fontSize: "1.2rem", opacity: 0.8 }}>
+              {destination.description}
+            </p>
+          </button>
+        ))}
       </div>
     </Section>
   );
@@ -745,110 +673,98 @@ function Education() {
   return (
     <Section className={`${sectionEdge} before:bg-[#ffc107] before:[clip-path:polygon(0_0,100%_0,100%_100%,0_25%)]`} color="pink" style={{ zIndex: 11 }} id="education">
       <h2>{settings.educationHeading}</h2>
-      <div className="mx-auto max-w-[1320px] pt-4 pb-14 md:pb-20 [&_a]:transition-colors">
+      <div className="pb-14 pt-8 md:pb-20 md:pt-12 [&_a]:transition-colors">
         {education.map((school, index) => (
-          <article key={school.name} className="relative isolate grid bg-[#81133f] [&+article]:mt-16 lg:[&+article]:mt-24 lg:grid-cols-[.91fr_1.09fr]">
-            <div className="relative px-6 py-8 sm:px-12 lg:py-12">
-              <span className="mb-4 inline-block font-utility text-base text-[#ffdf5d]">{school.subtitle.match(/\d{4}–\d{4}/)?.[0]}</span>
-              <h3 className={`m-0 whitespace-pre-line font-display font-medium tracking-[-0.05em] ${index === 0 ? "text-[clamp(4.5rem,9vw,8rem)] leading-none" : "text-[clamp(2.8rem,6vw,5rem)] leading-[1.05]"}`}>{school.name}<span aria-hidden="true">.</span></h3>
-              <p className="mt-4 max-w-md whitespace-pre-line text-lg font-bold leading-snug">{school.subtitle.replace(/( · )?\d{4}–\d{4}( · )?/, "")}</p>
-              <button onClick={()=>document.getElementById(`memory-${index}`)?.scrollIntoView()} className="mt-4 inline-block text-base text-[#ffdf5d] underline lg:hidden">Read my memories ↓</button>
+          <article key={school.name} className={`${index ? "mt-14 lg:mt-24" : ""} grid gap-10 border-t-2 border-white pt-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:pt-12`}>
+            <div>
+              <h3 className={`m-0 whitespace-pre-line font-display font-medium tracking-[-0.05em] ${index === 0 ? "text-[clamp(3.5rem,8vw,7rem)] leading-none" : "text-[clamp(2.8rem,6vw,5rem)] leading-[1.05]"}`}>{school.name}<span aria-hidden="true">.</span></h3>
+              <p className="mt-4 max-w-md whitespace-pre-line text-lg font-bold leading-snug">{school.subtitle}</p>
               <div className="mt-8 max-w-xl space-y-4 text-base leading-relaxed [&_a]:[box-decoration-break:clone] [&_a]:bg-[linear-gradient(177deg,transparent_0%,transparent_7%,#ffdf5d_8%,#ffdf5d_92%,transparent_93%)] [&_a]:px-1 [&_a]:font-bold [&_a]:text-[#261a38] [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-2 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
                 {school.facts.map((fact, i) => <p key={i}><RichText>{fact}</RichText></p>)}
               </div>
               <a className={`${highlightedLinkStyle} mt-7 inline-block text-base`} href={school.website} target="_blank" rel="noopener noreferrer">{school.websiteLabel}</a>
             </div>
-            <blockquote id={`memory-${index}`} className="relative isolate m-0 scroll-mt-24 bg-[#fff8e4] px-7 py-12 font-display text-[clamp(1.18rem,1.55vw,1.5rem)] leading-[1.55] text-[#253462] before:absolute before:inset-0 before:-z-10 before:rotate-[1.1deg] before:bg-[#fff8e4] sm:px-14 lg:px-16">
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(transparent_0,transparent_calc(1.55em-1px),#597da32c_calc(1.55em-1px),#597da32c_1.55em)] [background-position:0_3rem]"/>
-              <span aria-hidden="true" className="absolute inset-y-0 left-4 border-l border-red-300 sm:left-10"/>
-              <span aria-hidden="true" className="absolute -top-3 right-6 rotate-3 bg-[#ffdf5d] px-5 py-1 font-utility text-sm text-[#631235]">{school.name.split("\n")[0]}</span>
-              <span aria-hidden="true" className="absolute inset-y-8 -left-4 hidden flex-col justify-around lg:flex">
-                {Array.from({length:11},(_,i)=><i key={i} className="h-2.5 w-8 rounded-full border border-black/40 bg-gradient-to-b from-gray-400 via-white to-gray-600 shadow-sm"/>)}
-              </span>
-              <div className="space-y-[1.55em] first-letter:font-bold [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-[#c2185b] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">{school.story.map((paragraph, i) => <p key={i}><RichText>{paragraph}</RichText></p>)}</div>
+            <blockquote className={`relative isolate m-0 border-l-4 border-[#ffdf5d] px-6 pb-6 pt-12 font-display text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.5] before:absolute before:inset-0 before:-z-10 before:translate-x-2 before:translate-y-2 ${index === 0 ? "before:rotate-[1deg]" : "before:rotate-[-1deg]"} before:bg-[#901044] before:content-[''] sm:px-10 sm:pb-10`}>
+              <span aria-hidden="true" className="absolute -top-8 left-4 select-none text-[8rem] leading-none text-[#ffdf5d] sm:left-8">“</span>
+              <div className="space-y-5 [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-yellow-200 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">{school.story.map((paragraph, i) => <p key={i}><RichText>{paragraph}</RichText></p>)}</div>
             </blockquote>
           </article>
         ))}
-        <p className="mt-7 text-right text-base"><a className={`${linkStyle} font-bold`} href={settings.resumeUrl} target="_blank" rel="noopener noreferrer">{settings.resumeLabel}</a></p>
+        <p className="mt-12 border-t border-white/50 pt-6 text-base"><a className={`${linkStyle} font-bold`} href={settings.resumeUrl} target="_blank" rel="noopener noreferrer">{settings.resumeLabel}</a></p>
       </div>
     </Section>
   );
 }
 function Talks() {
-  const palette = ["bg-[#f3e3c4]", "bg-[#d4e2cf]", "bg-[#efd3c9]", "bg-[#ded8e8]"];
+  const posterColors = ["bg-[#f3e3c4]", "bg-[#d4e2cf]", "bg-[#efd3c9]", "bg-[#ded8e8]"];
   return (
     <Section className={`${sectionEdge} before:bg-[#c2185b] before:[clip-path:polygon(0_0,100%_0,0_75%)]`} color="green" style={{ zIndex: 13 }} id="talks">
       <h2>{settings.talksHeading}</h2>
-      <div className="mx-auto grid max-w-[1400px] gap-7 pt-4 pb-20 sm:grid-cols-2 lg:grid-cols-12">
-        {talks.map((talk,i)=>{
-          const size = i===0 ? "lg:col-span-7" : i===1 ? "lg:col-span-5" : i<5 ? "lg:col-span-4" : "lg:col-span-6";
-          return <article key={talk.title} className={`relative isolate flex min-w-0 flex-col text-[#163f26] before:absolute before:inset-0 before:-z-10 before:translate-y-2 before:bg-[#123b22] odd:before:-rotate-1 even:before:rotate-1 ${size}`}>
-            <a href={talk.video || talk.link} target="_blank" rel="noopener noreferrer" aria-label={`${talk.video?"Watch":talk.linkLabel} ${talk.title}`}
-              className={`group relative block aspect-video overflow-hidden bg-[#153d25] ${i<2?"lg:aspect-auto lg:h-[clamp(17rem,25vw,24rem)]":""}`}>
-              <TalkArtwork talk={talk}/>
-              {talk.video && <span aria-hidden="true" className="absolute right-4 bottom-4 grid size-12 place-items-center bg-[#ffdf5d] text-2xl text-[#163f26] transition-transform group-hover:scale-110 motion-reduce:transition-none">▶</span>}
-            </a>
-            <div className={`flex flex-1 flex-col gap-4 p-5 lg:p-7 ${palette[i%4]}`}>
-              <p className="font-utility text-sm uppercase tracking-wide">{talk.event}</p>
-              <h3 className={`m-0 mb-auto font-body leading-[1.04] font-extrabold tracking-[-.045em] [overflow-wrap:anywhere] ${i===0?"text-4xl lg:text-6xl":"text-3xl lg:text-[clamp(2rem,2.7vw,3rem)]"}`}>{talk.title}</h3>
-              <div className="flex flex-wrap items-center gap-4 border-t-2 border-dashed border-current/40 pt-4 text-base font-bold">
-                {talk.video && <a className="bg-[#163f26] px-3 py-2 text-white no-underline" href={talk.video} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
-                <a href={talk.link} target="_blank" rel="noopener noreferrer">{talk.linkLabel} ↗</a>
-                {talk.eventLink!==talk.video && <a href={talk.eventLink} target="_blank" rel="noopener noreferrer">Event ↗</a>}
+      <div className="grid gap-7 pb-14 pt-6 md:grid-cols-2 md:pb-20 md:pt-10">
+        {talks.map((talk, index) => (
+          <article key={talk.title} className={`relative isolate flex min-w-0 flex-col before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:translate-x-2 before:translate-y-2 before:bg-[#163f26] before:content-[''] ${index % 2 === 0 ? "before:rotate-[1deg]" : "before:rotate-[-1deg]"} ${index === 0 ? "md:col-span-2 sm:flex-row" : "sm:flex-row md:flex-col xl:flex-row"}`}>
+            <div className={`relative min-w-0 overflow-hidden ${index === 0 ? "sm:w-1/2" : "sm:w-2/5 md:w-full xl:w-2/5"}`}>
+              {talk.video ? (
+                <a href={talk.video} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${talk.title}`} className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+                  <img loading="lazy" className="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" alt="" src={talk.image} />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"><span className="flex h-16 w-16 items-center justify-center bg-[#f3e3c4] pl-1 text-3xl text-[#193527]">▶</span></span>
+                </a>
+              ) : (
+                <img loading="lazy" className="aspect-[16/10] h-full w-full object-cover" alt={`Thumbnail for ${talk.title}`} src={talk.image} />
+              )}
+            </div>
+            <div className={`flex min-w-0 flex-1 flex-col items-start justify-between gap-5 p-5 text-[#193527] sm:p-7 ${posterColors[index % posterColors.length]}`}>
+              <h3 className={`m-0 font-body font-extrabold leading-[1.1] tracking-[-0.03em] ${index === 0 ? "text-[clamp(2rem,4vw,3.5rem)]" : "text-[clamp(1.5rem,2.5vw,2.5rem)]"}`}>
+                {talk.title}
+              </h3>
+              <div className="w-full">
+                <p className="mb-4 text-base font-medium leading-snug">{talk.event}</p>
+                <div className="flex flex-wrap gap-2">
+                  <a className="bg-[#193527] px-3 py-2 text-sm font-bold text-white no-underline hover:bg-[#315b41] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href={talk.link} target="_blank" rel="noopener noreferrer" aria-label={`${talk.title}: ${talk.linkLabel.toLowerCase()}`}>{talk.linkLabel} ↗</a>
+                  {talk.video && <a className="bg-[#193527] px-3 py-2 text-sm font-bold text-white no-underline hover:bg-[#315b41] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href={talk.video} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${talk.title}`}>Video ↗</a>}
+                  {talk.eventLink !== talk.video && <a className="bg-[#193527] px-3 py-2 text-sm font-bold text-white no-underline hover:bg-[#315b41] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href={talk.eventLink} target="_blank" rel="noopener noreferrer" aria-label={`${talk.title}: event details`}>Event ↗</a>}
+                </div>
               </div>
             </div>
-          </article>;
-        })}
+          </article>
+        ))}
       </div>
     </Section>
   );
 }
 
-function TalkArtwork({talk}: {talk:(typeof talks)[number]}) {
-  const [failed,setFailed] = useState(false);
-  if(failed) return <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,#163f26_0_15px,#215434_15px_30px)] font-display text-[clamp(2rem,5vw,6rem)] text-[#ffdf5d]">❝　❞</span>;
-  return <img loading="lazy" src={talk.image} alt="" onError={()=>setFailed(true)} className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"/>;
-}
-
-function Social({tiles}:StartTiles) {
-  const profiles = heroLinks.filter(link=>["linkedin","github"].includes(link.icon));
-  const links = [...socialLinks, ...profiles.map(link=>({url:link.href,title:link.label}))];
+function Social() {
   return (
-    <Section className={`${sectionEdge} lowercase before:bg-[#2e7d32] before:[clip-path:polygon(0_0,100%_0,100%_80%,0_10%)]`} color="blue" style={{ zIndex: 13 }} id="social">
+    <Section className={`${sectionEdge} before:bg-[#2e7d32] before:[clip-path:polygon(0_0,100%_0,100%_80%,0_10%)]`} color="blue" style={{ zIndex: 13 }} id="social">
       <h2>{settings.socialHeading}</h2>
-      <div className="mx-auto grid max-w-[1160px] items-center gap-12 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24 lg:py-24">
-        <h3 className="m-0 font-display text-[clamp(3rem,5vw,5.5rem)] leading-tight tracking-[-.05em] lg:order-2">@bogas04</h3>
-        <nav aria-label="Social links" className="grid grid-cols-2 gap-2 font-body text-lg leading-tight sm:text-2xl">
-          <Link href="/now/" className="col-span-2 flex min-h-28 items-center gap-5 bg-[#24358b] p-4 no-underline hover:bg-[#182970]">
-            <img src={settings.profileImage} loading="lazy" alt="" className="size-20 object-cover sm:size-24"/>
-            <span className="flex flex-col gap-2"><span className="text-sm text-white/80">what’s new</span>{tiles.now?.caption || "my scrapbook"}</span>
-          </Link>
-          {links.map(({title,url})=>
-            <a key={url} href={url} target={/^https?:|^\/\//.test(url)?"_blank":undefined} rel="noopener noreferrer" className="flex min-h-24 items-end justify-between gap-2 bg-[#31449e] p-4 no-underline hover:bg-[#192b7a]">
-              {title}<span aria-hidden="true" className="text-base text-white/70">↗</span>
-            </a>)}
-        </nav>
+      <div className="w-full px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {socialLinks.map((link) => (
+            <div className="px-4 text-center" key={link.url}>
+              <p className="h-96 flex justify-center items-center text-2xl font-bold pb-4 uppercase">
+                {link.url.startsWith("/") && !link.url.startsWith("//") ? (
+                  <Link className="text-blue-50" href={link.url}>{link.title}</Link>
+                ) : (
+                  <a target="_blank" rel="noopener noreferrer" className="text-blue-50" href={link.url}>{link.title}</a>
+                )}
+              </p>
+            </div>
+          ))}
+          <div className="col-span-full px-4 text-center">
+            <p className="text-8xl text-center text-[120px]">🤷‍♂️</p>
+          </div>
+        </div>
       </div>
-      <footer className="mx-auto flex max-w-[1320px] items-center justify-between border-t border-white/50 py-6 text-base">
-        <Link href="/feeds/">Follow via RSS or Atom</Link>
-        <span aria-hidden="true" className="text-4xl">🤷‍♂️</span>
-        <a href="#top">Back to top ↑</a>
-      </footer>
     </Section>
   );
 }
 
-// The artwork is not equirectangular. Coordinates measured on its 2000 × 1054 rendering.
-const mapAnchors: Record<string, [number,number]> = {
-  ireland:[966,321], uk:[991,334], "sri-lanka":[1448,612], "maldives-2023":[1407,634],
-  taiwan:[1675,513], thailand:[1551,568], malaysia:[1563,626], bali:[1639,694], "south-korea":[1707,435],
-};
+// Utility function to convert lat/lng to percentage position on Equirectangular projection
+const coordsToPosition = (lat: number, lng: number) => ({
+  x: ((lng + 180) / 360) * 100,
+  y: ((90 - lat) / 180) * 100 + 10,
+});
 
-function mapPosition({albumId,lat,lng}: (typeof travelDestinations)[number]) {
-  const point = mapAnchors[albumId];
-  if(point) return {x:point[0]/20,y:point[1]/10.54};
-  return {x:((lng+180)/360)*100,y:((90-lat)/180)*100+10};
-}
 
 const companyGroupKey = (id: string) => {
   if (id.startsWith("swiggy-")) return "swiggy";
@@ -877,18 +793,12 @@ const groupedWorkExperience = workExperience.reduce<
   return groups;
 }, []);
 
-const startOfGroup = (jobs: typeof workExperience) =>
-  parseMonth(jobs[jobs.length - 1].duration.split(" - ")[0]) ?? 0;
-
-const chronologicalWorkExperience = [...groupedWorkExperience].sort(
-  (a, b) => startOfGroup(a) - startOfGroup(b),
-);
+const chronologicalWorkExperience = [...groupedWorkExperience].reverse();
 const workYearBounds = chronologicalWorkExperience.map((jobs) => {
   const start = jobs[jobs.length - 1].duration.split(" - ")[0];
   const end = jobs[0].duration.split(" - ")[1];
   return {
     start: Number(start.slice(-4)),
-    endMonth: end === "Present" ? Infinity : parseMonth(end) ?? 0,
     end: end === "Present" ? new Date().getFullYear() : Number(end.slice(-4)),
   };
 });
@@ -916,18 +826,17 @@ function ImageGallery({
     <div className="image-gallery flex snap-x snap-mandatory overflow-x-auto gap-2 pb-2 mb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {images.map((image, index) => (
         <Link
-          prefetch={false}
           href={`/images/${encodeURIComponent(albumId)}/${encodeURIComponent(
             image.split("/").pop()!.replace(/\.[^.]+$/, ""),
           )}`}
           key={image}
-          className="h-[min(53vw,20rem)] shrink-0 cursor-pointer [scroll-snap-align:start] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="h-[min(45vw,20rem)] shrink-0 cursor-pointer [scroll-snap-align:start] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           aria-label={`View photo ${index + 1} from ${destination}`}
         >
           <img
             src={image}
             alt={`${destination}, photo ${index + 1}`}
-            className="block h-full w-auto max-w-[78vw] border border-white/20 object-cover"
+            className="block h-full w-auto border border-white/20"
             loading={priority && index === 0 ? "eager" : "lazy"}
             decoding="async"
           />

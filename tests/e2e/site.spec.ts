@@ -32,7 +32,7 @@ test("homepage presents the essential profile content and navigation", async ({
 }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle("bogas04");
+  await expect(page).toHaveTitle(/divjot/i);
   await expect(
     page.getByRole("img", { name: "Portrait of divjot" }),
   ).toBeVisible();
@@ -75,11 +75,11 @@ test("now navigation returns from friends to scrapbook updates without scrolling
     "aria-selected",
     "true",
   );
-  await expect(page.getByRole("list", { name: "My scrapbook entries" })).toBeVisible();
+  await expect(page.getByText("Updates from: me", { exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("photo library uses year-only date sections", async ({ page }) => {
+test("all pictures uses year-only date sections", async ({ page }) => {
   await page.goto("/images");
 
   const dateLabels = await page
@@ -246,79 +246,4 @@ test("stats redirects to the GoatCounter dashboard", async ({ page }) => {
   await page.goto("/stats/");
   await expect(page).toHaveURL("https://bogas04.goatcounter.com/");
   await expect(page.getByText("GoatCounter dashboard")).toBeVisible();
-});
-
-test("home shows both notebooks and every talk without switching views", async ({page}) => {
-  await page.goto("/");
-  const memories = page.locator("#education blockquote:visible");
-  await expect(memories).toHaveCount(2);
-  await expect(memories.first()).toContainText("NSITUlator");
-  await expect(memories.last()).toContainText("Shalini");
-  await expect(page.locator("#talks article:visible")).toHaveCount(7);
-  await expect(page.locator("#social a[href='/now/']")).toBeVisible();
-  const social = page.locator("#social");
-  await expect(social.getByRole("heading", { name: "@bogas04" })).toBeVisible();
-  await expect(social).not.toContainText("https://bogas04.fyi/");
-  await expect(social.getByRole("button")).toHaveCount(0);
-  expect(await social.innerText()).not.toMatch(/[A-Z]/);
-});
-
-test("Finder opens the blue selection without first tabbing into the grid", async ({ page }, testInfo) => {
-  test.skip(isMobile(testInfo.project.name), "Desktop Finder only");
-  await page.goto("/slashes/");
-  await expect(page.getByRole("list", { name: "Folders" })).toBeVisible();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/now\/?$/);
-});
-
-test("Finder arrow keys select folders in the visible layout", async ({page}, testInfo) => {
-  test.skip(isMobile(testInfo.project.name), "Desktop Finder only");
-  await page.goto("/slashes/");
-  const folders = page.getByRole("list",{name:"Folders"}).locator("a");
-  await expect(folders.first()).toBeVisible();
-  await page.keyboard.press("ArrowRight");
-  await expect(folders.nth(1)).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(folders.nth(5)).toBeFocused();
-  await page.keyboard.press("Space");
-  await expect(page.getByRole("dialog",{name:"Quick Look"})).toBeVisible();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button",{name:"List view"}).click();
-
-  await page.keyboard.press("ArrowUp");
-  await expect(folders.nth(4)).toBeFocused();
-});
-
-test("scrapbook keeps paging and permalinks without reactions", async ({page}) => {
-  await page.goto("/now/");
-  const first = page.getByRole("link", {name:"permalink"}).first();
-  const href = await first.getAttribute("href");
-  await page.getByRole("button", {name:"Next scrap"}).click();
-  await expect(first).not.toHaveAttribute("href",href!);
-  await expect(page.getByRole("button",{name:/😊|😍|😋/})).toHaveCount(0);
-});
-
-test("work sorts overlapping jobs by start and distinguishes 2013 from 2014", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto("/#work");
-  const cards = page.locator("[data-work-card]");
-  await expect(cards.first()).toContainText("Refiral");
-  await expect(cards.nth(1)).toContainText("Frrole");
-  for (const [year,index] of [[2013,1],[2014,0],[2013,1]]) {
-    const button = page.getByRole("button",{name:`Show work from ${year}`});
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed","true");
-    await expect(cards.nth(index).locator("article")).toHaveCSS("transform","none");
-  }
-});
-
-test("vertical wheel input over Work scrolls the page only", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto("/#work");
-  const deck = page.getByRole("region", {name:"Work experience"});
-  await deck.hover();
-  const start = await page.evaluate(()=>window.scrollY);
-  await page.mouse.wheel(0,120);
-  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(start);
-  expect(await deck.evaluate(el=>el.scrollTop)).toBe(0);
 });

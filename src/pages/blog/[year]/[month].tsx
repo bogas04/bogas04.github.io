@@ -49,7 +49,7 @@ function MonthArchive({ posts, monthName, year, month }: MonthArchiveProps) {
       heading={`Posts from ${monthName}`}
       posts={posts}
       breadcrumbs={[
-        { href: "/", label: "bogas04" },
+        { href: "/", label: "divjot" },
         { href: "/blog", label: "blog" },
         { href: `/blog/${year}`, label: year },
         { label: month },

@@ -17,7 +17,7 @@ test("home links to the games dashboard and its destinations", async ({ page }) 
   await expect(page.getByRole("link", { name: /My captures/ })).toHaveAttribute("href", "/images/screenshots/");
   await expect(page.getByRole("link", { name: "My reviews" })).toHaveAttribute("href", "/blog/tags/video-game-industry/");
   await expect(page.getByRole("link", { name: "My achievements" })).toHaveAttribute("href", "https://www.trueachievements.com/gamer/bogas04");
-  await expect(page.locator("dd").filter({ hasText: /^bogas04$/ })).toHaveCount(2);
+  await expect(page.getByText("bogas04", { exact: true })).toHaveCount(2);
   await expect(page.getByText("bogas_04", { exact: true })).toBeVisible();
   await expect(page.locator(".plays-splash")).toHaveCount(0);
 });
@@ -84,7 +84,7 @@ test("splash appears once per local day and does not replay on return", async ({
   const splash = page.locator(".plays-splash");
   await expect(splash).toBeVisible();
   await expect(splash).toHaveCount(0);
-  await page.getByRole("link", { name: "bogas04, home" }).click();
+  await page.getByRole("link", { name: "divjot, home" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: "divjot", level: 1 })).toBeVisible();
   await page.goBack();

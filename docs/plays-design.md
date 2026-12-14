@@ -42,7 +42,3 @@ controller, the D-pad or left stick moves focus and A activates the selection.
 Do not steal focus on load. Keep focus indicators visible and respect reduced
 motion. Browser tests for these behaviors live in `tests/e2e/plays.spec.ts`;
 physical controller testing remains useful across browsers and devices.
-
-## Game previews
-
-Each destination has one published capture. Focus, hover and the left and right arrow keys select the backdrop. The shortcuts above the tiles focus them without activating their links. Keep the daily intro and standard gamepad navigation.

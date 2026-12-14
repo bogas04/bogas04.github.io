@@ -41,16 +41,12 @@ and Blog share a row, Images and Plays share the next row, Random, Feeds and
 Slashes share a compact three-tile row, and LinkedIn and GitHub stay paired.
 The layout should also work when the number of links changes. Keep the
 navigation tiles in a consistent colour family rather than assigning each a
-new colour. On phones keep the portrait, give the intro more room and use solid
-purple tile backgrounds. On hover-capable devices, fade photos in on hover or
-keyboard focus. On touchscreens, start after two seconds and repeat five beats
-at 2.5-second intervals. Reveal Now and Plays, Images alone, Plays and Blog,
-Now and Blog, then Blog alone. Keep labels and icons still. Reduced motion disables the automatic cycle and transitions.
+new colour.
 
 ## Work
 
 The charcoal background lets the company colours stand out. Use an edge-to-edge,
-horizontally snapping Cover Flow carousel. Keep vertical scrolling on the page even over the reflections and ruler. In the carousel, the centred role faces forward and
+horizontally snapping Cover Flow carousel: the centred role faces forward and
 neighbours angle away. Roles run from older on the left to newer on the right,
 with the latest role initially centred. Cards should have matching heights.
 Keep the centred card in full colour. Mute neighbouring cards to 60% saturation
@@ -58,10 +54,7 @@ until hovered or keyboard-focused.
 Avoid translucent cards whose overlaps create distracting patches.
 
 The year ruler runs left to right with visible markings. Selecting a year finds
-the latest start in that year, then the active role ending latest, then the
-closest available role. Order companies by start month. Refiral started in
-October 2013 before Frrole in November. The 2013 button selects Frrole and
-2014 selects Refiral, which continued longer. The undated
+the most recent role active then, or the closest available role. The undated
 question-mark tile follows the latest role and links to LinkedIn; it is not a
 job or a point on the year scale.
 
@@ -115,14 +108,3 @@ and controls, and respect reduced motion. Test the actual mobile layout as well
 as desktop. Avoid layout shifts, unwanted scroll jumps and controls that get
 lost behind sticky elements. Prefer the platform and Tailwind styles colocated
 with markup, as described in [Technical principles](technical-principles.md).
-
-## Homepage visibility and interaction
-
-Keep all destinations, both schools and every talk directly visible in normal page flow. Do not put these resources behind tabs, carousels or horizontal lists. Work is the exception. Within an individual trip, mobile photos can still swipe.
-
-Use the blog’s Marianne North lotus behind the quoted latest published title on its Start tile. The Plays tile uses the first published capture in the screenshots feed at build time. Keep the Start hero and reflected, plain company cards. Mirror just the footer and fade into charcoal before the ruler. Full-card box reflections slowed vertical scrolling. Cache the snap pitch on resize, keep card contents mounted and only update selection when the nearest slot changes. Expand the role identified by its URL even during scroll events.
-
-Place dots against the actual artwork in mapAnchors and tune portrait crops per album. Desktop travel uses the most recent trip year on each pin and a wrapping postcard grid. The full dates remain on the active postcard. On phones show only the most recent trip year and keep the album links and photo rolls. Each school has its own open notebook. Talks use a varied poster grid with direct links. Keep the social tiles quiet and left of the profile on desktop. Keep the whole social section lowercase and show only @bogas04 in the profile.
-
-Use the gallery build's 720px WebP copies for the Now, Pictures and Plays tile
-backgrounds. Keep the full photos for the gallery and the square crops for Feeds.

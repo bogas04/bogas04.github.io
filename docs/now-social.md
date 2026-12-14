@@ -35,7 +35,7 @@ scrollable, keyboard-accessible photo carousel. On mobile it extends to the
 viewport edges; on desktop it extends to the update card's edges. The first and
 snapped photos align with the post text, and trailing space lets the last photo
 snap into the same position. Single images remain inline.
-Single images and mobile slides use 4:3 landscape frames with `object-fit: cover`. On
+Both use 4:3 landscape frames with `object-fit: cover`; this changes presentation, not the source image. On
 narrow screens the profile photo sits beside the introduction.
 
 ## Local composer
@@ -106,7 +106,3 @@ A successful empty feed clears its entries. The deployment restores snapshots
 from the previously published `gh-pages` branch and saves the new snapshots
 there; the committed snapshots provide the initial fallback. Removed sources
 are not retained.
-
-## Scrapbook navigation
-
-The scrapbook arrows change the first visible entry while keeping the older updates available below. The two-photo desktop spread pairs a large first frame with a smaller neighbour. Permalinks open canonical updates. The right rail pairs View all and Manage above the full-width invitation button.

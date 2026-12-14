@@ -10,7 +10,6 @@ export interface BlogBreadcrumbItem {
 
 interface BlogLayoutProps {
   children: React.ReactNode;
-  introduction?: React.ReactNode;
   breadcrumbs?: BlogBreadcrumbItem[];
   readingTimeMinutes?: number;
   title?: string;
@@ -84,7 +83,6 @@ const BOTANICAL_ARTWORKS: Record<string, { label: string; href: string; image: s
 
 const BlogLayout = ({
   children,
-  introduction,
   breadcrumbs,
   readingTimeMinutes,
   title,
@@ -98,8 +96,8 @@ const BlogLayout = ({
   const botanical = isBlogIndex ? "home" : botanicalIndex === undefined
     ? botanicalForTitle(title || "")
     : String((botanicalIndex % 4) + 1);
-  const [plate,setPlate] = useState(0);
-  const artwork = BOTANICAL_ARTWORKS[isBlogIndex && plate ? String(plate) : botanical];
+  const artwork = BOTANICAL_ARTWORKS[botanical];
+
   useEffect(() => {
     try {
       const storedStep = Number(window.localStorage.getItem("blog-font-step"));
@@ -149,7 +147,6 @@ const BlogLayout = ({
       >
         {breadcrumbs && (
           <header>
-            <div className="journal-tools">
             <nav aria-label="Breadcrumb">
               <ol className="blog-view-breadcrumbs mb-6 flex list-none flex-wrap gap-[0.4em] p-0 text-xs font-medium lowercase text-slate-500 dark:text-slate-300 [&_li]:flex [&_li]:items-center [&_li+li]:before:mr-[0.4em] [&_li+li]:before:content-['/'] [&_li+li]:before:opacity-65">
                 {breadcrumbs.map((item) => (
@@ -159,11 +156,23 @@ const BlogLayout = ({
                 ))}
               </ol>
             </nav>
+            {title && <h1 className="blog-view-title !mb-3 font-bold !leading-[1.15]">{title}</h1>}
+            {description && (
+              <p className="blog-view-description mb-5 text-lg leading-snug text-slate-600 dark:text-slate-200">
+                {description}
+              </p>
+            )}
             <section
               className="blog-view-reading-controls mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-300"
               aria-label="Reading controls"
               style={{ fontSize: "calc(1em / var(--blog-font-scale, 1))" }}
             >
+              {readingTimeMinutes && (
+                <time dateTime={`PT${readingTimeMinutes}M`}>
+                  {readingTimeMinutes} min read
+                </time>
+              )}
+              {readingTimeMinutes && <span aria-hidden="true">|</span>}
               <button className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md bg-slate-100 px-2 text-[0.8em] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:hover:bg-white/20" type="button" onClick={() => updateFontStep(-1)} disabled={fontStep <= -10} aria-label="Decrease text size">Aa−</button>
               <button className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md bg-slate-100 px-2 text-[0.8em] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:hover:bg-white/20" type="button" onClick={() => updateFontStep(1)} disabled={fontStep >= 10} aria-label="Increase text size">Aa+</button>
               <button className="inline-flex min-h-8 items-center justify-center rounded-md px-2 text-[0.8em] transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10" type="button" onClick={resetFontStep} disabled={fontStep === 0} aria-label="Reset text size">reset</button>
@@ -173,25 +182,16 @@ const BlogLayout = ({
                 <a href="#comments">Join the conversation</a>
               )}
               <Link href="/blog/archive" data-blog-transition>archive</Link>
-              <Link href="/blog/tags" data-blog-transition>tags</Link>
+              {!showComments && <Link href="/blog/tags" data-blog-transition>tags</Link>}
             </nav>
-            </div>
             <figure className="blog-botanical">
-              {isBlogIndex ? <button className="w-full" aria-label="Next botanical plate" onClick={()=>setPlate((plate+1)%5)}><img className="blog-botanical-image" src={artwork.image} alt="" width={240} height={112} fetchPriority="high" /></button> : <img className="blog-botanical-image" src={artwork.image} alt="" width={240} height={112} fetchPriority="high" />}
-              <figcaption aria-live="polite">
+              <img className="blog-botanical-image" src={artwork.image} alt="" width={240} height={112} fetchPriority="high" />
+              <figcaption>
                 <a className="block" href={artwork.href}>{artwork.label}</a>
                 <span className="block">Marianne North</span>
                 {artwork.altered && <span className="block">(AI-altered)</span>}
               </figcaption>
             </figure>
-            {title && <h1 className="blog-view-title !mb-3 font-bold !leading-[1.15]">{title}</h1>}
-            {description && (
-              <p className="blog-view-description mb-5 text-lg leading-snug text-slate-600 dark:text-slate-200">
-                {description}
-              </p>
-            )}
-            {readingTimeMinutes && <time className="text-sm" dateTime={`PT${readingTimeMinutes}M`}>{readingTimeMinutes} min read</time>}
-            {introduction}
           </header>
         )}
         {children}

@@ -61,20 +61,6 @@ export function getGalleryFeedImages<T extends Pick<GalleryImage, "takenAt" | "a
   }).sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0) || a.image.photoUrl.localeCompare(b.image.photoUrl));
 }
 
-export function getHomeTileImages<T extends Pick<GalleryImage, "id" | "takenAt" | "album" | "photoUrl"> & { category: string }>(
-  manifest: { albums: Pick<GalleryAlbum, "id" | "startDate">[]; images: T[] },
-) {
-  return {
-    now: getGalleryFeedImages(manifest, false).find(({ image }) => image.album === "now")?.image,
-    images: manifest.images.find(image => image.id === "sri-lanka-16"),
-    plays: getGalleryFeedImages(manifest, true)[0]?.image,
-  };
-}
-
-export function getHomeTileUrl(image?: Pick<GalleryImage, "album" | "id">) {
-  return image ? getFeedPreviewUrl(image).replace(/\.webp$/, ".tile.webp") : "";
-}
-
 export type GalleryBrowseManifest = Omit<GalleryManifest, "images"> & { images: GalleryBrowseImage[] };
 
 // Compact page data avoids repeating field names and album paths for every photo.

@@ -18,8 +18,8 @@ export default function GalleryIndex({ manifest }: { manifest: PackedGallery }) 
     <GalleryFrame>
       <Head><link rel="alternate" type="application/rss+xml" title="Images (RSS)" href="/images.xml" /><link rel="alternate" type="application/atom+xml" title="Images (Atom)" href="/images.atom" /></Head>
       <SeoTags
-        title="Pictures — bogas04"
-        description="bogas04's photo library."
+        title="Pictures — divjot"
+        description="Divjot's photo library."
         pageUrl="https://bogas04.fyi/images/"
       />
       <main>

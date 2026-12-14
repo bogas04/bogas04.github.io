@@ -34,7 +34,6 @@ export default function GalleryGrid({
           {images.map((image) => (
             <figure key={`${image.album}-${image.id}`} className="relative break-inside-avoid sm:mb-1" style={{ gridRowEnd: `span ${Math.ceil(100 * image.height / image.width) + 3}` }}>
               <Link
-                prefetch={false}
                 href={image.photoUrl}
                 aria-label={image.title}
                 data-gallery-transition

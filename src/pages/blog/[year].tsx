@@ -81,7 +81,7 @@ interface IBlogRouteProps {
 }
 
 function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
-  const postTitle = `${post.title} | blog | bogas04`;
+  const postTitle = `${post.title} | blog | divjot`;
   const postUrl = `${WEBSITE_URL}${getBlogPostPath(post)}`;
   const postImage = `${WEBSITE_URL}${post.image || BLOG_PLACEHOLDER_IMAGE}`;
   const keywords = ((post.keywords || []) as string[]).join(", ");
@@ -166,7 +166,7 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
       transitionSlug={post.slug}
       showComments
       breadcrumbs={[
-        { href: "/", label: "bogas04" },
+        { href: "/", label: "divjot" },
         { href: "/blog", label: "blog" },
         ...(dateParts
           ? [
@@ -236,13 +236,6 @@ function BlogPost({ post, tagCounts = {}, botanicalIndex }: IBlogPostProps) {
       <div
         id="blog-article-start"
         className="blog-content"
-        onKeyDown={(event) => {
-          const row = event.target;
-          if (!(row instanceof HTMLElement) || !row.matches(".blog-photo-carousel")) return;
-          if (event.key !== "Home" && event.key !== "End") return;
-          event.preventDefault();
-          row.scrollTo({ left: event.key === "Home" ? 0 : row.scrollWidth, behavior: "instant" });
-        }}
         dangerouslySetInnerHTML={{ __html: formatBlogPhotoCarousels(post.html) }}
       />
 
@@ -333,7 +326,7 @@ function BlogRoute({ post, posts, year, legacyDestination, tagCounts, botanicalI
       heading={`Posts from ${year}`}
       posts={posts || []}
       breadcrumbs={[
-        { href: "/", label: "bogas04" },
+        { href: "/", label: "divjot" },
         { href: "/blog", label: "blog" },
         { label: year || "" },
       ]}

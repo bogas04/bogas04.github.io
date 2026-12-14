@@ -30,7 +30,7 @@ function TagsIndex({ tags }: TagsIndexProps) {
     <BlogLayout
       title="tags"
       breadcrumbs={[
-        { href: "/", label: "bogas04" },
+        { href: "/", label: "divjot" },
         { href: "/blog", label: "blog" },
         { label: "tags" },
       ]}

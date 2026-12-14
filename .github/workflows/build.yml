@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: read
     steps:
       - name: 📚 checkout
         uses: actions/checkout@v4
@@ -67,19 +66,6 @@ jobs:
           cp src/data/friend-updates.json src/data/following-updates.json out/_feed-snapshots/
       - name: ✅ verify sitemap, feeds, and Telegram bot
         run: bun test tests/unit/sitemap.test.mjs tests/unit/published-output.test.mjs tests/unit/telegram-bot.test.mjs tests/unit/feed-refresh.test.mjs
-      - name: Carry forward open, labeled previews and prune stale ones
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if git cat-file -e FETCH_HEAD:pr 2>/dev/null; then
-            active=$(gh pr list --base main --state open --label preview --limit 1000 --json number --jq '.[].number')
-            for number in $active; do
-              if git cat-file -e "FETCH_HEAD:pr/$number" 2>/dev/null; then
-                git archive FETCH_HEAD "pr/$number" | tar -x -C out
-              fi
-            done
-          fi
       - name: 🚀 publish generated site to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
