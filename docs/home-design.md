@@ -57,11 +57,12 @@ Keep the centred card in full colour. Mute neighbouring cards to 60% saturation
 until hovered or keyboard-focused.
 Avoid translucent cards whose overlaps create distracting patches.
 
-The year ruler runs left to right with visible markings. Selecting a year finds
-the latest start in that year, then the active role ending latest, then the
-closest available role. Order companies by start month. Refiral started in
-October 2013 before Frrole in November. The 2013 button selects Frrole and
-2014 selects Refiral, which continued longer. The undated
+The year ruler runs left to right with visible markings. Apart from the two
+early selections below, selecting a year finds the latest start in that year,
+then the active role ending latest, then the closest available role. Order companies by start month. Refiral started in
+October 2013 before Frrole in November. The 2013 button selects Refiral and
+2014 selects Frrole. A completed touch swipe gives a short vibration when the
+browser and device support it. The undated
 question-mark tile follows the latest role and links to LinkedIn; it is not a
 job or a point on the year scale.
 
@@ -87,7 +88,7 @@ boxes. Keep destination text readable and map controls accessible.
 Each mobile destination includes a link to its full gallery album.
 The destinations, map coordinates and photo lists are curated in `home.json`
 through `/admin`; publishing a gallery album does not automatically add it to
-the home page.
+the home page. On phones, show every year listed for each destination.
 
 ## Education
 
@@ -122,7 +123,7 @@ Keep all destinations, both schools and every talk directly visible in normal pa
 
 Use the blog’s Marianne North lotus behind the quoted latest published title on its Start tile. The Plays tile uses the first published capture in the screenshots feed at build time. Keep the Start hero and reflected, plain company cards. Mirror just the footer and fade into charcoal before the ruler. Full-card box reflections slowed vertical scrolling. Cache the snap pitch on resize, keep card contents mounted and only update selection when the nearest slot changes. Expand the role identified by its URL even during scroll events.
 
-Place dots against the actual artwork in mapAnchors and tune portrait crops per album. Desktop travel uses the most recent trip year on each pin and a wrapping postcard grid. The full dates remain on the active postcard. On phones show only the most recent trip year and keep the album links and photo rolls. Each school has its own open notebook. Talks use a varied poster grid with direct links. Keep the social tiles quiet and left of the profile on desktop. Keep the whole social section lowercase and show only @bogas04 in the profile.
+Place dots against the actual artwork in mapAnchors and tune portrait crops per album. Desktop travel uses the most recent trip year on each pin and a wrapping postcard grid. The full dates remain on the active postcard. On phones show all trip years and keep the album links and photo rolls. Each school has its own open notebook. Talks use a varied poster grid with direct links. Keep the social tiles quiet and left of the profile on desktop. Keep the whole social section lowercase and show only @bogas04 in the profile.
 
 Use the gallery build's 720px WebP copies for the Now, Pictures and Plays tile
 backgrounds. Keep the full photos for the gallery and the square crops for Feeds.

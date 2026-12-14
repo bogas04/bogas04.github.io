@@ -304,11 +304,20 @@ test("work sorts overlapping jobs by start and distinguishes 2013 from 2014", as
   const cards = page.locator("[data-work-card]");
   await expect(cards.first()).toContainText("Refiral");
   await expect(cards.nth(1)).toContainText("Frrole");
-  for (const [year,index] of [[2013,1],[2014,0],[2013,1]]) {
+  for (const [year,index] of [[2013,0],[2014,1],[2013,0]]) {
     const button = page.getByRole("button",{name:`Show work from ${year}`});
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed","true");
     await expect(cards.nth(index).locator("article")).toHaveCSS("transform","none");
+  }
+});
+
+test("mobile travel cards show all visit years", async ({page, isMobile}) => {
+  test.skip(!isMobile, "Mobile travel cards are only shown on phones");
+  await page.goto("/#travel");
+  for (const destination of ["Taiwan", "Thailand"]) {
+    const card = page.locator("#travel h3").filter({ hasText: destination }).locator("../..");
+    await expect(card).toContainText("2024, 2025");
   }
 });
 

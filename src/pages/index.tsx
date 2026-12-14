@@ -156,6 +156,7 @@ function Work() {
   // ResizeObserver updates the pitch outside the scroll handler.
   const pitch = useRef(0);
   const lastIndex = useRef(activeIndex);
+  const touchStartIndex = useRef<number | null>(null);
   const updateActive = (event: React.UIEvent<HTMLDivElement>) => {
     if (!pitch.current || readingIdRef.current !== null) return;
     const index = Math.max(0, Math.min(chronologicalJobs.length,
@@ -280,6 +281,11 @@ function Work() {
   }, [selectedYear, reading]);
   const selectYear = (year: number) => {
     setChosenYear(year);
+    const earlyRole = year === 2013 ? "refiral" : year === 2014 ? "frrole" : null;
+    if (earlyRole) {
+      moveTo(chronologicalJobs.findIndex((jobs) => workId(jobs) === earlyRole));
+      return;
+    }
     // Prefer the last new job that year. Among continuing jobs, prefer the longest remaining one.
     const started = bounds.findLastIndex(period => period.start === year);
     const matching = started >= 0 ? started : bounds.reduce((best, period, i) =>
@@ -318,7 +324,14 @@ function Work() {
           </>
         ) : <>
         <div className="relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-[101] after:h-20 after:bg-gradient-to-t after:from-[#343a40] after:to-transparent">
-        <div ref={carouselRef} onScroll={updateActive} role="region" aria-roledescription="carousel" aria-label="Work experience" tabIndex={0}
+        <div ref={carouselRef} onScroll={updateActive} onPointerDown={(event) => {
+          touchStartIndex.current = event.pointerType === "touch" ? lastIndex.current : null;
+        }} onScrollEnd={() => {
+          if (touchStartIndex.current !== null && touchStartIndex.current !== lastIndex.current) {
+            navigator.vibrate?.(10);
+          }
+          touchStartIndex.current = null;
+        }} role="region" aria-roledescription="carousel" aria-label="Work experience" tabIndex={0}
           onKeyDown={e=>{
             if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
               e.preventDefault();
@@ -710,7 +723,7 @@ function Travel() {
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="m-0 font-display text-4xl tracking-tight">{destination.name}</h3>
-              <span className="-rotate-3 border-y border-dashed border-[#b11a4c] py-1 font-utility text-xs uppercase text-[#b11a4c]">{travelYear(destination)}</span>
+              <span className="-rotate-3 border-y border-dashed border-[#b11a4c] py-1 font-utility text-xs uppercase text-[#b11a4c]">{destination.description.match(/\d{4}/g)?.join(", ")}</span>
             </div>
             <ImageGallery
               destination={destination.name}
