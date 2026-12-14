@@ -1,5 +1,37 @@
+@font-face {
+  font-family: "Blog Lora";
+  src: url('/fonts/lora/italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Blog Lora Fallback";
+  src: local('Times New Roman');
+  ascent-override: 90.22%;
+  descent-override: 24.57%;
+  line-gap-override: 0%;
+  size-adjust: 111.51%;
+}
+@font-face {
+  font-family: "Blog Playfair";
+  src: url('/fonts/playfair-display/regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Blog Playfair Fallback";
+  src: local('Times New Roman');
+  ascent-override: 97.38%;
+  descent-override: 22.59%;
+  line-gap-override: 0%;
+  size-adjust: 111.11%;
+}
 /* Rose Garden in light mode; Lavender Salon in dark mode. */
 .blog-theme-wall {
+  --blog-title-font: "Blog Lora", "Blog Lora Fallback";
+  --blog-display-font: "Blog Playfair", "Blog Playfair Fallback";
   --paper: #fffdf7;
   --ink: #493a3a;
   --accent: #77515a;

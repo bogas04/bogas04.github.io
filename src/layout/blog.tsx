@@ -1,6 +1,5 @@
 import Head from "next/head";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { useEffect, useState } from "react";
 
 export interface BlogBreadcrumbItem {
@@ -20,23 +19,6 @@ interface BlogLayoutProps {
   isBlogIndex?: boolean;
   botanicalIndex?: number;
 }
-
-const lora = localFont({
-  src: "../../public/fonts/lora/italic.ttf",
-  style: "italic",
-  weight: "400 700",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  variable: "--blog-title-font",
-});
-const playfair = localFont({
-  src: "../../public/fonts/playfair-display/regular.ttf",
-  style: "normal",
-  weight: "400 900",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  variable: "--blog-display-font",
-});
 
 let cachedFontStep = 0;
 
@@ -131,8 +113,10 @@ const BlogLayout = ({
   };
 
   return (
-    <div className={`blog-theme-wall ${lora.variable} ${playfair.variable}`} data-botanical={botanical}>
+    <div className="blog-theme-wall" data-botanical={botanical}>
     <Head>
+      <link rel="preload" href="/fonts/lora/italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/playfair-display/regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       {isBlogIndex && Object.entries(BOTANICAL_ARTWORKS)
         .filter(([key]) => key !== "home")
         .map(([, item]) => <link key={item.image} rel="prefetch" as="image" href={item.image} />)}

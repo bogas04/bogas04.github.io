@@ -8,8 +8,9 @@ headings and listing summaries, and Georgia for post text. A subtle grain, warm
 gradient, painted botanical header, floral divider, and centered header give
 the page character without a frame or repeating wallpaper. Keep lists and posts
 responsive and legible in both color schemes. The text-size controls remain
-available. Local display fonts use metric-adjusted serif fallbacks to reduce layout
-shifts during font loading. The header renders without an entrance fade, and its
+available. Blog pages preload WOFF2 versions of the local display fonts and use optional font
+display with metric-adjusted serif fallbacks, avoiding a late swap on slow first
+visits while keeping the text readable. The header renders without an entrance fade, and its
 artwork has reserved space and high fetch priority. The main blog page hints
 the browser to prefetch the four post artworks for subsequent navigation. A
 small document-head script applies any saved text-size scale before the page renders, avoiding a shift at
@@ -58,6 +59,8 @@ and all five captions name and link to their original painting.
   the font files in `public/fonts/`. The files were obtained from the Google
   Fonts repositories for [Lora](https://github.com/google/fonts/tree/main/ofl/lora)
   and [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay).
+  The WOFF2 files retain the original fonts' full character coverage and variable axes;
+  the original TTF URLs remain available.
 - The lotus, Sterculia, and Victoria Regia cutouts were supplied from the
   author's day-planner repository. The author confirms they are photographs of
   Marianne North paintings with their backgrounds removed, used on this open
