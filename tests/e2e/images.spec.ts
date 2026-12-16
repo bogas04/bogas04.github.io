@@ -236,3 +236,18 @@ test("opening a photo snapshots only the selected grid image", async ({ page }) 
   expect(names).toHaveLength(1);
   expect(names[0]).toMatch(/^gallery-/);
 });
+
+test("screenshot folders provide an alphabetical jump and responsive grid", async ({ page }, testInfo) => {
+  await page.goto("/images/screenshots/");
+  const grid = page.getByRole("region", { name: "screenshots folders and albums" });
+  const cards = grid.locator(":scope > a");
+  const jump = page.getByRole("navigation", { name: "Jump to albums by letter" });
+  await expect(jump.getByRole("link", { name: "Jump to H" })).toHaveAttribute("href", "#albums-h");
+  await jump.getByRole("link", { name: "Jump to H" }).click();
+  await expect(page.locator("#albums-h")).toBeVisible();
+  const columns = isDesktop(testInfo.project.name) ? 4 : 2;
+  const boxes = await Promise.all(Array.from({ length: columns + 1 }, (_, i) => cards.nth(i).boundingBox()));
+  expect(boxes.every(Boolean)).toBe(true);
+  expect(boxes[columns - 1]!.y).toBeCloseTo(boxes[0]!.y, 0);
+  expect(boxes[columns]!.y).toBeGreaterThan(boxes[0]!.y);
+});

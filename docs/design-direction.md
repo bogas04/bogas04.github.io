@@ -45,3 +45,5 @@ motion, jump directly to the highlighted title. Update history only when the
 swipe settles. Use light, lowercase sans-serif type, clear active states and
 plain clickable year headings.
 Keep one library on each screen without a separate slideshow or preview strip.
+Nested folder pages use four columns on desktop and two on mobile. Alphabetical
+letter tiles link to the first matching folder or album, and work without JavaScript.
