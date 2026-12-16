@@ -57,6 +57,10 @@
       "path": "public/img/screenshots/assassins-creed-valhalla"
     },
     {
+      "id": "screenshots/avatar-frontiers-of-pandora",
+      "path": "public/img/screenshots/avatar-frontiers-of-pandora"
+    },
+    {
       "id": "screenshots/avowed",
       "path": "public/img/screenshots/avowed"
     },
@@ -191,6 +195,10 @@
     {
       "id": "screenshots/high-on-life",
       "path": "public/img/screenshots/high-on-life"
+    },
+    {
+      "id": "screenshots/hogwarts-legacy",
+      "path": "public/img/screenshots/hogwarts-legacy"
     },
     {
       "id": "screenshots/horizon-forbidden-west",
