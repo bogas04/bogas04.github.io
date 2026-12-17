@@ -45,5 +45,6 @@ motion, jump directly to the highlighted title. Update history only when the
 swipe settles. Use light, lowercase sans-serif type, clear active states and
 plain clickable year headings.
 Keep one library on each screen without a separate slideshow or preview strip.
-Nested folder pages use four columns on desktop and two on mobile. Alphabetical
-letter tiles link to the first matching folder or album, and work without JavaScript.
+Nested folder pages use four columns on desktop and two on mobile. Alphabetical groups have outlined letter tiles that open a Windows Phone-style
+alphabet picker. Available letters are blue, unavailable letters are dimmed,
+and a plain letter navigation remains available without JavaScript.

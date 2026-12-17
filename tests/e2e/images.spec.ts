@@ -239,12 +239,15 @@ test("opening a photo snapshots only the selected grid image", async ({ page }) 
 
 test("screenshot folders provide an alphabetical jump and responsive grid", async ({ page }, testInfo) => {
   await page.goto("/images/screenshots/");
-  const grid = page.getByRole("region", { name: "screenshots folders and albums" });
-  const cards = grid.locator(":scope > a");
-  const jump = page.getByRole("navigation", { name: "Jump to albums by letter" });
-  await expect(jump.getByRole("link", { name: "Jump to H" })).toHaveAttribute("href", "#albums-h");
-  await jump.getByRole("link", { name: "Jump to H" }).click();
-  await expect(page.locator("#albums-h")).toBeVisible();
+  const group = page.locator("#albums-a");
+  const cards = group.locator("div > a");
+  await group.getByRole("button", { name: "Browse letters, currently A" }).click();
+  const picker = page.getByRole("dialog", { name: "jump to a letter" });
+  await expect(picker).toBeVisible();
+  await expect(picker.getByLabel("Z unavailable")).toBeVisible();
+  await picker.getByRole("link", { name: "Jump to H" }).click();
+  await expect(picker).not.toBeVisible();
+  await expect(page).toHaveURL(/#albums-h$/);
   const columns = isDesktop(testInfo.project.name) ? 4 : 2;
   const boxes = await Promise.all(Array.from({ length: columns + 1 }, (_, i) => cards.nth(i).boundingBox()));
   expect(boxes.every(Boolean)).toBe(true);
