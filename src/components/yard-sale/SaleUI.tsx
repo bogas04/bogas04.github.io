@@ -19,7 +19,7 @@ export function priceCalculation(item: Item, asOf: string) {
   return { base, discount, afterDiscount, years, depreciationPercent, depreciation, total: afterDiscount - depreciation };
 }
 export const saleAmount = (item: Item, asOf: string) => item.askingPrice ?? priceCalculation(item, asOf)?.total ?? null;
-export const price = (item: Item, asOf: string) => { const amount = saleAmount(item, asOf); return amount != null ? money(amount) : "Ask for price"; };
+export const price = (item: Item, asOf: string) => { if (item.availability === "sold") return "SOLD"; const amount = saleAmount(item, asOf); return amount != null ? money(amount) : "Ask for price"; };
 export function usedFor(purchasedAt: string | null, asOf: string) {
   if (!purchasedAt) return "To be confirmed";
   const [year, month] = purchasedAt.split("-").map(Number);

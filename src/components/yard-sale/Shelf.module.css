@@ -29,6 +29,8 @@
 .slot { min-width:0; position:relative; padding:0 12px 26px; }
 .slot::after { content:""; position:absolute; left:0; right:0; bottom:0; height:22px; background:linear-gradient(#dab28a 0%,#bc8b5d 18%,#a26b40 30%,#8c5934 76%,#714628 100%); box-shadow:0 5px 5px #4a2c1d66,inset 0 1px #f4d4ad; }
 .book { height:100%; min-height:260px; display:flex; flex-direction:column; color:#3f3025; text-decoration:none; background:linear-gradient(90deg,#d0c1a9 0,#fcf8ed 7%,#fffbf1 90%,#e0d1b9 100%); border:1px solid #795d48; border-radius:2px 5px 5px 2px; padding:12px 12px 14px 17px; box-shadow:-4px 2px 0 #765641, 1px 5px 10px #39261988,inset 3px 0 4px #9b826c66; transition:transform .16s,box-shadow .16s; }
+.soldBook { filter:grayscale(1); opacity:.68; }
+.soldBook .price { color:#534f4a; letter-spacing:.08em; }
 .book:hover { transform:translateY(-5px); box-shadow:-4px 2px 0 #765641,1px 11px 14px #39261988; }
 .book:focus-visible, .back:focus-visible { outline:3px solid #286789; outline-offset:4px; }
 .book h3 { font-size:17px; line-height:1.22; margin:15px 0 12px; }
