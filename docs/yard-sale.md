@@ -22,4 +22,4 @@ photos are optional JSON fields. Item details appear as an open book with an ima
 on the left page and details on the right; on narrow screens the pages stack.
 Product navigation is immediate; a short directional entrance animates the image
 and title on the open book. Reduced-motion preferences disable the animation. Label references as possible matches when the
-model is uncertain, and never imply a stock photo shows the actual item.
+model is uncertain, and never imply a stock photo shows the actual item. The Contact button shares a prepared interest message and the current item URL through the native share sheet; when sharing is unavailable or fails, it offers WhatsApp without a preset recipient.
