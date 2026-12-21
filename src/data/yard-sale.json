@@ -14,7 +14,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": "2026-11"
+    "purchasedAt": "2026-11",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "logitech-keyboard",
@@ -31,7 +32,8 @@
     "askingPrice": 11000,
     "priceNote": "Provisional asking price reflecting its near-new condition; purchased for approximately ₹13,000.",
     "purchasePrice": 13000,
-    "purchasedAt": "2025-12"
+    "purchasedAt": "2025-12",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "standing-desks",
@@ -48,7 +50,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 36859.05,
-    "purchasedAt": "2021-09-16"
+    "purchasedAt": "2021-09-16",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "brother-printer",
@@ -65,7 +68,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 13679,
-    "purchasedAt": "2026-08-14"
+    "purchasedAt": "2026-08-14",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "lg-tv",
@@ -82,7 +86,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": "2022"
+    "purchasedAt": "2022",
+    "availableFrom": "2027-01-30"
   },
   {
     "slug": "haier-fridge",
@@ -98,8 +103,9 @@
     "availability": "available",
     "askingPrice": null,
     "priceNote": null,
-    "purchasePrice": null,
-    "purchasedAt": null
+    "purchasePrice": 45000,
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "samsung-microwave",
@@ -116,7 +122,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 11590,
-    "purchasedAt": "2022-10-01"
+    "purchasedAt": "2022-10-01",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "philips-induction",
@@ -133,7 +140,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "philips-induction-second",
@@ -150,7 +158,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "mixer",
@@ -167,7 +176,8 @@
     "askingPrice": 3500,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "utensils",
@@ -184,7 +194,8 @@
     "askingPrice": 800,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "humidifiers",
@@ -201,7 +212,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 2348,
-    "purchasedAt": "2026-08-18"
+    "purchasedAt": "2026-08-18",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "humidifier-second",
@@ -218,7 +230,8 @@
     "askingPrice": 1400,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "mijia-purifiers",
@@ -235,7 +248,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 6990,
-    "purchasedAt": "2026-10-09"
+    "purchasedAt": "2026-10-09",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "xiaomi-4-pro",
@@ -252,7 +266,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "tv-unit",
@@ -269,7 +284,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "cupboard",
@@ -286,7 +302,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "storage-shelf",
@@ -303,7 +320,8 @@
     "askingPrice": 4000,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "chairs",
@@ -320,7 +338,8 @@
     "askingPrice": 1800,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "dining-table",
@@ -331,13 +350,14 @@
     "source": "https://www.ikea.com/in/en/cat/dining-sets-21825/",
     "productUrl": "https://www.furlenco.com/buy/products/drip-4-seater-dining-set-4725-buy_new",
     "imageUrl": null,
-    "referenceNote": "Reference is an example or comparable; the exact item and details need confirmation.",
+    "referenceNote": "Reference is the DRIP four-seater dining set; included pieces and condition to confirm.",
     "category": "Furniture",
     "availability": "available",
     "askingPrice": 12000,
-    "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
+    "priceNote": "Provisional asking price; condition and included pieces need confirmation.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "bed",
@@ -354,7 +374,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-30"
   },
   {
     "slug": "bookshelf",
@@ -371,7 +392,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "ikea-daybed",
@@ -388,7 +410,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 24990,
-    "purchasedAt": "2025-12-04"
+    "purchasedAt": "2025-12-04",
+    "availableFrom": "2027-01-30"
   },
   {
     "slug": "mattress",
@@ -405,7 +428,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 12990,
-    "purchasedAt": "2026-08-24"
+    "purchasedAt": "2026-08-24",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "mirror",
@@ -422,12 +446,13 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 6990,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "pegboard",
     "name": "IKEA SKÅDIS pegboard and accessories",
-    "description": "White pegboard, 76 × 56 cm, with a magazine holder, two shelves, a container and four hook packs. Indicative bundle price is based on 40% off the original order prices; accessory counts to confirm.",
+    "description": "White pegboard, 76 × 56 cm, with a magazine holder, two shelves, a container and four hook units; accessory details to confirm.",
     "quantity": 1,
     "retailPrice": null,
     "source": null,
@@ -439,7 +464,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 3300,
-    "purchasedAt": "2022-06-24"
+    "purchasedAt": "2022-06-24",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "robot-vacuum",
@@ -456,7 +482,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "water-purifier",
@@ -473,7 +500,8 @@
     "askingPrice": 6000,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "plate-stands",
@@ -490,7 +518,8 @@
     "askingPrice": 240,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "utensils-stand",
@@ -507,7 +536,8 @@
     "askingPrice": 270,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "camping-stove",
@@ -524,7 +554,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 1999,
-    "purchasedAt": "2020-10-19"
+    "purchasedAt": "2020-10-19",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "segregation-bin",
@@ -541,7 +572,8 @@
     "askingPrice": 1000,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "clothes-drying-stand",
@@ -558,7 +590,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 2348,
-    "purchasedAt": "2026-05-06"
+    "purchasedAt": "2026-05-06",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "old-clothes-drying-stand",
@@ -575,7 +608,8 @@
     "askingPrice": 359,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "car-vacuum",
@@ -592,7 +626,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 2993,
-    "purchasedAt": "2023-05-30"
+    "purchasedAt": "2023-05-30",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "aluminium-ladder",
@@ -609,7 +644,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 3199,
-    "purchasedAt": "2020-07-06"
+    "purchasedAt": "2020-07-06",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "whiteboard",
@@ -626,7 +662,8 @@
     "askingPrice": 1500,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "large-soft-board",
@@ -643,7 +680,8 @@
     "askingPrice": 1200,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "small-soft-board",
@@ -660,7 +698,8 @@
     "askingPrice": 600,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "ikea-photo-frames",
@@ -677,7 +716,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "curtains",
@@ -694,7 +734,8 @@
     "askingPrice": 1200,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "sleep-company-chair",
@@ -711,7 +752,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "nilkamal-office-chair",
@@ -728,7 +770,8 @@
     "askingPrice": 4000,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "laundry-box",
@@ -745,12 +788,13 @@
     "askingPrice": 480,
     "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "plastic-bathtub",
     "name": "NUCARTURE foldable adult bathtub",
-    "description": "Portable foldable bathtub, approximately 148 × 62 × 50 cm, with temperature meter and bath pillow. Indicative price is based on 40% off the original item price.",
+    "description": "Portable foldable bathtub, approximately 148 × 62 × 50 cm, with temperature meter and bath pillow.",
     "quantity": 1,
     "retailPrice": null,
     "source": null,
@@ -762,7 +806,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": 9499,
-    "purchasedAt": "2025-11-26"
+    "purchasedAt": "2025-11-26",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "used-car",
@@ -779,7 +824,8 @@
     "askingPrice": 182000,
     "priceNote": "Very rough starting estimate based on another used listing; mileage, condition, ownership history and paperwork can change the value substantially.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "ps5",
@@ -796,7 +842,8 @@
     "askingPrice": 40000,
     "priceNote": null,
     "purchasePrice": 50000,
-    "purchasedAt": "2022"
+    "purchasedAt": "2022",
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "furlenco-sofa",
@@ -807,13 +854,14 @@
     "source": "https://www.furlenco.com/buy/products/flex-3-seater-magic-blue-98-buy_refurbished",
     "productUrl": "https://www.furlenco.com/buy/products/flex-3-seater-magic-blue-98-buy_refurbished",
     "imageUrl": "/assets/yard-sale/sofa.webp",
-    "referenceNote": "Reference is an example or comparable; the exact item and details need confirmation.",
+    "referenceNote": "Reference is the Flex three-seater in Magic Blue; condition to confirm.",
     "category": "Furniture",
     "availability": "available",
     "askingPrice": 18000,
-    "priceNote": "Rough provisional estimate; model, size, condition or contents are not confirmed. The reference is for context, not a verified match.",
+    "priceNote": "Provisional asking price; condition needs confirmation.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-30"
   },
   {
     "slug": "furlenco-coffee-table",
@@ -830,7 +878,8 @@
     "askingPrice": null,
     "priceNote": null,
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "tp-link-archer-ax23",
@@ -847,7 +896,8 @@
     "quantity": 1,
     "category": "Electronics",
     "availability": "available",
-    "askingPrice": null
+    "askingPrice": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "resonate-routerups-micro",
@@ -864,7 +914,8 @@
     "quantity": 1,
     "category": "Electronics",
     "availability": "available",
-    "askingPrice": null
+    "askingPrice": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "resonate-routerups-gen2",
@@ -881,7 +932,8 @@
     "quantity": 1,
     "category": "Electronics",
     "availability": "available",
-    "askingPrice": null
+    "askingPrice": null,
+    "availableFrom": "2027-01-15"
   },
   {
     "slug": "tcl-55-qled-tv",
@@ -898,7 +950,8 @@
     "askingPrice": 4000,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": 69990,
-    "purchasedAt": "2020-08-08"
+    "purchasedAt": "2020-08-08",
+    "availableFrom": null
   },
   {
     "slug": "treadmill",
@@ -915,7 +968,8 @@
     "askingPrice": 5000,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": 16190,
-    "purchasedAt": "2023-02-24"
+    "purchasedAt": "2023-02-24",
+    "availableFrom": null
   },
   {
     "slug": "hp-inkjet-printer",
@@ -932,7 +986,8 @@
     "askingPrice": 4500,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": null
   },
   {
     "slug": "rog-ally",
@@ -949,7 +1004,8 @@
     "askingPrice": 30000,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": 75000,
-    "purchasedAt": "2023-12"
+    "purchasedAt": "2023-12",
+    "availableFrom": null
   },
   {
     "slug": "deebot-500",
@@ -966,7 +1022,8 @@
     "askingPrice": 1750,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": 12400,
-    "purchasedAt": "2021-07-19"
+    "purchasedAt": "2021-07-19",
+    "availableFrom": null
   },
   {
     "slug": "tabla",
@@ -983,6 +1040,7 @@
     "askingPrice": 750,
     "priceNote": "Approximate sold price provided by the seller.",
     "purchasePrice": null,
-    "purchasedAt": null
+    "purchasedAt": null,
+    "availableFrom": null
   }
 ]
