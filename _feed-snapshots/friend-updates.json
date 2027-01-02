@@ -1,0 +1,127 @@
+{
+  "updatedAt": "2027-01-02T13:35:43.712Z",
+  "icons": {
+    "Jatan": "https://jatan.space/content/images/size/w256h256/2026/03/our-moon-transparent-black-bg-logo-1.png",
+    "Yash Garg": "https://yashgarg.dev/favicon.ico",
+    "Azan": "https://azan-n.com/favicon.svg",
+    "Tanvi Bhakta": "https://tanvibhakta.in/favicon.ico",
+    "Aakrit": "https://aakritwrites.com/favicon-32x32.png",
+    "Abhi": "https://abhi.now/favicon.png",
+    "Kashyap Suhas": "https://www.kashyapsuhas.com/favicon.ico?favicon.f6e44544.ico",
+    "Akhil Unnikrishnan": "https://akhilunnikrishnan.com/static/img/favicon-32x32.2fb536640914.png",
+    "Signal Shore": "https://signalshore.net/assets/images/favicon.png",
+    "ascelpius": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAEwSURBVHgB7ZVBTsMwEEX/2GolQEjkBrkBPQI5ATlKd12SLrtr78EinACOkBuQG7QSEiClzuBpWYFUTxxY1W8ZfWe+7fEfIJFInDuEgbwtyjsQlUTm3q/Oj1+58b9qOueW2apuMQC1ge28vJlcmQcwzU8KmdfdR7/M1vUOf2XgUPzSPHv5DCq46d77QmPCQMFh5+riAs0mF7JGoQwJtosyn1j7igjYUXG9enw5pQmegDW2QizkypAkaMAYvkUkZPxLGWvAd/2Au/9FHhKomvA/0RhoEQtLQI00wOifEAvReANwtkYkEs0hTdCAvGMGNhgI99ho5oKqCfdTVx0Hjrp8s/+UNWFUBrKq3nXTvtCchOxcOweEweNYolnS0ZAE1HdGMFpm36xs61D0JhKJxE++AMI7Z3YRUW4wAAAAAElFTkSuQmCC",
+    "Ankur Sethi": "https://ankursethi.com/static/favicon/favicon.4ca4d6b9b671.ico",
+    "Arpit": "https://thedataareclean.com/assets/favicon.png",
+    "Vaxitas": "https://vaxitas.xyz/favicon-96x96.png",
+    "Rithvik Upadhya": "https://rithvikupadhya.com/favicon-96x96.png",
+    "aspizu": "https://aspiz.uk/assets/favicon.png"
+  },
+  "items": [
+    {
+      "author": "aspizu",
+      "title": "(#2026-W53) happy new ears",
+      "url": "https://aspiz.uk/weeknotes/2026-W53",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "summary": "Notes about new year's eve and 2026 in retrospect."
+    },
+    {
+      "author": "Tanvi Bhakta",
+      "title": "2026 in 34 questions",
+      "url": "https://tanvibhakta.in/blog/2026-in-34-questions/",
+      "publishedAt": "2027-01-01T16:54:48.000Z",
+      "summary": "Picked up and answered a large number of Steph Ango’s 40 question s . 1. What did you do this year that you’d never done before? I spent the year focusing on what I consider “work” - which included paid work, creative work, and restorative activities, to the exclusion of everything else. I ran the fastest that I ever have I cut my own hair! I picked a different name for myself - not a pseudonym, but an alternate name. I camped in front of an artist’s team to beg for a pick they had used. I wore a sleeveless tank top in 10°C weather Still haven’t touched snow tho. 2. Did you keep your new ye…"
+    },
+    {
+      "author": "Arpit",
+      "title": "Blogging in 2027",
+      "url": "https://musings.thedataareclean.com/ideas/2027-01-01-blogging-2027/",
+      "publishedAt": "2027-01-01T12:06:00.000Z",
+      "summary": "Three mediums, and one big FOMO!"
+    },
+    {
+      "author": "Akhil Unnikrishnan",
+      "title": "2026 in review",
+      "url": "https://akhilunnikrishnan.com/2026/12/2026-in-review/",
+      "publishedAt": "2026-12-31T10:55:00.000Z",
+      "summary": "Of all the years that have passed by, 2026 to me is the one least deserving of a year-in-review post. Why? Well… * gestures broadly *. But a dearth of writing ideas has led me here, so I guess we’re making lemonades now. Media consumption This is probably the one area I can flex, because look at what I accomplished compared to my output. 😭 Books I read 22 books this year, up from the 15 I read in 2025. The year started off with a rigid alternating fiction/non-fiction order. But it didn’t last long because non-fiction took me ages to complete, so I fell back to more fiction. And honestly? W…"
+    },
+    {
+      "author": "Ankur Sethi",
+      "title": "malloc() is more complex than I imagined",
+      "url": "https://ankursethi.com/blog/malloc-is-more-complex-than-i-imagined/",
+      "publishedAt": "2026-12-28T10:24:00.000Z",
+      "summary": "Ben M. Andrews in What is malloc doing, anyway? ( archive link ): malloc has a very nice and simple interface: you ask for a certain amount of memory, and you’re given a void pointer to your block of contiguous bytes that’s been magicked into existence. Once you’re done with it, you call free with the same pointer and the memory disappears into the ether. But what’s actually happening here? I always believed malloc() was a simple wrapper around a syscall, but turns out it's a bit more involved than that. Ben's post goes into building a basic version of malloc() using sbrk() and mmap() . Her…"
+    },
+    {
+      "author": "Jatan",
+      "title": "My lunar poetry in 2026 🌙",
+      "url": "https://jatan.space/my-lunar-poetry-in-2026/",
+      "publishedAt": "2026-12-28T09:09:38.000Z",
+      "summary": "Moon Monday #306: A special, extra edition for the year because I could not take my ‘year-end, now-year-start’ break before sharing these verses. This year I’m happy that I wrote quite a few poems on or around our Moon, Earth’s wondrous cosmic companion. Here are"
+    },
+    {
+      "author": "Yash Garg",
+      "title": "2026 Wrapped",
+      "url": "https://yashgarg.dev/posts/2026-wrapped/",
+      "publishedAt": "2026-12-28T06:57:00.000Z",
+      "summary": "A year in numbers and questionable statistics."
+    },
+    {
+      "author": "ascelpius",
+      "title": "Sometimes subtraction is the need of the hour",
+      "url": "https://ascelpius.mataroa.blog/blog/sometimes-subtraction-is-the-need-of-the-hour/",
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "summary": "Analysis Paralysis Over the course of my life, I have had a period where I was a voracious reader. I have always loved science fiction and fantasy books because I love escapist fiction. But I have made a big mistake in my pursuit. I have downloaded and bought too many books. Now that is a problem to have because at least I am not gambling away my future or seeking enlightenment at the end of a whiskey bottle. That being said I feel like a kid in a candy shop, unable to decide what to do. So I thought about planning what i will read before 2027 ends so that I can at the very least finish the…"
+    },
+    {
+      "author": "Abhi",
+      "title": "I Got an E-Ink Keychain Thing",
+      "url": "https://abhi.now/blog/an-eink-keychain-thing/",
+      "publishedAt": "2026-12-24T09:58:47.000Z",
+      "summary": "And then I re-built its flashing app because it asked for my location."
+    },
+    {
+      "author": "Azan",
+      "title": "Indie-an online stores",
+      "url": "https://azan-n.com/journal/20261223-indian-online-stores",
+      "publishedAt": "2026-12-22T18:30:00.000Z",
+      "summary": "Independent stores from India that I've found interesting"
+    },
+    {
+      "author": "Signal Shore",
+      "title": "Review - 2026",
+      "url": "https://signalshore.net/review---2026/",
+      "publishedAt": "2026-12-19T18:30:00.000Z",
+      "summary": "Review - 2026 I have borrowed some questions from 40-Questions and I will answer as many as possible. I will also ad..."
+    },
+    {
+      "author": "Vaxitas",
+      "title": "A Novice's Guide to Their First Piercing",
+      "url": "https://vaxitas.xyz/snippets/first-piercing",
+      "publishedAt": "2026-12-09T09:48:00.000Z",
+      "summary": "How do you get the same piercing one and a half times? I answer the question by sharing the misadventures I embarked on during the healing process that led to it."
+    },
+    {
+      "author": "Kashyap Suhas",
+      "title": "30 things at 30",
+      "url": "https://www.kashyapsuhas.com/blog/30",
+      "publishedAt": "2026-11-07T01:55:07.000Z",
+      "summary": "ಹೇಳ್ಬೇಕನ್ಸಿದ್ದ್ ಹೇಳ್ದೆ"
+    },
+    {
+      "author": "Rithvik Upadhya",
+      "title": "Words to Live By",
+      "url": "https://rithvikupadhya.com/blog/dadvice",
+      "publishedAt": "2026-11-05T00:00:00.000Z",
+      "summary": "Notes from the 2010s when I asked people for life advice."
+    },
+    {
+      "author": "Aakrit",
+      "title": "The surprising amount of product thinking behind 'Delivering in 10 minutes'",
+      "url": "https://aakritwrites.com/quick-commerce-eta-widget/",
+      "publishedAt": "2026-09-14T10:00:00.000Z",
+      "summary": "Orange Health Labs collects a blood sample in 15 minutes, and reaches on time 99% of the time. I was on the team that built the customer-facing side of that. This is the Product, Engineering and Design thinking that goes into one small widget most people never look at twice."
+    }
+  ]
+}
